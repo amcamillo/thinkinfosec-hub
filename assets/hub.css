@@ -76,6 +76,10 @@ a:hover { text-decoration-color: var(--acc); text-decoration-thickness: 2px; }
 .theme-toggle { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
 .theme-toggle button { background: none; border: 0; color: var(--muted); font: inherit; font-size: 0.85rem; padding: 4px 12px; cursor: pointer; }
 .theme-toggle button[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); font-weight: 700; }
+.mast-prefs { display: flex; align-items: center; gap: 10px; }
+.sound-toggle { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); font: inherit; font-size: 0.85rem; padding: 4px 12px; cursor: pointer; }
+.sound-toggle[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); font-weight: 700; }
+.sound-toggle[aria-pressed="false"] span[aria-hidden] { text-decoration: line-through; }
 .tabs { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .tabs [role="tab"] { background: none; border: 0; color: var(--muted); font: inherit; font-weight: 600; padding: 10px 12px; white-space: nowrap; cursor: pointer; }
 .tabs [role="tab"][aria-selected="true"] { color: var(--ink); font-weight: 700; }
@@ -211,7 +215,9 @@ a.cta-li .li-mark { background: #fff; color: #0A66C2; }
 @media (max-width: 760px) {
   .masthead-tools { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
   .mast-btn { padding: 6px 10px; }
-  .mast-btn .btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mast-btn .btn-label, .sound-toggle .btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sound-toggle { padding: 4px 10px; }
+  .mast-prefs { gap: 6px; }
   .brand-badge { width: 36px; height: 36px; }
 }
 
