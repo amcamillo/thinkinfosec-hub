@@ -1,0 +1,335 @@
+{
+  "type": "rip",
+  "title": "Your agent is not the model: the story — Thinkinfosec Hub",
+  "description": "A scroll-driven visual story of the Your agent is not the model briefing: the model only asks and the harness does the doing, where the command really runs, why the EDR can't see it, and which control points close the gap.",
+  "author": "Andre Camillo",
+  "canonical": "https://amcamillo.github.io/thinkinfosec-hub/Research/where-agents-run/story/",
+  "ogImage": "https://amcamillo.github.io/thinkinfosec-hub/Research/where-agents-run/cover.webp",
+  "fontsPath": "../../../assets/fonts/",
+  "hub": {
+    "home": "../../../index.html",
+    "logo": "../../../assets/brand/logo-96.webp",
+    "label": "Hub",
+    "crumbs": [
+      [
+        "Research",
+        "../../"
+      ],
+      [
+        "Your agent is not the model",
+        "../"
+      ],
+      [
+        "the story",
+        null
+      ]
+    ],
+    "favicon32": "../../../assets/brand/favicon-32.png",
+    "favicon180": "../../../assets/brand/favicon-180.png"
+  },
+  "briefing": {
+    "href": "../",
+    "text": "Read the full briefing"
+  },
+  "art": {
+    "panes": "panes.json",
+    "atlas": "atlas.webp",
+    "grey": "atlas-grey.webp",
+    "lead": "lead.webp",
+    "mid": 1000
+  },
+  "gaugeMax": 4,
+  "gaugeLabel": "Of 4 vendors",
+  "gaugeNote": "My catalogue's read of public docs, as of 18 Nov 2026",
+  "scenesScript": "scenes.js",
+  "hero": {
+    "kicker": "AI &middot; Research interactive presentation",
+    "title": "Your agent is <em>not the model</em>",
+    "lede": "Harnesses, runtimes, and the controls that can actually stop them. Where the command really runs, why your EDR can&rsquo;t see it, and which control points close the gap.",
+    "by": "Andre Camillo &middot; Nov 2026 &middot; I work at CrowdStrike; everything here comes from public vendor docs, and the views are mine &middot; scroll to begin",
+    "stats": [
+      [
+        "56.2%",
+        "of blocking detections were credential access (Sophos, seven days in June)"
+      ],
+      [
+        "36",
+        "control points across nine stages (my catalogue)"
+      ],
+      [
+        "4",
+        "vendors read against those points"
+      ],
+      [
+        "30 Nov 2026",
+        "the AIDR console moves (Falcon Guardian)"
+      ]
+    ]
+  },
+  "scenes": [
+    {
+      "id": "temple",
+      "draw": "temple",
+      "beats": [
+        {
+          "p": [
+            "Look at the cover as a building. Upstairs, an oracle breathes smoke and speaks into a brass tube. Downstairs, machinery does the work.",
+            "Upstairs is the model. Downstairs is the harness. The floor between them is the whole argument."
+          ],
+          "line": "The model only asks. The harness does the doing.",
+          "honest": "The building is a map. Every scene moves the pieces that carry a claim."
+        }
+      ]
+    },
+    {
+      "id": "loop",
+      "draw": "loop",
+      "beats": [
+        {
+          "kicker": "The loop",
+          "h2": "Three pieces, one loop.",
+          "p": [
+            "Anthropic's cleanest line: agents <q>are typically just LLMs using tools based on environmental feedback in a loop</q>.",
+            "The model emits a request down the tube. The harness parses it, decides whether it's allowed and runs it. The runtime is where it lands."
+          ],
+          "src": "Anthropic, Building effective agents (December 2024)",
+          "honest": "The three-way split (model, harness, runtime) is my framing, not Anthropic's."
+        },
+        {
+          "h2": "Everything comes back up the same pipe.",
+          "p": [
+            "Every tool result goes back into the model's context: a fetched web page, a README in a cloned repo, a Slack message. There's no separate channel for data versus instructions."
+          ],
+          "line": "That is prompt injection in one sentence, and it's structural.",
+          "honest": "The README card is illustrative."
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "draw": "model",
+      "beats": [
+        {
+          "kicker": "The model",
+          "h2": "Ollama is not an agent.",
+          "p": [
+            "Ollama loads weights and serves inference. Its own docs show the client running the tool: <q>an agent loop allows the model to decide when to invoke tools</q>. Decide when. Not execute.",
+            "Point Claude Code at it with three environment variables, and the harness thinks it's talking to Anthropic."
+          ],
+          "src": "Ollama tool calling docs; Ollama Claude Code integration page"
+        },
+        {
+          "h2": "Swap the brain. Keep the hands.",
+          "p": [
+            "Going local changes where prompts go for inference, not what the harness may execute."
+          ],
+          "html": "<div class=\"knobs\" role=\"group\" aria-label=\"Model provider\"><button type=\"button\" class=\"knob brain\" data-b=\"0\" aria-pressed=\"true\">Cloud API</button><button type=\"button\" class=\"knob brain\" data-b=\"1\" aria-pressed=\"false\">Local model via Ollama</button></div><p class=\"readout\" id=\"brainOut\" aria-live=\"polite\"></p>",
+          "line": "Ollama versus a cloud API is a privacy decision. Sandbox versus no sandbox is a safety decision.",
+          "honest": "Illustrative. My read: a small local model may resist injection less well; a reasoned worry, not a measured fact."
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "draw": "runtime",
+      "beats": [
+        {
+          "kicker": "The runtime",
+          "h2": "On a Mac, nearly everyone picked the same fence.",
+          "p": [
+            "Claude Code, Cursor, Codex and Antigravity all use Seatbelt on macOS, a mechanism Apple deprecated in 2016. Cowork runs code in a Linux VM on Virtualization.framework."
+          ],
+          "src": "Each vendor's documentation, as of 18 November 2026"
+        },
+        {
+          "h2": "On Windows, five products give four answers.",
+          "p": [
+            "Claude Code: <q>On native Windows, Claude Code runs commands unsandboxed.</q> Cowork: a Linux VM on Hyper-V. Cursor: a Linux sandbox in WSL2. Codex: Microsoft Execution Containers (Windows 11 24H2 build 26100.9278, 25H2 build 26200.9278 and later). Antigravity: an AppContainer (24H2 with the August 2026 update or later)."
+          ],
+          "line": "That inconsistency is the Windows story.",
+          "src": "Anthropic, Cursor, OpenAI and Google docs, as of 18 November 2026; documented, not tested"
+        }
+      ]
+    },
+    {
+      "id": "sensor",
+      "draw": "sensor",
+      "beats": [
+        {
+          "kicker": "The sensor",
+          "h2": "On the host: sees everything, understands nothing.",
+          "p": [
+            "Agent activity is <q>indistinguishable from the developer doing the same things</q>. Sophos saw Claude Code run cmdkey.exe /list, and Codex pivot from certutil to bitsadmin.",
+            "Credential access made up <span class=\"num\">56.2%</span> of the blocking detections."
+          ],
+          "src": "Elastic Security Labs (August 2026); Sophos X-Ops, When AI agents look like attackers (July)",
+          "honest": "One vendor's fleet, seven days of June telemetry: by its own description, a first-pass signal dump."
+        },
+        {
+          "h2": "In a local VM: blind by design.",
+          "p": [
+            "<q>The VM is isolated from host-based security tools by design, so an EDR sensor on the host can't see inside it.</q> Your sensor sees a Hyper-V worker using CPU."
+          ],
+          "src": "Anthropic, Cowork architecture overview"
+        },
+        {
+          "h2": "In the cloud: no endpoint at all.",
+          "p": [
+            "<q>Sessions in the cloud run entirely outside your endpoints, so EDR tools can't observe them.</q>"
+          ],
+          "src": "Anthropic, Cowork architecture overview"
+        },
+        {
+          "h2": "And much of it never spawns a process.",
+          "p": [
+            "A file edit is the harness writing to disk. A web fetch or an MCP call is HTTPS from inside a trusted binary."
+          ],
+          "line": "Process telemetry was built to catch programs, and the interesting part of an agent is the conversation."
+        }
+      ]
+    },
+    {
+      "id": "edges",
+      "draw": "edges",
+      "beats": [
+        {
+          "kicker": "The pattern",
+          "h2": "Guarded at the edges, thin in the middle.",
+          "p": [
+            "My catalogue breaks the loop into <span class=\"num\">36</span> control points across nine stages, read against Microsoft, CrowdStrike, Palo Alto Networks and Check Point.",
+            "Injection detection on input and response inspection on output: all four document them."
+          ],
+          "src": "My catalogue, read against public docs as of 18 November 2026",
+          "honest": "The stage model is mine, still under review. Undocumented isn't absent; documented isn't tested."
+        },
+        {
+          "h2": "The middle, where the agent acts, is thin.",
+          "p": [
+            "The runtime (sandboxed execution, loop caps, session handling) has no security-vendor documentation at all across the four."
+          ],
+          "line": "Everyone has a story for what goes into the model and what comes out of it.",
+          "honest": "My read: the crowded controls sit where DLP, SASE and posture tools already sat.",
+          "src": "My catalogue, as of 18 November 2026"
+        }
+      ]
+    },
+    {
+      "id": "trifecta",
+      "draw": "trifecta",
+      "beats": [
+        {
+          "kicker": "The trifecta",
+          "h2": "Three legs make a data-theft machine.",
+          "p": [
+            "Simon Willison's lethal trifecta: access to private data, exposure to untrusted content, and the ability to externally communicate. Put all three together, and whoever gets text in front of your agent can get your data out."
+          ],
+          "src": "Simon Willison, the lethal trifecta (June 2025)"
+        },
+        {
+          "h2": "Untrusted content: isolation is thin.",
+          "p": [
+            "Google DeepMind's CaMeL is the reference design: untrusted data only ever flows through as data. Of the four, only Microsoft documents anything here: Spotlighting, in preview, a marking technique rather than a CaMeL-style separation."
+          ],
+          "src": "CaMeL paper (v2, June 2025); Microsoft Azure AI Foundry docs"
+        },
+        {
+          "h2": "Private data: the agent is the human.",
+          "p": [
+            "Two of four document least-privilege agent authorisation. Only Microsoft gives the agent an identity of its own. Palo Alto Networks limits agents to the invoking user's permissions: <q>The agent is exactly as privileged as the human.</q>"
+          ],
+          "src": "Microsoft Entra Agent ID docs; Palo Alto Networks Cortex docs"
+        },
+        {
+          "h2": "A way out: the strongest cut lives in a harness.",
+          "p": [
+            "One of four documents agent egress control: Microsoft's Global Secure Access. But <q>Codex runs with network access off by default</q>, which is an egress control too."
+          ],
+          "src": "Microsoft Entra security-for-AI docs; OpenAI Codex docs",
+          "honest": "Mapping legs to control points is my read, not Willison's."
+        },
+        {
+          "h2": "Cut one leg.",
+          "p": [
+            "Pick a leg to cut."
+          ],
+          "html": "<div class=\"knobs\" role=\"group\" aria-label=\"Cut one leg\"><button type=\"button\" class=\"knob leg\" data-l=\"0\" aria-pressed=\"false\">Untrusted content</button><button type=\"button\" class=\"knob leg\" data-l=\"1\" aria-pressed=\"false\">Private data</button><button type=\"button\" class=\"knob leg\" data-l=\"2\" aria-pressed=\"false\">A way out</button></div><p class=\"readout\" id=\"legOut\" aria-live=\"polite\"></p>",
+          "line": "You don't need all three legs closed, you need one closed reliably.",
+          "honest": "Illustrative: the break is a diagram, not a test.",
+          "src": "My catalogue, as of 18 November 2026"
+        }
+      ]
+    },
+    {
+      "id": "hands",
+      "draw": "hands",
+      "beats": [
+        {
+          "kicker": "The hands",
+          "h2": "A message rewired the machine.",
+          "p": [
+            "CurXecute (CVE-2025-54135): a Slack MCP message persuaded Cursor's agent to rewrite its own MCP configuration, which launched attacker-chosen commands. No shell sandbox sat in that path. Fixed in the 1.3 line."
+          ],
+          "line": "A sandbox around the shell does nothing for tools that never go through the shell.",
+          "honest": "The message card is illustrative."
+        },
+        {
+          "h2": "Three controls on the tools.",
+          "p": [
+            "Allow-listing decides what the agent can load at all: two of four document real blocking, Check Point on the host and Microsoft at the network. Tool-call input inspection checks arguments before a tool runs. Tool-response inspection checks what comes back before it re-enters context."
+          ],
+          "src": "Check Point and Microsoft docs"
+        },
+        {
+          "h2": "Hooks: where intent is visible.",
+          "p": [
+            "Falcon Guardian's Claude Code collector plugs into the harness's own hooks, where intent is visible and the EDR is blind. But hooks are <q>tamper-evident</q> rather than tamper-proof (Elastic), and they <q>run with your full access</q> (Claude Code docs)."
+          ],
+          "src": "CrowdStrike Falcon Guardian collector docs; Elastic Security Labs; Claude Code docs",
+          "honest": "My read: Falcon Guardian (formerly AIDR) documents the deepest surface, and I work at CrowdStrike. Its docs say the AIDR console becomes inaccessible after 30 November 2026."
+        }
+      ]
+    },
+    {
+      "id": "layer",
+      "draw": "layer",
+      "beats": [
+        {
+          "kicker": "The conditions",
+          "h2": "Documented is not the same as enforced.",
+          "p": [
+            "Plenty of documented controls carry conditions in their own docs: a guardrail plugin that fails open on timeout, an output check skipped when streaming, a guardrail that covers prompts but not tools. Ask four questions of every one."
+          ],
+          "src": "CrowdStrike documentation (examples); other vendors' docs",
+          "honest": "The four-question sequence is mine. Every exit on it is a condition in real vendor docs today."
+        },
+        {
+          "kicker": "The layer",
+          "h2": "The zeros live in the harness.",
+          "p": [
+            "Seven control points had no documentation from any of the four, including sandboxed execution, loop bounds and config change control. Agent-to-agent authentication: zero of four.",
+            "The controls exist as harness settings, configured per product by developers."
+          ],
+          "line": "The controls that matter most are harness settings, and the harness settings are the ones nobody in security owns.",
+          "src": "My catalogue; OWASP Top 10 for Agentic Applications (9 December 2025)"
+        },
+        {
+          "h2": "A funding order, not a vendor failure.",
+          "p": [
+            "The money went into making agents capable long before anyone funded making them controllable. It happened with the web, with mobile and with cloud. The vendors are closing the gap quickly."
+          ],
+          "line": "The gap exists because of the order things got built in.",
+          "honest": "My read."
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "draw": "close",
+      "beats": [
+        {
+          "line": "All of this to say: treat the agent as a non-human identity operating on a human&rsquo;s credentials, own the harness as a security control, and pick at least one leg of the trifecta to cut reliably."
+        }
+      ]
+    }
+  ]
+}
