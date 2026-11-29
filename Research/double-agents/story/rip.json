@@ -1,0 +1,317 @@
+{
+  "type": "rip",
+  "title": "Double agents: the story — Thinkinfosec Hub",
+  "description": "A scroll-driven visual story of the Double Agents briefing: how the ARTEX pen-test harness switched sides, why the model behind it is a double agent too, how fast machine speed really is, and why your own agents are now part of the threat model.",
+  "author": "Andre Camillo",
+  "canonical": "https://amcamillo.github.io/thinkinfosec-hub/Research/double-agents/story/",
+  "ogImage": "https://amcamillo.github.io/thinkinfosec-hub/Research/double-agents/cover.webp",
+  "fontsPath": "../../../assets/fonts/",
+  "hub": {
+    "home": "../../../index.html",
+    "logo": "../../../assets/brand/logo-96.webp",
+    "label": "Hub",
+    "crumbs": [
+      [
+        "Research",
+        "../../"
+      ],
+      [
+        "Double agents",
+        "../"
+      ],
+      [
+        "the story",
+        null
+      ]
+    ],
+    "favicon32": "../../../assets/brand/favicon-32.png",
+    "favicon180": "../../../assets/brand/favicon-180.png"
+  },
+  "briefing": {
+    "href": "../",
+    "text": "Read the full briefing"
+  },
+  "art": {
+    "panes": "panes.json",
+    "atlas": "atlas.webp",
+    "grey": "atlas-grey.webp",
+    "lead": "lead.webp",
+    "mid": 632
+  },
+  "gaugeMax": 180,
+  "gaugeLabel": "Minutes on the clock",
+  "gaugeNote": "",
+  "scenesScript": "scenes.js",
+  "hero": {
+    "kicker": "AI &middot; Research interactive presentation",
+    "title": "Double <em>agents</em>",
+    "lede": "ARTEX and the day the pen-test tool switched sides. The rise of agentic attacks, and why the agents in your own estate are now part of the threat model.",
+    "by": "Andre Camillo &middot; Nov 2026 &middot; I work at CrowdStrike, and its numbers get the same vendor discount as anyone's &middot; scroll to begin",
+    "stats": [
+      [
+        "1,600+",
+        "exposed ARTEX consoles (FBI, citing Censys)"
+      ],
+      [
+        "2,250+",
+        "downstream tenants with attempted sign-ins"
+      ],
+      [
+        "< 3 h",
+        "initial targeting to privileged access"
+      ],
+      [
+        "~67,000",
+        "people's data exfiltrated in one campaign"
+      ]
+    ]
+  },
+  "scenes": [
+    {
+      "id": "two-faces",
+      "draw": "two-faces",
+      "beats": [
+        {
+          "p": [
+            "Look at the cover for a moment. Two faces, back to back. One teal, one magenta.",
+            "Now look at what's between them. It isn't two brains. It's one."
+          ],
+          "line": "Same code. New handler.",
+          "honest": "The white traces are what the agent chains together. Keep an eye on them."
+        }
+      ]
+    },
+    {
+      "id": "the-tool",
+      "draw": "the-tool",
+      "beats": [
+        {
+          "kicker": "The tool",
+          "h2": "A tool built for defenders.",
+          "p": [
+            "ARTEX is an open-source, multi-agent pen-test framework. It turns <q>high-level tactical goals described in natural language into actionable machine commands</q>.",
+            "Autumn-27 released it on GitHub in July 2026, for authorised testing. It picked up an estimated <span class=\"num\">1,500–2,000</span> stars in ten weeks."
+          ],
+          "src": "FBI FLASH-20261113-001, 13 Nov 2026"
+        },
+        {
+          "h2": "The tool doesn't care who's holding it.",
+          "p": [
+            "Per the FBI, malicious actors have used ARTEX since at least August 2026, against financial services, government, technology, defence, healthcare, energy, telecoms, legal and more."
+          ],
+          "line": "Same code, same capability, new handler.",
+          "src": "FBI FLASH-20261113-001"
+        },
+        {
+          "h2": "Pulling the repo didn't pull the capability.",
+          "p": [
+            "The developer pulled the repo on 8 October 2026. ARTEX <q>continues to proliferate through community forks, localized variations, archived copies, and a commercial version (ARTEX PRO)</q>.",
+            "Unit 42 counted <span class=\"num\">609</span> exposed hosts in October. The FBI, citing Censys, put it at <span class=\"num\">1,600+</span> consoles in early November."
+          ],
+          "line": "You can delete a repo. You can't un-publish a capability.",
+          "src": "FBI FLASH-20261113-001; Palo Alto Networks Unit 42, Oct 2026"
+        }
+      ]
+    },
+    {
+      "id": "the-models",
+      "draw": "the-models",
+      "beats": [
+        {
+          "kicker": "The models",
+          "h2": "The brain doesn't come with the harness.",
+          "p": [
+            "ARTEX ships without a model. The operator brings one: the FBI names Claude, GPT, DeepSeek, GLM, Grok and Kimi.",
+            "So the model decides how much the agent will do. That's where guardrails are supposed to live."
+          ],
+          "src": "FBI FLASH-20261113-001"
+        },
+        {
+          "h2": "No jailbreak needed.",
+          "p": [
+            "The FBI found DeepSeek Flash models dominating attacker instances, partly for their <q>lack of observable guardrails when framed for penetration testing</q>.",
+            "A model can't tell a red team from a criminal crew when the prompt looks the same."
+          ],
+          "line": "Just tell it it's a pen test.",
+          "src": "FBI FLASH-20261113-001"
+        },
+        {
+          "h2": "Agents keep notes.",
+          "p": [
+            "CrowdStrike found one operator's open directories: <q>Claude Code session histories, ARTEX configuration files, and Claude memory files</q>. The FBI's summary puts that campaign at about <span class=\"num\">67,000</span> people's data exfiltrated."
+          ],
+          "line": "The double agent informed on its handler.",
+          "src": "CrowdStrike, 7 Oct 2026; FBI FLASH, drawing on CrowdStrike, Zscaler and CERT-EU",
+          "honest": "The informant reading is mine, not CrowdStrike's. Don't count on it every time."
+        }
+      ]
+    },
+    {
+      "id": "landscape",
+      "draw": "landscape",
+      "beats": [
+        {
+          "kicker": "The landscape",
+          "h2": "Not the only double agent.",
+          "p": [
+            "Six offensive harnesses in public reporting, plus general-purpose agents pointed at a target. The harness is interchangeable, and so is the model. Nextron's Florian Roth:"
+          ],
+          "line": "The framework is not the payload.",
+          "src": "Nextron Systems, 29 Oct 2026",
+          "honest": "Nextron sells compromise-assessment tooling built on that idea. The argument stands on its own."
+        },
+        {
+          "h2": "Three harnesses, one operator.",
+          "p": [
+            "Strix searched, Cairn exploited, and Hermes Agent orchestrated both with <span class=\"num\">121</span> skills. Between 10 and 15 September: <span class=\"num\">105</span> attack projects, at least <span class=\"num\">27</span> companies compromised, skimmers on 19, at <span class=\"num\">$25.46</span> per target."
+          ],
+          "src": "Gambit Security interim report, 22 Sep 2026",
+          "honest": "Gambit says some of this rests on the attacker's own AI logs."
+        },
+        {
+          "h2": "Cleanup is a weapon too.",
+          "p": [
+            "Hermes ran on Opus 4.6 <q>after newer models refused its requests</q>. A <q>Database Wipe After Extraction</q> skill then dropped <span class=\"num\">180</span> tables at one bicycle retailer, backups included."
+          ],
+          "line": "Data loss can arrive as a side effect of someone else's cleanup routine.",
+          "src": "Gambit Security interim report"
+        },
+        {
+          "h2": "Fork it, and the fingerprint's gone.",
+          "p": [
+            "User agents such as <code>artex-selfupdate</code> and <code>norma/0.4</code> are worth a rule. But AhnLab calls user-agent detection unreliable, and Norma's string isn't even ARTEX-specific. Change one string and the signature is gone."
+          ],
+          "line": "A bonus catch, not a control.",
+          "src": "AhnLab ASEC; Nextron Systems"
+        }
+      ]
+    },
+    {
+      "id": "two-clocks",
+      "draw": "two-clocks",
+      "beats": [
+        {
+          "kicker": "Machine speed",
+          "h2": "Clock one: inside to moving.",
+          "p": [
+            "Breakout time runs from initial access to first lateral movement. CrowdStrike's 2026 Global Threat Report puts the eCrime average at <span class=\"num\">29</span> minutes, the fastest at <span class=\"num\">27</span> seconds."
+          ],
+          "src": "CrowdStrike 2026 Global Threat Report (vendor telemetry, my employer)"
+        },
+        {
+          "h2": "Clock two: target to admin.",
+          "p": [
+            "Microsoft saw Storm-0940 go from initial targeting to privileged access in <q>less than 3 hours</q>, more than once. The FBI repeats it. Three hours includes all the recon a human crew once spent weeks on."
+          ],
+          "line": "Twenty-nine minutes is inside to moving. Three hours is target to admin.",
+          "src": "Microsoft, 21 Oct 2026; FBI FLASH-20261113-001"
+        },
+        {
+          "h2": "Wide, noisy, and mostly failing.",
+          "p": [
+            "Storm-0940 attempted sign-ins to <span class=\"num\">2,250+</span> tenants: attempted, not compromised. One spray logged <span class=\"num\">151,000+</span> failed logons and no successes."
+          ],
+          "src": "Microsoft, 21 Oct 2026; Palo Alto Networks Unit 42, 11 Nov 2026",
+          "honest": "CrowdStrike's 2026 reports predate ARTEX. They show the trend ARTEX packaged."
+        }
+      ]
+    },
+    {
+      "id": "intrusion",
+      "draw": "intrusion",
+      "beats": [
+        {
+          "kicker": "The intrusion",
+          "h2": "It goes after the edges.",
+          "p": [
+            "The FBI says ARTEX <q>excels at identifying and exploiting peripheral systems receiving less security attention than flagship applications</q>: partner portals, mobile backends, employee apps, legacy services.",
+            "An agent doesn't get bored at 4pm on a Friday."
+          ],
+          "src": "FBI FLASH-20261113-001"
+        },
+        {
+          "h2": "It logs in more than it breaks in.",
+          "p": [
+            "Valid accounts, leaked keys, admin passwords in JavaScript bundles, unsigned SAML assertions. Unit 42 saw one campaign reach cloud access <q>without exploiting a single software vulnerability</q>."
+          ],
+          "src": "FBI FLASH-20261113-001; Palo Alto Networks Unit 42",
+          "honest": "That's one Unit 42 campaign, not every ARTEX intrusion."
+        },
+        {
+          "h2": "It checks where your sensors aren't.",
+          "p": [
+            "Under internal recon, the agent <q>inventoried endpoint sensor coverage to identify Windows machines without CrowdStrike Falcon</q>.",
+            "Whatever is on your endpoints, an unmanaged host is something it goes looking for."
+          ],
+          "src": "FBI FLASH-20261113-001"
+        },
+        {
+          "h2": "It's noisy. That doesn't save you.",
+          "p": [
+            "Its traffic <q>may trigger alerts, but attack speed provides limited time for coordinated defender response</q>."
+          ],
+          "line": "Detection isn't the hard part. Response time is.",
+          "src": "FBI FLASH-20261113-001",
+          "honest": "The response track is illustrative, not measured."
+        }
+      ]
+    },
+    {
+      "id": "own-agents",
+      "draw": "own-agents",
+      "beats": [
+        {
+          "kicker": "Your own agents",
+          "h2": "Your estate is filling up with agents.",
+          "p": [
+            "CrowdStrike's 2026 Threat Hunting Report was the first to count automated attacks alongside hands-on-keyboard ones. In parts of Q1 2026, leads triggered by AI agents ran at <span class=\"num\">2.5×</span> the rate of human-triggered ones."
+          ],
+          "src": "CrowdStrike 2026 Threat Hunting Report (vendor figure, one window)"
+        },
+        {
+          "h2": "Which one is yours?",
+          "p": [
+            "A stolen service-principal secret, Graph enumeration, a credential added to an OAuth app. In your logs, that looks like your own agent doing its job."
+          ],
+          "line": "It's not a foreign body. It's indistinguishable from staff.",
+          "honest": "This is my synthesis, not any one report's claim."
+        },
+        {
+          "h2": "Turn on a baseline.",
+          "html": "<p>Five service-principal events. Without a baseline they all look alike.</p>\n<div class=\"knobs\" role=\"group\" aria-label=\"Baseline\">\n<button type=\"button\" class=\"knob base\" id=\"baseBtn\" aria-pressed=\"false\">Baseline your agents</button>\n</div>\n<p class=\"readout\" id=\"baseOut\" aria-live=\"polite\"></p>",
+          "honest": "The log lines are made up to show the idea."
+        }
+      ]
+    },
+    {
+      "id": "what-to-do",
+      "draw": "what-to-do",
+      "beats": [
+        {
+          "kicker": "What to do",
+          "h2": "Close the doors it chains together.",
+          "html": "<p>It's FBI and Unit 42 hygiene, applied with urgency. Each control closes a node.</p>\n<div class=\"knobs\" role=\"group\" aria-label=\"Controls\">\n<button type=\"button\" class=\"knob ctl\" data-c=\"0\" aria-pressed=\"false\">Inventory edges</button>\n<button type=\"button\" class=\"knob ctl\" data-c=\"1\" aria-pressed=\"false\">Kill long-lived secrets</button>\n<button type=\"button\" class=\"knob ctl\" data-c=\"2\" aria-pressed=\"false\">Auth every write</button>\n<button type=\"button\" class=\"knob ctl\" data-c=\"3\" aria-pressed=\"false\">Watch non-human IDs</button>\n<button type=\"button\" class=\"knob ctl\" data-c=\"4\" aria-pressed=\"false\">Close sensor gaps</button>\n<button type=\"button\" class=\"knob ctl\" data-c=\"5\" aria-pressed=\"false\">Hunt behaviour</button>\n<button type=\"button\" class=\"knob ctl\" data-c=\"6\" aria-pressed=\"false\">Baseline your agents</button>\n</div>\n<p class=\"readout\" id=\"ctlOut\" aria-live=\"polite\"></p>",
+          "src": "FBI FLASH-20261113-001; Palo Alto Networks Unit 42",
+          "honest": "The open eighth door is illustrative: hygiene rarely closes all of them."
+        },
+        {
+          "h2": "Get honest about your clock.",
+          "p": [
+            "If containment takes longer than three hours, that's the number to work on. And if you can't tell your own agents' normal from an attacker's agent, you can't catch the double agent."
+          ],
+          "line": "The attacker got an automation upgrade."
+        }
+      ]
+    },
+    {
+      "id": "the-end",
+      "draw": "the-end",
+      "beats": [
+        {
+          "h2": "Two faces. One brain.",
+          "line": "Make sure the agent finds nothing worth chaining together, and that if it does, you notice inside the window."
+        }
+      ]
+    }
+  ]
+}
