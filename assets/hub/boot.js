@@ -6,11 +6,13 @@
   html.classList.add('booting');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var started = Date.now(), MIN = reduce ? 0 : 700, CAP = 6000, OUT = reduce ? 250 : 1300; // covers the footer fade: 1 s plus a .24 s stagger
+  var tuning = tuneIn();
   var revealed = false;
   function reveal() {
     if (revealed) return;
     revealed = true;
     html.classList.add('booted');
+    tuning.out();
     var cleaned = false;
     function cleanup() {
       if (cleaned) return;
@@ -32,4 +34,78 @@
   }
   setTimeout(reveal, CAP);
   window.HubBoot = { done: done };
+
+  /* Orchestra tuning to A, synthesised (no files). The oboe gives A4, then strings, flute and basses
+     join slightly sharp or flat and drift into tune. It fades in with the loader and fades out over
+     the crossfade to the hub. It respects the Sound pill (hub-sound) and browser autoplay rules:
+     if the browser won't start audio without a gesture (first visit, Safari), it stays silent. */
+  function tuneIn() {
+    var idle = { out: function () {} };
+    try { if (localStorage.getItem('hub-sound') === 'off') return idle; } catch (e) {}
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return idle;
+    try { if (navigator.getAutoplayPolicy && navigator.getAutoplayPolicy('audiocontext') === 'disallowed') return idle; } catch (e) {}
+    var ctx, master, oscs = [];
+    try {
+      ctx = new AC();
+      if (ctx.state === 'suspended') ctx.resume().catch(function () {});
+      var t0 = ctx.currentTime + 0.05;
+      var comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -12; comp.ratio.value = 3;
+      master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, t0);
+      master.gain.linearRampToValueAtTime(0.9, t0 + 0.9); // smooth fade in
+      master.connect(comp); comp.connect(ctx.destination);
+      // Small hall: a decaying noise impulse, mixed in quietly.
+      var len = Math.floor(ctx.sampleRate * 1.8), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (var c = 0; c < 2; c++) { var d = ir.getChannelData(c); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+      var verb = ctx.createConvolver(); verb.buffer = ir;
+      var wet = ctx.createGain(); wet.gain.value = 0.35; verb.connect(wet); wet.connect(master);
+      var dry = ctx.createGain(); dry.gain.value = 0.75; dry.connect(master);
+      var rnd = function (a, b) { return a + Math.random() * (b - a); };
+      // [Hz, wave, entry s, start detune cents, glide s, peak gain, lowpass Hz, pan]
+      var band = [
+        [440,    'oboe',     0,                rnd(-2, 2),   0.3, 0.050, 3200,  0.0],  // oboe gives the A
+        [440,    'sawtooth', rnd(0.15, 0.3),   rnd(14, 26),  1.4, 0.028, 2600, -0.5],  // violins I, sharp
+        [440,    'sawtooth', rnd(0.3, 0.45),   rnd(-24, -12),1.6, 0.026, 2400,  0.45], // violins II, flat
+        [880,    'triangle', rnd(0.45, 0.65),  rnd(-14, -6), 1.2, 0.016, 4000,  0.25], // flute, octave up
+        [220,    'sawtooth', rnd(0.4, 0.6),    rnd(10, 20),  1.5, 0.026, 1500, -0.2],  // violas
+        [110,    'sawtooth', rnd(0.6, 0.85),   rnd(-28, -15),1.8, 0.030, 900,   0.3],  // cellos
+        [55,     'triangle', rnd(0.8, 1.0),    rnd(8, 18),   1.8, 0.040, 400,   0.0],  // basses
+        [659.25, 'sawtooth', rnd(1.0, 1.3),    rnd(-10, 10), 0.8, 0.012, 2600, -0.6]   // a violin checks its E (a fifth up)
+      ];
+      var oboeWave = ctx.createPeriodicWave(new Float32Array([0, 0.6, 1, 0.7, 0.55, 0.35, 0.25, 0.15, 0.1]), new Float32Array(9));
+      band.forEach(function (v) {
+        var at = t0 + v[2], o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+        if (v[1] === 'oboe') o.setPeriodicWave(oboeWave); else o.type = v[1];
+        o.frequency.value = v[0];
+        o.detune.setValueAtTime(v[3], at);
+        o.detune.setTargetAtTime(rnd(-1.5, 1.5), at + 0.15, v[4] / 3); // drift into tune
+        var lfo = ctx.createOscillator(), depth = ctx.createGain(); // vibrato, a few cents
+        lfo.frequency.value = rnd(4.6, 6.2); depth.gain.setValueAtTime(0, at); depth.gain.linearRampToValueAtTime(rnd(3, 6), at + 0.8);
+        lfo.connect(depth); depth.connect(o.detune);
+        f.type = 'lowpass'; f.frequency.value = v[6]; f.Q.value = 0.5;
+        g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(v[5], at + rnd(0.35, 0.7));
+        o.connect(f); f.connect(g);
+        var out = g;
+        if (ctx.createStereoPanner) { var p = ctx.createStereoPanner(); p.pan.value = v[7]; g.connect(p); out = p; }
+        out.connect(dry); out.connect(verb);
+        o.start(at); lfo.start(at); oscs.push(o, lfo);
+      });
+    } catch (e) { return idle; }
+    var ended = false;
+    return {
+      out: function () { // smooth fade out across the crossfade, then release the device
+        if (ended) return; ended = true;
+        try {
+          var now = ctx.currentTime, FADE = 1.8;
+          if (master.gain.cancelAndHoldAtTime) master.gain.cancelAndHoldAtTime(now);
+          else { master.gain.cancelScheduledValues(now); master.gain.setValueAtTime(master.gain.value, now); }
+          master.gain.linearRampToValueAtTime(0.0001, now + FADE);
+          oscs.forEach(function (o) { try { o.stop(now + FADE + 0.05); } catch (e) {} });
+          setTimeout(function () { try { ctx.close(); } catch (e) {} }, (FADE + 1.9) * 1000); // let the hall tail ring out
+        } catch (e) {}
+      }
+    };
+  }
 })();
