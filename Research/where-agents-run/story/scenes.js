@@ -124,8 +124,8 @@
       veil(1);
       ring(ORACLE[0] - 30, 420, 120, local ? mag() : ink(), 1);
       if (on(a, b) > .5) {
-        card(Math.min(900, 2000 - 40 - (24 * .6 + 1.6) * .92 * lh() / 1.6), 200, [['ANTHROPIC_BASE_URL', acc()], ['  http://localhost:11434'], ['ANTHROPIC_AUTH_TOKEN', acc()], ['  ollama'], ['ANTHROPIC_API_KEY', acc()], ['  ""']]);
-        label('the model decides when', ORACLE[0], 1000, ink());
+        const c = card(Math.min(900, 2000 - 40 - (24 * .6 + 1.6) * .92 * lh() / 1.6), 200, [['ANTHROPIC_BASE_URL', acc()], ['  http://localhost:11434'], ['ANTHROPIC_AUTH_TOKEN', acc()], ['  ollama'], ['ANTHROPIC_API_KEY', acc()], ['  ""']]);
+        label('the model decides when', ORACLE[0], Math.max(1000, 200 + c.h + lh()), ink());
       }
       if (b > .5) {
         label(local ? 'local model (Ollama)' : 'cloud API model', ORACLE[0], TOP, local ? mag() : ink());
@@ -237,7 +237,7 @@
       label('MCP config rewritten', 1000, TOP + lh(), ink(), null, ta);
       if (b > .5) {
         const off = .45 * lh();
-        const V = [[HORN_LO, 'allow-list', 'right'], [[1536, 800], 'PreToolUse', 'right'], [[700, 1110], 'PostToolUse', null]];
+        const V = [[HORN_LO, 'allow-list', 'right'], [[1536, 800], 'PreToolUse', 'right'], [[500, 1110], 'PostToolUse', null]];
         V.forEach(([[x, y], name, al]) => {
           dot(x, y, 26, acc(), 1); ring(x, y, 44, acc(), 1);
           if (al) label(name, x - 60 - off, y + 12, acc(), 'right'); else label(name, x, y - 60 - off, acc());

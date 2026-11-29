@@ -208,7 +208,8 @@
             "The runtime (sandboxed execution, loop caps, session handling) has no security-vendor documentation at all across the four."
           ],
           "line": "Everyone has a story for what goes into the model and what comes out of it.",
-          "honest": "My read: the crowded controls sit where DLP, SASE and posture tools already sat."
+          "honest": "My read: the crowded controls sit where DLP, SASE and posture tools already sat.",
+          "src": "My catalogue, as of 18 November 2026"
         }
       ]
     },
@@ -253,7 +254,8 @@
           ],
           "html": "<div class=\"knobs\" role=\"group\" aria-label=\"Cut one leg\"><button type=\"button\" class=\"knob leg\" data-l=\"0\" aria-pressed=\"false\">Untrusted content</button><button type=\"button\" class=\"knob leg\" data-l=\"1\" aria-pressed=\"false\">Private data</button><button type=\"button\" class=\"knob leg\" data-l=\"2\" aria-pressed=\"false\">A way out</button></div><p class=\"readout\" id=\"legOut\" aria-live=\"polite\"></p>",
           "line": "You don't need all three legs closed, you need one closed reliably.",
-          "honest": "Illustrative: the break is a diagram, not a test."
+          "honest": "Illustrative: the break is a diagram, not a test.",
+          "src": "My catalogue, as of 18 November 2026"
         }
       ]
     },
@@ -325,7 +327,6 @@
       "draw": "close",
       "beats": [
         {
-          "h2": "The model asks. Own what does the doing.",
           "line": "All of this to say: treat the agent as a non-human identity operating on a human&rsquo;s credentials, own the harness as a security control, and pick at least one leg of the trifecta to cut reliably."
         }
       ]

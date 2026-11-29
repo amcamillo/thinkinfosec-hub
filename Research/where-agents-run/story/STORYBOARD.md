@@ -34,8 +34,9 @@ illustrative magenta document card dropped into the bowl.
 
 **The colour clash.** The skill's tones say teal = control or positive and magenta = risk. In this cover the magenta
 arms do fit (the hands are the risk surface), but the teal smoke is not a control. So:
-- the smoke is only ever shown under a **half veil** (scenes 1 and 2, where its colour is the point: input rising),
-  and never labelled in teal ink;
+- the smoke keeps its colour only where it carries the point: under a half veil in scene 1 (input rising), and under
+  the full veil in scenes 2 (the brain being swapped) and 6 (it is the untrusted-content leg). It's never labelled in
+  teal ink;
 - every overlay label for a control uses `--acc` teal ink on a card, never placed on the smoke;
 - magenta overlays mean risk or gaps; unpicked items are `--muted` at full opacity.
 
