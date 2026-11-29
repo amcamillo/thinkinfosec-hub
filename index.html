@@ -43,10 +43,13 @@
       <div class="masthead-tools">
         <p class="pill" id="signalPill" data-state="none"><span class="dot" aria-hidden="true"></span><span id="pillText" aria-live="polite">LISTENING FOR SIGNAL</span></p>
         <a class="mast-btn mast-li" href="https://www.linkedin.com/in/amcamillo/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span class="li-mark" aria-hidden="true">in</span><span class="btn-label">LinkedIn</span></a>
-        <a class="mast-btn mast-signal" id="enterSignal" href="https://thinkinfosec.github.io/Signal/" aria-label="Enter Signal full screen"><span class="dot" aria-hidden="true"></span><span class="btn-label">Enter Signal</span><span aria-hidden="true">⤢</span></a>
-        <div class="theme-toggle" role="group" aria-label="Colour theme">
-          <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
-          <button type="button" data-theme-set="light" aria-pressed="true">Light</button>
+        <a class="mast-btn mast-signal" id="enterSignal" data-cue="work" href="https://thinkinfosec.github.io/Signal/" aria-label="Enter Signal full screen"><span class="dot" aria-hidden="true"></span><span class="btn-label">Enter Signal</span><span aria-hidden="true">⤢</span></a>
+        <div class="mast-prefs">
+          <div class="theme-toggle" role="group" aria-label="Colour theme">
+            <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+            <button type="button" data-theme-set="light" aria-pressed="true">Light</button>
+          </div>
+          <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true" aria-label="Sounds on" data-cue="toggle"><span aria-hidden="true">♪</span><span class="btn-label">Sound</span></button>
         </div>
       </div>
     </div>
@@ -156,6 +159,7 @@
   <script src="catalog/catalog.js"></script>
   <script src="assets/hub/lib.js"></script>
   <script src="assets/hub/theme.js"></script>
+  <script src="assets/hub/sounds.js"></script>
   <script src="assets/hub/feeds.js"></script>
   <script src="assets/hub/render.js"></script>
   <script src="assets/hub/tabs.js"></script>
