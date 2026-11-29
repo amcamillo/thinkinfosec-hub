@@ -47,13 +47,12 @@
   syncCtl();
 
   RIP.init(k => {
-    const { ctx, view, seg, css, rnd, now, reduced, doc, label, card, pipe, drawPanes, setGauge, lh } = k;
+    const { ctx, view, seg, css, rnd, now, reduced, doc, label, card, pipe, drawPanes, setGauge, veil, lh } = k;
     const CHIP = [630, 513];
     // trace end nodes, clockwise from top left
     const N = [[464, 150], [348, 280], [293, 610], [490, 946], [767, 946], [964, 610], [910, 280], [797, 150]];
     const FACE_L = [183, 543], FACE_R = [1071, 544];
     const isFace = q => q.g === 'face-L' || q.g === 'face-R';
-    const outer = q => !isFace(q) && Math.hypot(q.cx - CHIP[0], q.cy - CHIP[1]) > 300;
     const lw = w => Math.max(w, (w * .45) / view.s);
     const mag = () => css('--mag-ink'), acc = () => css('--acc-ink'), muted = () => css('--muted'), ink = () => css('--ink');
     const t = () => reduced ? 0 : now() / 1000;
@@ -82,6 +81,7 @@
     RIP.scene('two-faces', p => {
       const e = seg(p, .55, .95);
       drawPanes(q => isFace(q) ? { a: 1 } : { a: 1 - .35 * e, g: .4 * e }, 1, .55 * e);
+      veil(.4 * e);
       if (e > .3) label('one brain', CHIP[0], CHIP[1] - 150, ink(), null, e);
       setGauge(false);
     });
@@ -89,17 +89,18 @@
     RIP.scene('the-tool', p => {
       const b1 = seg(p, 0, .3), swap = seg(p, .36, .62), fork = seg(p, .7, .95);
       drawPanes(faces(1 - swap, swap), 1, .25 * (1 - fork));
+      veil(.55 * b1 + .45 * fork);   // face colour is part of the point: half veil, full once the forks take over
       const side = swap < .5 ? acc() : mag();
       N.forEach(([x, y], i) => ring(x, y, 34, side, seg(b1, i / 10, i / 10 + .3) * (1 - fork * .6)));
       label('ARTEX', CHIP[0], CHIP[1] - 120, ink(), null, b1 * (1 - fork));
       label('authorised testing', FACE_L[0], 120, acc(), null, b1 * (1 - swap));
-      label('new handler', FACE_R[0], 120, mag(), null, swap);
+      label('new handler', FACE_R[0], 120, mag(), null, swap * (fork > .2 ? 0 : 1));
       if (fork > 0) {
         const spots = [[120, 150, 'fork'], [1142, 150, 'archive'], [120, 930, 'variant'], [1142, 930, 'ARTEX PRO']];
         spots.forEach(([ox, oy, name], j) => {
           const f = seg(fork, j * .12, j * .12 + .5), s = .2;
           drawPanes(q => isFace(q) ? null : {
-            a: .85 * f, k: s,
+            a: f, k: s, g: .65,   // grey ghosts: navy copies vanish on the dark theme
             dx: CHIP[0] + (q.cx - CHIP[0]) * s + (ox - CHIP[0]) * f - q.cx,
             dy: CHIP[1] + (q.cy - CHIP[1]) * s + (oy - CHIP[1]) * f - q.cy,
           }, { lead: 0 });
@@ -112,18 +113,19 @@
     RIP.scene('the-models', p => {
       const list = seg(p, .05, .3), pick = seg(p, .38, .6), notes = seg(p, .7, .95);
       drawPanes(faces(.35 + .65 * notes, .35 + .65 * pick), 1, 0);
+      veil(Math.max(list, notes * .7));
       const pulse = .6 + .4 * Math.sin(t() * 2.4);
       ring(CHIP[0], CHIP[1], 120, ink(), list * pulse * (1 - notes));
       if (list > 0 && notes < 1) {
         const models = ['Claude', 'GPT', 'DeepSeek Flash', 'GLM', 'Grok', 'Kimi'];
-        card(CHIP[0] - 170, CHIP[1] - 170, models.map((m, i) => [m, i === 2 && pick > .5 ? mag() : ink(), pick > .5 && i !== 2 ? .45 : 1]), { a: list * (1 - notes) });
+        card(CHIP[0] - 170, CHIP[1] - 170, models.map((m, i) => [m, pick > .5 ? (i === 2 ? mag() : muted()) : ink(), 1]), { a: list * (1 - notes) });
       }
       label('framed as a pen test', FACE_R[0], 120, mag(), null, pick * (1 - notes));
       if (notes > 0) {
         const names = ['session histories', 'ARTEX config', 'CLAUDE.md'];
         names.forEach((n, i) => {
           const f = seg(notes, i * .15, i * .15 + .6);
-          const x = 980 - f * 760, y = 380 + i * lh() * 1.15 - Math.sin(f * Math.PI) * 160;
+          const x = 980 - f * 760, y = 360 + i * Math.max(80, lh() * 1.2) - Math.sin(f * Math.PI) * 160;
           doc(x, y, 80, 58, { rot: (1 - f) * (rnd(i) - .5) * 1.4, a: f > 0 ? 1 : 0 });
           label(n, x + 70, y + 10, ink(), 'left', f > .95 ? 1 : 0);
         });
@@ -135,15 +137,16 @@
     RIP.scene('landscape', p => {
       const names = seg(p, .02, .2), gambit = seg(p, .28, .45), wipe = seg(p, .53, .7), fp = seg(p, .78, .95);
       drawPanes(faces(.2, .2), 1, .2 * gambit * (1 - fp));
+      veil(names);
       const FW = [['ARTEX', 1], ['Cairn', 1], ['Strix', 1], ['CyberStrikeAI', 1], ['Villager', 1], ['HexStrike AI', 1], ['Hermes Agent', 0], ['Claude Code', 0]];
       const team = [1, 2, 6], late = Math.max(gambit, fp);
       N.forEach(([x, y], i) => {
         const inTeam = team.includes(i), on = gambit > 0 && fp < .5 ? (inTeam ? 1 : .35) : 1;
-        const a = names * (fp > .5 ? .35 : on) * (wipe > .5 && fp < .5 && !inTeam ? 0 : 1);
-        ring(x, y, 34, FW[i][1] ? mag() : ink(), a * (inTeam && gambit > .5 ? 1 : .7));
+        const a = names * (fp > .5 ? 0 : on > .5 ? 1 : 0) * (wipe > .5 && fp < .5 && !inTeam ? 0 : 1);
+        ring(x, y, 34, FW[i][1] ? mag() : ink(), Math.max(a, names * .35));
         label(FW[i][0], x + (x < CHIP[0] ? -44 : 44), y + 10, FW[i][1] ? mag() : ink(), x < CHIP[0] ? 'right' : 'left', a);
       });
-      label('Norma (engine)', CHIP[0], CHIP[1] + 140, ink(), null, names * (late > .5 ? .35 : 1));
+      label('Norma (engine)', CHIP[0], CHIP[1] + 230, ink(), null, names * (late > .5 ? 0 : 1));
       if (gambit > 0 && fp < 1) {
         const g0 = [930, 760], a = gambit * (1 - fp);
         for (let i = 0; i < 27; i++) {
@@ -166,6 +169,7 @@
     RIP.scene('two-clocks', p => {
       const c1 = seg(p, .02, .3), c2 = seg(p, .36, .62), spray = seg(p, .7, .95);
       drawPanes(faces(.3 + .7 * spray, 1), 1, 0);
+      veil(c1);
       ring(CHIP[0], CHIP[1], 470, css('--line'), .9, 4);
       const mins = 29 * c1 + (180 - 29) * c2;
       arc(470, mins / 180, mag(), 1, 10);
@@ -188,8 +192,8 @@
 
     RIP.scene('intrusion', p => {
       const edge = seg(p, .02, .2), login = seg(p, .28, .45), gaps = seg(p, .53, .7), race = seg(p, .78, .95);
-      drawPanes(q => isFace(q) ? (q.g === 'face-L' ? { a: 1, g: .3 + .4 * race } : { a: 1 })
-        : { a: 1, g: edge * (outer(q) ? 0 : .7) * (1 - gaps) }, 1, 0);
+      drawPanes(q => q.g === 'face-L' ? { a: 1, g: .4 * race } : { a: 1 }, 1, 0);
+      veil(edge);
       const EDGES = [[0, 'partner portal'], [7, 'mobile backend'], [3, 'legacy service'], [4, 'employee app']];
       EDGES.forEach(([i, n]) => {
         const [x, y] = N[i];
@@ -224,6 +228,7 @@
       const busy = seg(p, .02, .3), same = seg(p, .36, .62), base = seg(p, .7, .95);
       const told = baseline ? base : 0, grey = same * (1 - told);
       drawPanes(faces(1 - grey, 1 - grey), 1, .3 * busy);
+      veil(.5 * busy);   // the faces losing colour is the point, so only half
       N.forEach(([x, y], i) => {
         for (let j = 0; j < 3; j++) {
           const a = t() * (1 + j * .3) + i + j * 2.1;
@@ -234,13 +239,14 @@
       label('yours?', FACE_L[0], 120, ink(), null, grey);
       label('yours?', FACE_R[0], 120, ink(), null, grey);
       label('not yours', FACE_R[0], 120, mag(), null, told);
-      if (!baseline) label('press the button', CHIP[0], 1030, muted(), null, base * .9);
+      if (!baseline) label('press the button', CHIP[0], 1030, muted(), null, base);
       setGauge(false);
     });
 
     RIP.scene('what-to-do', p => {
       const show = seg(p, .02, .4), clock = seg(p, .6, .95);
       drawPanes(faces(1, .4), 1, 0);
+      veil(show * (1 - clock) + clock);
       const on = ctl.filter(Boolean).length;
       N.forEach(([x, y], i) => {
         const closed = i < 7 && ctl[i];
@@ -248,7 +254,7 @@
         if (closed) box(x - 12, y - 10, 24, 20, acc(), acc(), show * (1 - clock * .6));
       });
       label('the one you missed', N[7][0] + 46, N[7][1] + 10, mag(), 'left', on === 7 ? show * (1 - clock) : 0);
-      if (on === 0) label('press a control', CHIP[0], 1030, muted(), null, show * .9 * (1 - clock));
+      if (on === 0) label('press a control', CHIP[0], 1030, muted(), null, show * (1 - clock));
       ring(CHIP[0], CHIP[1], 470, css('--line'), clock * .9, 4);
       arc(470, clock, acc(), clock, 10);
       label('contain inside 3 h', CHIP[0], 210, acc(), null, clock);

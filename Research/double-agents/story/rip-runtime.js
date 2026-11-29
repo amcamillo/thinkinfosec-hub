@@ -119,7 +119,7 @@
       const seg = (p, a, b) => ease((p - a) / (b - a));
       const css = n => getComputedStyle(root).getPropertyValue(n).trim();
       const rnd = i => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
-      const fsz = () => Math.max(22, 13 / view.s);
+      const fsz = () => Math.max(26, 16 / view.s);   // labels: 16px on screen at least
 
       function doc(x, y, w, h, o) {
         o = o || {};
@@ -157,7 +157,8 @@
           }
           boxes.push(box);
         }
-        ctx.globalAlpha = .88 * al; ctx.fillStyle = css('--bg'); ctx.beginPath(); ctx.roundRect(bx, y - fs * 1.05, w, fs * 1.5, fs * .3); ctx.fill();
+        ctx.globalAlpha = .96 * al; ctx.fillStyle = css('--bg'); ctx.strokeStyle = css('--line'); ctx.lineWidth = 1.5 / view.s;
+        ctx.beginPath(); ctx.roundRect(bx, y - fs * 1.05, w, fs * 1.5, fs * .3); ctx.fill(); ctx.stroke();
         ctx.globalAlpha = al; ctx.fillStyle = c || css('--ink'); ctx.fillText(t, x, y); ctx.restore();
       }
       function card(x, y, lines, o) {
@@ -210,6 +211,17 @@
         ctx.globalAlpha = 1;
       }
 
+      // veil(a): blur and fade everything drawn so far, so overlays drawn after it carry the frame. a: 0..1
+      const vc = document.createElement('canvas'), vx = vc.getContext('2d');
+      function veil(a) {
+        if (!(a > .01)) return;
+        if (vc.width !== cv.width || vc.height !== cv.height) { vc.width = cv.width; vc.height = cv.height; }
+        vx.clearRect(0, 0, vc.width, vc.height); vx.drawImage(cv, 0, 0);
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.filter = `blur(${(3.5 * a * dpr).toFixed(2)}px)`; ctx.globalAlpha = 1 - .55 * a;
+        ctx.drawImage(vc, 0, 0); ctx.restore();
+      }
+
       const gauge = document.getElementById('gauge');
       const gVal = document.getElementById('gVal'), gFill = document.getElementById('gFill'), gLabel = document.getElementById('gLabel'), gNote = document.getElementById('gNote');
       function setGauge(on, v, lab, note) {
@@ -232,7 +244,7 @@
       let cur = 0, prog = 0, step = -1, from = 0, target = 0, t0 = 0, dur = 1;
       const toImg = ev => { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left - view.ox) / view.s, (ev.clientY - r.top - view.oy) / view.s]; };
       const k = {
-        ctx, view, W, H, MID, panes, reduced, now, ease, seg, css, rnd, doc, label, card, pipe, along, drawPanes, setGauge,
+        ctx, view, W, H, MID, panes, reduced, now, ease, seg, css, rnd, doc, label, card, pipe, along, drawPanes, setGauge, veil,
         lh: () => fsz() * 1.6, halfShift: (p, d) => p.half === 'L' ? -d : d, canvas: cv, toImg, cur: () => cur, prog: () => prog,
       };
       // built-in scenes
