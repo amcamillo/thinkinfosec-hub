@@ -143,7 +143,9 @@
         ctx.save(); let fs = fsz(); ctx.font = `700 ${fs}px "Space Mono", monospace`;
         const L = (-view.ox + 4) / view.s, R = (view.aw - view.ox - 4) / view.s;
         let m = ctx.measureText(t), w = m.width + fs * .9;
-        if (w > R - L) { fs *= Math.max(.65, (R - L) / w); ctx.font = `700 ${fs}px "Space Mono", monospace`; m = ctx.measureText(t); w = m.width + fs * .9; }
+        // too wide: shrink, but never below 11px on screen; past that, cut the end with an ellipsis
+        if (w > R - L) { fs *= Math.max(11 / (fs * view.s), Math.min(1, (R - L) / w)); ctx.font = `700 ${fs}px "Space Mono", monospace`; m = ctx.measureText(t); w = m.width + fs * .9; }
+        while (w > R - L && t.length > 4) { t = t.slice(0, -2).trimEnd() + '…'; t = t.replace(/……$/, '…'); m = ctx.measureText(t); w = m.width + fs * .9; }
         let bx = align === 'left' ? x - fs * .45 : align === 'right' ? x - m.width - fs * .45 : x - w / 2;
         const shift = bx < L ? L - bx : bx + w > R ? R - bx - w : 0;
         bx += shift; x += shift;
