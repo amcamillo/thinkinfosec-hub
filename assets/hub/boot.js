@@ -37,18 +37,47 @@
 
   /* Orchestra tuning to A, synthesised (no files). The oboe gives A4, then strings, flute and basses
      join slightly sharp or flat and drift into tune. It fades in with the loader and fades out over
-     the crossfade to the hub. It respects the Sound pill (hub-sound) and browser autoplay rules:
-     if the browser won't start audio without a gesture (first visit, Safari), it stays silent. */
+     the crossfade to the hub. It respects the Sound pill (hub-sound) and plays once per browser session.
+     Browsers block audio until a gesture, so when the loader can't sound (nearly always on a fresh
+     load), the tuning plays instead on the visitor's first tap, click or key, then fades out itself. */
   function tuneIn() {
     var idle = { out: function () {} };
-    try { if (localStorage.getItem('hub-sound') === 'off') return idle; } catch (e) {}
+    var soundOff = function () { try { return localStorage.getItem('hub-sound') === 'off'; } catch (e) { return false; } };
+    if (soundOff()) return idle;
+    try { if (sessionStorage.getItem('hub-tuned')) return idle; } catch (e) {}
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return idle;
-    try { if (navigator.getAutoplayPolicy && navigator.getAutoplayPolicy('audiocontext') === 'disallowed') return idle; } catch (e) {}
-    var ctx, master, oscs = [];
+    var cur = null, gone = false; // gone: the loader has already crossfaded out
+    var mark = function () { try { sessionStorage.setItem('hub-tuned', '1'); } catch (e) {} };
+    function arm() {
+      function go(e) {
+        if (e && e.target && e.target.closest && e.target.closest('#soundToggle')) return; // don't play on the tap that mutes
+        removeEventListener('pointerdown', go, true); removeEventListener('keydown', go, true);
+        if (cur || soundOff()) return;
+        try { var c = new AC(); c.resume().catch(function () {}); cur = play(c); mark(); } catch (err) { return; }
+        if (gone) setTimeout(cur.out, 2600);
+      }
+      addEventListener('pointerdown', go, true); addEventListener('keydown', go, true);
+    }
+    var blocked = false;
+    try { blocked = navigator.getAutoplayPolicy && navigator.getAutoplayPolicy('audiocontext') === 'disallowed'; } catch (e) {}
+    if (blocked) arm();
+    else {
+      try {
+        var c0 = new AC(); c0.resume().catch(function () {}); cur = play(c0);
+        setTimeout(function () { // still suspended: autoplay blocked, wait for a gesture instead
+          if (c0.state === 'running') { mark(); return; }
+          try { c0.close(); } catch (e) {}
+          cur = null; arm();
+        }, 300);
+      } catch (e) { arm(); }
+    }
+    return { out: function () { gone = true; if (cur) cur.out(); } };
+  }
+
+  function play(ctx) {
+    var master, oscs = [];
     try {
-      ctx = new AC();
-      if (ctx.state === 'suspended') ctx.resume().catch(function () {});
       var t0 = ctx.currentTime + 0.05;
       var comp = ctx.createDynamicsCompressor();
       comp.threshold.value = -12; comp.ratio.value = 3;
@@ -92,7 +121,7 @@
         out.connect(dry); out.connect(verb);
         o.start(at); lfo.start(at); oscs.push(o, lfo);
       });
-    } catch (e) { return idle; }
+    } catch (e) { return { out: function () {} }; }
     var ended = false;
     return {
       out: function () { // smooth fade out across the crossfade, then release the device
