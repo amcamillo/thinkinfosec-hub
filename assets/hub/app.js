@@ -30,7 +30,7 @@
     R.list($('videoGrid'), videos, v => R.card(v, 'YouTube'), n => R.listening(n, 'videos appear when the feed is reachable'));
   }
   function renderNews(lane) {
-    R.list($('newsList'), L.filterBy(news, 'cat', lane), (n, i) => R.headlineRow(n, i, now, { thumb: true }), n => R.listening(n, 'no headlines in this lane yet'));
+    R.list($('newsList'), L.filterBy(news, 'cat', lane), (n, i) => R.headlineRow(n, i, now, { thumb: true, insight: true }), n => R.listening(n, 'no headlines in this lane yet'));
   }
   function renderFront() {
     const front = L.frontPage(news, 4);
@@ -45,7 +45,6 @@
     R.list($('latestRail'), latest, x => R.card(Object.assign({}, x[1], { summary: '' }), x[0], x[2], { trace: true }), 'Nothing new yet.');
   }
 
-  R.outcomes($('outcomesBand'), tools);
   R.outcomes($('toolsOutcomes'), tools);
   R.chips($('toolChips'), all(pairs(L.ORIGINS)), renderTools);
   R.chips($('guideChips'), [{ value: 'all', label: 'All', count: guides.length }].concat(

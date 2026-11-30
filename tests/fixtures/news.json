@@ -8,7 +8,13 @@
       "summary": "Cyber summary text.",
       "ts": 1795597200000,
       "link": "https://example.com/cyber",
-      "image": "https://img.example/lead.png"
+      "image": "https://img.example/lead.png",
+      "insight": {
+        "core": "Fixture core message about ransomware crews.",
+        "ai": "",
+        "cyber": "Fixture cyber implication.",
+        "geo": "Fixture hybrid-war implication."
+      }
     },
     {
       "source": "Fixture Lab",

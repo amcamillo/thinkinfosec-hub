@@ -69,9 +69,11 @@ test('every tab renders from a direct link with no errors', async () => {
 test('panels show feed and corpus content', async () => {
   const { context, page } = await open('#news');
   assert.equal(await page.getAttribute('#signalPill', 'data-state'), 'live');
-  assert.equal(await page.locator('#newsList li').count(), 4);
+  assert.equal(await page.locator('#newsList > li').count(), 4);
+  assert.match(await page.textContent('#newsList .insight-core'), /Fixture core message/);
+  assert.deepEqual(await page.locator('#newsList .insight-tag').allTextContents(), ['Cyber', 'Hybrid war']);
   await page.click('#newsChips [data-value="ai"]');
-  assert.equal(await page.locator('#newsList li').count(), 1);
+  assert.equal(await page.locator('#newsList > li').count(), 1);
   await page.click('#tab-research');
   assert.match(await page.textContent('#researchList'), /Fixture Medium article on agent identity/);
   assert.ok(await page.locator('#researchList .card').count() > 10);
@@ -81,6 +83,8 @@ test('panels show feed and corpus content', async () => {
   assert.equal(await page.locator('#toolsOutcomes .band').count(), 1);
   await page.click('#tab-front');
   assert.match(await page.textContent('#leadStory'), /Fixture cyber headline/);
+  assert.equal(await page.locator('#panel-front .band').count(), 0);
+  assert.equal(await page.locator('#liveWire .insight').count(), 0);
   assert.equal(await page.locator('#liveWire li').count(), 3);
   await context.close();
 });
@@ -152,7 +156,7 @@ test('feeds down with a cache: snapshot label', async () => {
   await page.reload();
   await page.waitForFunction(() => document.getElementById('signalPill').dataset.state !== 'none' || /NO SIGNAL/.test(document.getElementById('pillText').textContent));
   assert.match(await page.textContent('#pillText'), /SIGNAL SNAPSHOT/);
-  assert.equal(await page.locator('#newsList li').count(), 4);
+  assert.equal(await page.locator('#newsList > li').count(), 4);
   await context.close();
 });
 
@@ -168,11 +172,11 @@ test('lead story shows the publisher image, wire stays text-only', async () => {
 
 test('news rows show thumbs, drop insecure images, remove broken ones', async () => {
   const { context, page, errors } = await open('#news');
-  assert.equal(await page.locator('#newsList li').count(), 4);
-  await page.waitForFunction(() => document.querySelectorAll('#newsList li')[2].querySelectorAll('img').length === 0);
+  assert.equal(await page.locator('#newsList > li').count(), 4);
+  await page.waitForFunction(() => document.querySelectorAll('#newsList > li')[2].querySelectorAll('img').length === 0);
   assert.deepEqual(await page.$$eval('#newsList img', is => is.map(i => i.getAttribute('src'))), ['https://img.example/lead.png', 'https://img.example/ai.png']);
-  assert.equal(await page.locator('#newsList li', { hasText: 'insecure image' }).locator('img').count(), 0);
-  assert.equal(await page.locator('#newsList li', { hasText: 'chip export' }).locator('img').count(), 0);
+  assert.equal(await page.locator('#newsList > li', { hasText: 'insecure image' }).locator('img').count(), 0);
+  assert.equal(await page.locator('#newsList > li', { hasText: 'chip export' }).locator('img').count(), 0);
   assert.deepEqual(errors, []);
   await context.close();
 });

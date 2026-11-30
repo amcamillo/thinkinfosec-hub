@@ -52,6 +52,18 @@ test('youtubeId', () => {
   assert.equal(L.youtubeId('https://example.com'), null);
 });
 
+test('insightOf keeps the core message and only the fields with an implication', () => {
+  const v = L.insightOf({ core: ' Core. ', ai: '', cyber: 'Patch.', geo: 'State actor.' });
+  assert.equal(v.core, 'Core.');
+  assert.deepEqual(v.impacts.map(x => x.label), ['Cyber', 'Hybrid war']);
+  assert.equal(L.insightOf({ core: '', cyber: 'x' }), null);
+  assert.equal(L.insightOf('core'), null);
+  assert.equal(L.insightOf({ core: 'C', ai: 42 }).impacts.length, 0);
+  assert.ok(L.insightOf({ core: 'x '.repeat(400) }).core.length <= 241);
+  const [item] = L.newsItems({ items: [{ cat: 'ai', title: 'T', ts: 1, insight: { core: 'C', ai: 'A' } }] });
+  assert.equal(item.insight.impacts[0].text, 'A');
+});
+
 test('newsItems rejects non-https feed links', () => {
   const items = L.newsItems({ items: [{ cat: 'ai', title: 'Rel', ts: 1, link: 'Research/x/' }] });
   assert.equal(items[0].url, null);

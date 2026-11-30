@@ -158,6 +158,14 @@ a:hover { text-decoration-color: var(--acc); text-decoration-thickness: 2px; }
 .headline { margin: 0 0 2px; font-size: 1rem; line-height: 1.3; }
 .headline a { text-decoration: none; }
 .more { display: inline-block; margin-top: 8px; color: var(--muted); }
+/* Signal's AI read under each News headline: core message, then field-of-impact rows. */
+.insight { margin-top: 6px; }
+.insight-core { margin: 0 0 4px; font-size: 0.92rem; line-height: 1.4; }
+.insight-impacts { list-style: none; margin: 0; padding: 0; font-size: 0.85rem; line-height: 1.35; color: var(--muted); }
+.news-list .insight-impacts li { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; padding: 2px 0; }
+.insight-tag { font: 700 0.68rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; padding-top: 2px; }
+.insight-tag::before { content: "● "; }
+@media (max-width: 480px) { .news-list .insight-impacts li { grid-template-columns: 1fr; gap: 0; } }
 
 .rail { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }

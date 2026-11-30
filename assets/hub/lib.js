@@ -72,6 +72,15 @@
   const byTs = (a, b) => (b.ts || 0) - (a.ts || 0);
   const dated = c => (c.date ? Date.parse(c.date) || 0 : 0);
 
+  // Signal's AI read of a headline: the core message plus its AI, cyber and hybrid-war implications.
+  const IMPACT_FIELDS = [['ai', 'AI'], ['cyber', 'Cyber'], ['geo', 'Hybrid war']];
+  function insightOf(v) {
+    if (!v || typeof v !== 'object') return null;
+    const pick = k => (typeof v[k] === 'string' ? clip(v[k].trim(), 240) : '');
+    const core = pick('core');
+    if (!core) return null;
+    return { core, impacts: IMPACT_FIELDS.map(([k, label]) => ({ key: k, label, text: pick(k) })).filter(x => x.text) };
+  }
   function newsItems(feed) {
     const items = feed && Array.isArray(feed.items) ? feed.items : [];
     return items
@@ -79,7 +88,8 @@
       .map(i => ({
         key: 'news:' + i.ts + ':' + i.title, title: i.title, cat: i.cat, ts: i.ts,
         summary: typeof i.summary === 'string' ? i.summary : '', source: String(i.source || ''), url: isExternal(safeUrl(i.link)) ? safeUrl(i.link) : null,
-        image: isExternal(safeUrl(i.image)) ? safeUrl(i.image) : null
+        image: isExternal(safeUrl(i.image)) ? safeUrl(i.image) : null,
+        insight: insightOf(i.insight)
       }))
       .filter(isRelevant)
       .sort(byTs);
@@ -236,7 +246,7 @@
 
   return {
     LANES, ORIGINS, GUIDE_GROUPS, safeUrl, isExternal, clip, timeAgo, formatDay, formatDate, formatTime, isStale,
-    mediumKey, youtubeId, newsItems, mediaItems, researchItems, videoItems, toolItems, guideItems,
+    mediumKey, youtubeId, insightOf, newsItems, mediaItems, researchItems, videoItems, toolItems, guideItems,
     isRelevant, frontPage, filterBy, searchEntries, search, signalPill, channel, utcTime, traceSpec
   };
 });
