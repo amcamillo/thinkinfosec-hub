@@ -66,6 +66,34 @@ test('every tab renders from a direct link with no errors', async () => {
   }
 });
 
+test('every local script and stylesheet carries the same cache-busting version', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const refs = [...html.matchAll(/(?:src|href)="((?:assets|catalog)\/[^"]+\.(?:js|css)[^"]*)"/g)].map(m => m[1]);
+  assert.ok(refs.length >= 10, 'found the asset links');
+  const versions = new Set(refs.map(r => (r.match(/\?v=([\w.-]+)$/) || [])[1]));
+  assert.equal(versions.size, 1, 'one version token: ' + [...versions].join(', '));
+  assert.ok([...versions][0], 'every link has ?v=');
+});
+
+test('a missing element does not blank the page (stale app.js meets newer index.html)', async () => {
+  const context = await browser.newContext();
+  await context.route(/i\.ytimg\.com|medium\.com|img\.example/, r => r.abort());
+  await feeds(context, 'up');
+  await context.route(/\/index\.html$/, route => route.fulfill({
+    contentType: 'text/html',
+    body: fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').replace('<div id="toolsOutcomes"></div>', '')
+  }));
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto(base);
+  await page.waitForFunction(() => !document.documentElement.classList.contains('booting'));
+  await page.waitForFunction(() => document.querySelectorAll('#liveWire > li').length === 3);
+  assert.match(await page.textContent('#leadStory'), /Fixture cyber headline/);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
 test('panels show feed and corpus content', async () => {
   const { context, page } = await open('#news');
   assert.equal(await page.getAttribute('#signalPill', 'data-state'), 'live');
