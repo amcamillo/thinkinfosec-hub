@@ -1,6 +1,10 @@
 (async function () {
   const L = window.HubLib, R = window.HubRender;
-  const $ = id => document.getElementById(id);
+  // A missing element (say, a cached app.js meeting a newer index.html) must not blank the page:
+  // hand back a detached stand-in and say so in the console.
+  const $ = id => document.getElementById(id) || (console.warn('hub: #' + id + ' is missing'), document.createElement('div'));
+  // Each section renders on its own, so one failure leaves the rest of the page up.
+  const safe = (name, fn) => { try { fn(); } catch (err) { console.error('hub: ' + name + ' failed', err); } };
   const now = Date.now();
   const cat = window.THINKINFOSEC_CATALOG;
   const corpus = cat && cat.corpus && Array.isArray(cat.corpus.items) ? cat.corpus.items : [];
@@ -45,43 +49,54 @@
     R.list($('latestRail'), latest, x => R.card(Object.assign({}, x[1], { summary: '' }), x[0], x[2], { trace: true }), 'Nothing new yet.');
   }
 
-  R.outcomes($('toolsOutcomes'), tools);
-  R.chips($('toolChips'), all(pairs(L.ORIGINS)), renderTools);
-  R.chips($('guideChips'), [{ value: 'all', label: 'All', count: guides.length }].concat(
-    pairs(L.GUIDE_GROUPS).map(o => Object.assign(o, { count: guides.filter(g => g.group === o.value).length }))), renderGuides);
-  R.chips($('researchChips'), all([{ value: 'hub', label: 'Hub' }, { value: 'medium', label: 'Medium' }]), renderResearch);
-  R.chips($('newsChips'), all(pairs(L.LANES)), renderNews);
-  renderTools('all'); renderGuides('all'); renderResearch('all'); renderVideos(); renderNews('all'); renderFront();
-  $('dateline').textContent = L.formatDay(now).toUpperCase();
-
-  const search = window.HubSearch.init({
-    form: $('searchForm'), input: $('q'), status: $('searchStatus'), results: $('searchResults'),
-    entries: () => L.searchEntries({ news, research, videos, tools, guides })
-  });
-
-  const [newsRes, mediaRes] = await Promise.all([window.HubFeeds.load('news.json'), window.HubFeeds.load('media.json')]);
   try {
-    news = L.newsItems(newsRes.data);
-    const media = L.mediaItems(mediaRes.data);
-    research = L.researchItems(corpus, media);
-    videos = L.videoItems(corpus, media);
-    renderNews(R.activeChip($('newsChips')));
-    renderResearch(R.activeChip($('researchChips')));
-    renderVideos();
-    renderFront();
+    safe('outcomes', () => R.outcomes($('toolsOutcomes'), tools));
+    safe('tools', () => { R.chips($('toolChips'), all(pairs(L.ORIGINS)), renderTools); renderTools('all'); });
+    safe('guides', () => {
+      R.chips($('guideChips'), [{ value: 'all', label: 'All', count: guides.length }].concat(
+        pairs(L.GUIDE_GROUPS).map(o => Object.assign(o, { count: guides.filter(g => g.group === o.value).length }))), renderGuides);
+      renderGuides('all');
+    });
+    safe('research', () => { R.chips($('researchChips'), all([{ value: 'hub', label: 'Hub' }, { value: 'medium', label: 'Medium' }]), renderResearch); renderResearch('all'); });
+    safe('news', () => { R.chips($('newsChips'), all(pairs(L.LANES)), renderNews); renderNews('all'); });
+    safe('videos', renderVideos);
+    safe('front', renderFront);
+    safe('dateline', () => { $('dateline').textContent = L.formatDay(now).toUpperCase(); });
 
-    R.pill($('signalPill'), L.signalPill(newsRes, now, news.length));
-    const stamp = $('newsStamp');
-    if (newsRes.data && L.isStale(newsRes.data.generated, now, 6)) {
-      stamp.className = 'notice';
-      stamp.textContent = 'These headlines are more than 6 hours old. Signal may be paused.';
-    } else if (newsRes.data) {
-      stamp.className = 'stamp';
-      stamp.textContent = 'Snapshot built ' + L.formatTime(Date.parse(newsRes.data.generated));
+    let search = null;
+    safe('search', () => {
+      search = window.HubSearch.init({
+        form: $('searchForm'), input: $('q'), status: $('searchStatus'), results: $('searchResults'),
+        entries: () => L.searchEntries({ news, research, videos, tools, guides })
+      });
+    });
+
+    const [newsRes, mediaRes] = await Promise.all([window.HubFeeds.load('news.json'), window.HubFeeds.load('media.json')]);
+    try {
+      news = L.newsItems(newsRes.data);
+      const media = L.mediaItems(mediaRes.data);
+      research = L.researchItems(corpus, media);
+      videos = L.videoItems(corpus, media);
+    } catch (err) {
+      console.error('hub: feeds could not be read', err);
     }
-    if ($('q').value.trim()) search.run();
-  } catch (err) {
-    R.pill($('signalPill'), L.signalPill(null, now, 0));
+    safe('news', () => renderNews(R.activeChip($('newsChips'))));
+    safe('research', () => renderResearch(R.activeChip($('researchChips'))));
+    safe('videos', renderVideos);
+    safe('front', renderFront);
+    safe('signal pill', () => R.pill($('signalPill'), L.signalPill(newsRes && newsRes.data ? newsRes : null, now, news.length)));
+    safe('news stamp', () => {
+      const stamp = $('newsStamp');
+      if (newsRes.data && L.isStale(newsRes.data.generated, now, 6)) {
+        stamp.className = 'notice';
+        stamp.textContent = 'These headlines are more than 6 hours old. Signal may be paused.';
+      } else if (newsRes.data) {
+        stamp.className = 'stamp';
+        stamp.textContent = 'Snapshot built ' + L.formatTime(Date.parse(newsRes.data.generated));
+      }
+    });
+    safe('search', () => { if (search && $('q').value.trim()) search.run(); });
+  } finally {
+    if (window.HubBoot) window.HubBoot.done(); // always lift the load screen, even after a failure
   }
-  if (window.HubBoot) window.HubBoot.done(); // feeds are rendered: lift the load screen
 })();
