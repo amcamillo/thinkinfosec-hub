@@ -109,12 +109,29 @@
     }
   }
 
+  function insightBlock(insight) {
+    const box = el('div', 'insight');
+    box.append(el('p', 'insight-core', insight.core));
+    if (insight.impacts.length) {
+      const ul = el('ul', 'insight-impacts');
+      ul.setAttribute('aria-label', 'Field of impact');
+      insight.impacts.forEach(x => {
+        const row = el('li');
+        row.append(el('span', 'insight-tag lane-' + x.key, x.label), el('span', null, x.text));
+        ul.append(row);
+      });
+      box.append(ul);
+    }
+    return box;
+  }
+
   function headlineRow(item, index, now, opts) {
     const li = el('li');
     const body = el('div');
     const h = el('h4', 'headline');
     h.append(titleNode(item));
     body.append(el('span', 'kicker lane-' + item.cat, L.LANES[item.cat]), h, el('span', 'meta', item.source + ' · ' + L.timeAgo(item.ts, now)));
+    if (opts && opts.insight && item.insight) body.append(insightBlock(item.insight));
     li.append(el('span', 'num', L.channel(index + 1)), body);
     if (opts && opts.thumb) {
       li.classList.add('has-thumb');
