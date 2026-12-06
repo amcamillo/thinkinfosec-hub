@@ -1,0 +1,59 @@
+/* Gateway traffic interactive in the ThinkInfoSec visual grammar (light theme tokens from thinkinfosec-style),
+ * matching topology.css: gradient backdrop, one rounded white card, kicker, heavy title, legend and source line. */
+.sb { --t-strong: #0D1F3C; --t-body: #172B4D; --t-mute: #586579; --t-bd: rgba(13, 31, 60, .08); --t-hair: rgba(13, 31, 60, .08);
+  --t-teal: #0097A7; --t-teal-text: #007A89; --t-pink: #FF2D78; --t-pink-label: #C70F57; --t-amber: #E09F1F;
+  --t-glass: rgba(255, 255, 255, .62); --t-shadow: 0 1px 2px rgba(13, 31, 60, .04), 0 6px 18px rgba(13, 31, 60, .06);
+  position: relative; isolation: isolate; overflow: hidden;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--t-body);
+  padding: 26px; border-radius: 34px;
+  background:
+    radial-gradient(70% 70% at 0% 100%, rgba(255, 143, 184, .75), transparent 70%),
+    radial-gradient(65% 65% at 100% 0%, rgba(127, 221, 232, .8), transparent 70%),
+    linear-gradient(135deg, #F6EEF6, #EAF5F8); }
+.sb::before, .sb::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(56px); pointer-events: none; }
+.sb::before { width: 46%; aspect-ratio: 1; left: -10%; bottom: -12%; background: radial-gradient(circle, rgba(255, 45, 120, .55), rgba(255, 45, 120, 0) 70%); }
+.sb::after { width: 52%; aspect-ratio: 1; right: -12%; top: -16%; background: radial-gradient(circle, rgba(0, 191, 207, .6), rgba(0, 191, 207, 0) 70%); }
+.sb-card { position: relative; overflow: hidden; isolation: isolate;
+  background: rgba(255, 255, 255, .7); -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, .85); border-radius: 28px; padding: 30px 30px 20px;
+  box-shadow: 0 30px 80px rgba(13, 31, 60, .14), 0 2px 6px rgba(13, 31, 60, .05), inset 0 1px 0 rgba(255, 255, 255, .9); }
+.sb-card::before, .sb-card::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(60px); pointer-events: none; }
+.sb-card::before { width: 38%; aspect-ratio: 1; left: 30%; top: 26%; background: radial-gradient(circle, rgba(0, 191, 207, .22), transparent 70%); }
+.sb-card::after { width: 30%; aspect-ratio: 1; right: 2%; bottom: 4%; background: radial-gradient(circle, rgba(255, 45, 120, .12), transparent 70%); }
+.sb .sb-node { filter: drop-shadow(0 4px 10px rgba(13, 31, 60, .07)); }
+.sb .sb-gwp { filter: drop-shadow(0 14px 30px rgba(0, 191, 207, .2)); }
+.sb-kicker { margin: 0; display: flex; align-items: center; gap: 8px; font-size: .74rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--t-mute); }
+.sb-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--t-teal); flex: none; box-shadow: 0 0 0 4px rgba(0, 151, 167, .15), 0 0 12px rgba(0, 191, 207, .6); }
+.sb .sb-card .sb-title { font-family: inherit; margin: 8px 0 4px; font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; color: var(--t-strong); }
+.sb-sub { margin: 0 0 16px; font-size: .95rem; line-height: 1.5; color: var(--t-mute); }
+.sb svg { display: block; width: 100%; height: auto; }
+.sb-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.sb-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.sb-steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.sb button { font: 600 .74rem/1 inherit; font-family: inherit; color: var(--t-body); background: var(--t-glass); border: 1px solid var(--t-bd); box-shadow: var(--t-shadow); transition: background .2s, border-color .2s, box-shadow .25s;
+  border-radius: 999px; padding: 8px 15px 8px 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.sb button span { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 1px solid rgba(13, 31, 60, .12); font-size: .66rem; font-weight: 700; }
+.sb button[aria-pressed="true"] { background: linear-gradient(135deg, #00A9BA, #00879A); color: #fff; border-color: transparent; box-shadow: 0 6px 18px rgba(0, 151, 167, .35); }
+.sb button[aria-pressed="true"] span { color: var(--t-teal-text); border-color: #fff; }
+.sb button:hover:not(:disabled) { border-color: rgba(0, 151, 167, .4); }
+.sb button:focus-visible { outline: 2px solid var(--t-teal); outline-offset: 2px; }
+.sb button:disabled { opacity: .45; cursor: default; }
+.sb .sb-replay { padding: 7px 13px; }
+.sb-status { margin-top: 12px; padding: 14px 18px; border-radius: 22px; border: 1px solid var(--t-bd); background: var(--t-glass); box-shadow: var(--t-shadow); }
+.sb-status p { margin: 0; font-size: .88rem; line-height: 1.5; color: var(--t-body); }
+.sb-status .sb-status-head { font-weight: 800; font-size: 1rem; letter-spacing: -.01em; color: var(--t-strong); margin-bottom: 2px; }
+.sb-log { list-style: none; margin: 8px 2px 0; padding: 0; font: .74rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--t-mute); min-height: 1.6em; }
+.sb-log li::before { content: "› "; color: var(--t-teal-text); }
+.sb-log li.amber { color: #8A5A00; }
+.sb-log li.mag { color: var(--t-pink-label); }
+.sb-foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--t-hair); }
+.sb-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .74rem; color: var(--t-mute); }
+.sb-leg { display: inline-flex; align-items: center; gap: 7px; }
+.sb-mk { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.sb-mk-req { background: var(--t-teal); }
+.sb-mk-bad { background: #fff; box-shadow: inset 0 0 0 2px var(--t-pink); }
+.sb-mk-alert { width: 16px; height: 9px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--t-amber); }
+.sb-mk-stop { width: 16px; height: 9px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px var(--t-pink); }
+.sb-src { margin: 8px 0 0; font-size: .7rem; color: var(--t-mute); }
+@media (max-width: 680px) { .sb-scroll svg { width: 660px; max-width: none; } }
+@media (max-width: 520px) { .sb { padding: 10px; border-radius: 24px; } .sb-card { padding: 18px 14px 14px; border-radius: 22px; } .sb button { font-size: .7rem; } }

@@ -3,6 +3,104 @@
   "generated_from": "Research/*/meta.json",
   "items": [
     {
+      "id": "research-falcon-ai-gateway-outcomes",
+      "slug": "falcon-ai-gateway-outcomes",
+      "url": "https://amcamillo.github.io/thinkinfosec-hub/Research/falcon-ai-gateway-outcomes/",
+      "title": "Why AI Gateways after all?",
+      "headline": "Why AI Gateways after all? Falcon AI Gateway in my lab, and the production and developer challenges it answers",
+      "summary": "Why put a gateway in the AI path at all? Production and developer challenge cases, tested hands-on with Falcon AI Gateway: tokenomics, the Kill Switch and outcome-led AI security.",
+      "published": "2026-12-04",
+      "updated": "2026-12-04",
+      "author": "Andre Camillo",
+      "cover": "https://amcamillo.github.io/thinkinfosec-hub/Research/falcon-ai-gateway-outcomes/cover.webp",
+      "reading_minutes": 18,
+      "pillar": "technology",
+      "people": [
+        "thought-leadership",
+        "teaching"
+      ],
+      "processes": [
+        "govern-assure",
+        "architect-zt",
+        "respond-recover",
+        "build-demo"
+      ],
+      "tech": [
+        62,
+        21,
+        54
+      ],
+      "themes": [
+        "securing-ai",
+        "agentic-threats",
+        "identity-access"
+      ],
+      "frameworks": [
+        "owasp-llm-top-10",
+        "owasp-agentic"
+      ],
+      "regions": [
+        "global"
+      ],
+      "tags": [
+        "falcon-guardian",
+        "falcon-ai-gateway",
+        "ai-gateway",
+        "kill-switch",
+        "tokenomics",
+        "finops",
+        "mcp",
+        "prompt-injection",
+        "shadow-ai",
+        "ai-bootcamp",
+        "coding-agents",
+        "devsecops"
+      ],
+      "vendors": [
+        "crowdstrike",
+        "openai",
+        "microsoft",
+        "kong",
+        "portkey"
+      ],
+      "caveats": {
+        "ai_assisted": true,
+        "not_legal_advice": true
+      },
+      "sources": [
+        {
+          "url": "https://siliconangle.com/2026/09/01/crowdstrike-launches-falcon-guardian-to-police-ai-agents-at-the-endpoint/",
+          "host": "siliconangle.com",
+          "text": "SiliconANGLE covered the launch"
+        },
+        {
+          "url": "https://www.crowdstrike.com/en-us/blog/falcon-ai-gateway-one-control-point-for-ai-traffic/",
+          "host": "crowdstrike.com",
+          "text": "one control point for AI traffic"
+        },
+        {
+          "url": "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/",
+          "host": "genai.owasp.org",
+          "text": "Unbounded Consumption"
+        },
+        {
+          "url": "https://www.databricks.com/blog/governing-coding-agent-sprawl-unity-ai-gateway",
+          "host": "databricks.com",
+          "text": "coding agent sprawl"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/llm-gateway",
+          "host": "code.claude.com",
+          "text": "how to run Claude Code through an LLM gateway"
+        },
+        {
+          "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-introduces-ai-kill-switch/",
+          "host": "crowdstrike.com",
+          "text": "launch blog"
+        }
+      ]
+    },
+    {
       "id": "research-context-vs-mcp",
       "slug": "context-vs-mcp",
       "url": "https://amcamillo.github.io/thinkinfosec-hub/Research/context-vs-mcp/",
