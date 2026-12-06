@@ -1,0 +1,27 @@
+{
+  "type": "stats",
+  "title": "The policy said alert, so the gateway alerted",
+  "subtitle": "Nine requests in a lab tenant is not a benchmark, but it shows the gateway doing exactly what its policy told it to.",
+  "eyebrow": "ThinkInfoSec \u00b7 Lab notes",
+  "caption": "My own test tenant, 26 Nov to 3 Dec 2026, policies in alert mode. A few test prompts, not production traffic.",
+  "cards": [
+    {
+      "value": "9",
+      "label": "requests through Falcon AI Gateway",
+      "source": "AI Gateway Overview, last 7 days",
+      "tone": "neutral"
+    },
+    {
+      "value": "6",
+      "label": "prompts flagged and alerted",
+      "source": "Guardian Prompt logs, 3 Dec 2026",
+      "tone": "teal"
+    },
+    {
+      "value": "14",
+      "label": "alerts on one test application",
+      "source": "Guardian Prompt activity, 3 Dec 2026",
+      "tone": "teal"
+    }
+  ]
+}

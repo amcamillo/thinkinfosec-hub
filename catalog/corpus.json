@@ -856,6 +856,32 @@
       "description": "Why stuffed context drives hallucination, what compaction drops, and how MCP fits RAG.",
       "date": "2026-11-26",
       "thumb": "Research/context-vs-mcp/cover.webp"
+    },
+    {
+      "id": "research-falcon-ai-gateway-outcomes",
+      "title": "Why AI Gateways after all?",
+      "kind": "research",
+      "origin": "hub",
+      "pillar": "technology",
+      "people": [
+        "thought-leadership",
+        "teaching"
+      ],
+      "processes": [
+        "govern-assure",
+        "architect-zt",
+        "respond-recover",
+        "build-demo"
+      ],
+      "tech": [
+        62,
+        21,
+        54
+      ],
+      "link": "Research/falcon-ai-gateway-outcomes/",
+      "description": "Why put a gateway in the AI path at all? Production and developer challenge cases, tested hands-on with Falcon AI Gateway: tokenomics, the Kill Switch and outcome-led AI security.",
+      "date": "2026-12-04",
+      "thumb": "Research/falcon-ai-gateway-outcomes/cover.webp"
     }
   ]
 }

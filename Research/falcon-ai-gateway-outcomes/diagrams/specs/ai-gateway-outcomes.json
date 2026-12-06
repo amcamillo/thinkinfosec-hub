@@ -1,0 +1,27 @@
+{
+  "type": "entity",
+  "title": "One chokepoint, four business outcomes",
+  "subtitle": "Put the gateway between your apps and the model providers, and spend, data, identity and incident cutoff all get a single place to live.",
+  "eyebrow": "ThinkInfoSec · Outcome map",
+  "caption": "Capabilities per CrowdStrike's Falcon Guardian documentation, Nov 2026. Grouping them into outcomes comes from my own outcome research, and it's how I'm structuring the bootcamp.",
+  "focus": "gw",
+  "entities": [
+    { "id": "gw", "kind": "tool", "title": "Falcon AI Gateway", "sub": "Hosted, inline", "tone": "teal" },
+    { "id": "apps", "kind": "actor", "title": "Apps and agents", "sub": "App or personal keys", "tone": "neutral" },
+    { "id": "llm", "kind": "model", "title": "LLM providers", "sub": "8 supported", "tone": "neutral" },
+    { "id": "spend", "kind": "asset", "title": "Tokenomics and spend", "sub": "Metered tokens, budgets", "tone": "teal" },
+    { "id": "data", "kind": "asset", "title": "Data protection", "sub": "Block, redact (403)", "tone": "teal" },
+    { "id": "ident", "kind": "asset", "title": "Identity and keys", "sub": "Vaulted keys, Entra SCIM", "tone": "teal" },
+    { "id": "ir", "kind": "asset", "title": "Incident cutoff", "sub": "AI Kill Switch", "tone": "teal" },
+    { "id": "siem", "kind": "tool", "title": "Next-Gen SIEM", "sub": "Prompt logs, findings", "tone": "neutral" }
+  ],
+  "relations": [
+    { "from": "apps", "to": "gw", "verb": "calls via" },
+    { "from": "gw", "to": "llm", "verb": "routes to" },
+    { "from": "gw", "to": "spend", "verb": "enforces" },
+    { "from": "gw", "to": "data", "verb": "inspects" },
+    { "from": "gw", "to": "ident", "verb": "issues keys" },
+    { "from": "gw", "to": "ir", "verb": "cuts off", "style": "conditional" },
+    { "from": "gw", "to": "siem", "verb": "logs to", "style": "reference" }
+  ]
+}

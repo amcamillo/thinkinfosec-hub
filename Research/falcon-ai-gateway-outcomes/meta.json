@@ -1,0 +1,64 @@
+{
+  "$schema": "../../catalog/research.schema.json",
+  "id": "research-falcon-ai-gateway-outcomes",
+  "slug": "falcon-ai-gateway-outcomes",
+  "title": "Why AI Gateways after all?",
+  "headline": "Why AI Gateways after all? Falcon AI Gateway in my lab, and the production and developer challenges it answers",
+  "summary": "Why put a gateway in the AI path at all? Production and developer challenge cases, tested hands-on with Falcon AI Gateway: tokenomics, the Kill Switch and outcome-led AI security.",
+  "published": "2026-12-04",
+  "author": "Andre Camillo",
+  "cover": "cover.webp",
+  "pillar": "technology",
+  "people": [
+    "thought-leadership",
+    "teaching"
+  ],
+  "processes": [
+    "govern-assure",
+    "architect-zt",
+    "respond-recover",
+    "build-demo"
+  ],
+  "tech": [
+    62,
+    21,
+    54
+  ],
+  "themes": [
+    "securing-ai",
+    "agentic-threats",
+    "identity-access"
+  ],
+  "frameworks": [
+    "owasp-llm-top-10",
+    "owasp-agentic"
+  ],
+  "regions": [
+    "global"
+  ],
+  "tags": [
+    "falcon-guardian",
+    "falcon-ai-gateway",
+    "ai-gateway",
+    "kill-switch",
+    "tokenomics",
+    "finops",
+    "mcp",
+    "prompt-injection",
+    "shadow-ai",
+    "ai-bootcamp",
+    "coding-agents",
+    "devsecops"
+  ],
+  "vendors": [
+    "crowdstrike",
+    "openai",
+    "microsoft",
+    "kong",
+    "portkey"
+  ],
+  "caveats": {
+    "ai_assisted": true,
+    "not_legal_advice": true
+  }
+}
