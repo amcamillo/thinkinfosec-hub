@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificates live everywhere. The sensor sees part of the estate.</title>
+<style>
+:root { --tis-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.tx-tag    { font: 700 9.5px var(--tis-font); letter-spacing: 1.3px; text-transform: uppercase; }
+.tx-title  { font: 700 15px var(--tis-font); letter-spacing: -.1px; }
+.tx-sub    { font: 400 11.5px var(--tis-font); }
+.tx-label  { font: 600 11px var(--tis-font); }
+.tx-glabel { font: 800 10.5px var(--tis-font); letter-spacing: 1.8px; text-transform: uppercase; }
+.tx-gnote  { font: 400 11px var(--tis-font); }
+.tx-pill   { font: 600 11px var(--tis-font); }
+.tx-gate   { font: 700 11px var(--tis-font); }
+.tx-note   { font: 500 11px var(--tis-font); font-style: italic; }
+.tx-axis   { font: 600 10px var(--tis-font); letter-spacing: 1px; text-transform: uppercase; }
+.tx-lane   { font: 800 10.5px var(--tis-font); letter-spacing: 1.8px; text-transform: uppercase; }
+.tx-stat   { font: 900 34px var(--tis-font); letter-spacing: -1px; }
+.tx-step   { font: 500 12px var(--tis-font); }
+.tx-src    { font: italic 400 10.5px var(--tis-font); }
+
+:root {
+  --tis-magenta: #c2185b; --tis-teal: #00838f; --tis-navy: #0f172a;
+  --tis-ink: #0f172a; --tis-mute: #475569; --tis-line: rgba(15,23,42,.12);
+  --tis-glass: rgba(255,255,255,.94); --tis-glass-2: rgba(255,255,255,.98);
+}
+* { box-sizing: border-box; }
+html, body { background: #f8fafc; }
+body { margin: 0; overflow-x: hidden; font-family: var(--tis-font); color: var(--tis-ink); }
+.stage { position: relative; overflow: hidden; background: #f1f5f9; min-height: 100vh; }
+.stage .zone { position: absolute; inset: 0; }
+.stage .zone-magenta { background: linear-gradient(77deg, rgba(194,24,91,0.06) 0%, rgba(194,24,91,0.02) 40%, transparent 80%); }
+.stage .zone-teal { background: linear-gradient(57deg, transparent 20%, rgba(0,131,143,0.03) 60%, rgba(0,131,143,0.08) 100%); }
+.stage .wash  { background: rgba(255,255,255,.4); }
+.stage .grain { background-image: radial-gradient(rgba(15,23,42,.15) .5px, transparent .5px); background-size: 6px 6px; opacity: .15; }
+.wrap { position: relative; z-index: 1; padding: 44px 16px; display: flex; justify-content: center; }
+.panel { background: var(--tis-glass-2); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  border: 1px solid var(--tis-line); border-radius: 18px; padding: 28px 30px 24px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--tis-mute); margin: 0 0 10px; font-weight: 700; }
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #00838f; }
+h1 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 900; letter-spacing: -.5px; margin: 0 0 8px; color: #0f172a; text-wrap: balance; }
+.caption { color: var(--tis-mute); font-size: .95rem; line-height: 1.6; margin: 0 0 22px; max-width: 78ch; }
+.diagram { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
+.diagram svg { display: block; width: 100%; height: auto; min-width: 760px; margin: 0 auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--tis-line); font-size: 12px; color: var(--tis-mute); }
+.legend span { display: inline-flex; align-items: center; gap: 9px; }
+.legend svg { flex: none; }
+/* diagram primitives */
+.n-box   { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.03)); }
+.ghost .n-box { fill: rgba(248,250,252,.7); stroke: #94a3b8; stroke-dasharray: 5 4; }
+.tx-title { fill: #0f172a; }
+.tx-sub   { fill: #475569; }
+.tx-gnote { fill: #64748b; }
+.tx-note  { fill: #64748b; }
+.tx-label { fill: #0f172a; }
+.g-box    { fill: rgba(241,245,249,.6); stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 6 4; }
+.port     { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; }
+
+.panel { max-width: 1208px; }
+.diagram svg { min-width: 760px; }
+</style><style>
+.stage { background: #f6f8fc; min-height: 0; }
+.stage .zone-magenta { background: linear-gradient(77deg, rgba(255,45,120,.62) 0%, rgba(255,45,120,.34) 10%, rgba(255,45,120,.14) 22%, rgba(255,45,120,.04) 34%, rgba(255,45,120,0) 46%); }
+.stage .zone-teal { background: linear-gradient(57deg, rgba(0,191,207,0) 54%, rgba(0,191,207,.04) 66%, rgba(0,191,207,.14) 78%, rgba(0,191,207,.34) 90%, rgba(0,191,207,.62) 100%); }
+.stage .wash { background: rgba(255,255,255,.12); }
+.wrap { padding: 44px 40px; }
+.panel { background: #ffffff; box-shadow: 0 12px 36px rgba(15,23,42,.10); }
+</style></head>
+<body><div class="stage"><div class="zone zone-magenta"></div><div class="zone zone-teal"></div><div class="zone wash"></div><div class="zone grain"></div>
+<main class="wrap"><section class="panel">
+<p class="eyebrow">ThinkInfoSec · Post-quantum readiness</p>
+<h1>Certificates live everywhere. The sensor sees part of the estate.</h1>
+<p class="caption">Where certificates and keys sit across a typical hybrid estate. Teal badges mark what Falcon for IT inventories through the Falcon sensor, and magenta badges mark where architects need other evidence: provider settings, vendor attestations or a firmware roadmap. The coverage mapping is my read of CrowdStrike, AWS, Google Cloud and NSA guidance.</p>
+<figure class="diagram" style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1146 686" width="1146" style="max-width:1146px" role="img" aria-label="Network diagram. The corporate network (endpoints, servers, internal PKI) and the Falcon platform (Falcon for IT, Next-Gen SIEM dashboards) sit above an Internet/WAN backbone. Public cloud (workloads, edge load balancers, Kubernetes, KMS) and the supply chain (SaaS and partner APIs, firmware and OT) sit below it. Badges show which holders the Falcon sensor covers and which need architect review."><defs></defs>
+<rect data-a="bus" data-id="bus" x="28" y="296" width="1090" height="34" rx="17" fill="#0f172a"/>
+<text data-a="bus" class="tx-lane" x="50" y="317" fill="#ffffff">Internet / WAN</text>
+<text data-a="bus" class="tx-axis" x="1096" y="317" text-anchor="end" fill="#ffffff">TLS 1.2 today · TLS 1.3 + hybrid ML-KEM next</text>
+<rect data-a="z_corp" data-id="z_corp" x="28" y="28" width="787" height="218" rx="16" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1.3"/>
+<text data-a="z_corp" class="tx-lane" x="46" y="55" fill="#334155">Corporate network</text>
+<text data-a="z_corp" class="tx-sub" x="46" y="73" fill="#475569">On-prem and remote users</text>
+<path data-a="u_corp" data-glow="#0284c7" d="M421.5,246 L421.5,296" fill="none" stroke="#334155" stroke-width="1.8"/>
+<circle data-a="u_corp" cx="421.5" cy="246" r="3.5" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<circle data-a="u_corp" cx="421.5" cy="296" r="3.5" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<text data-a="u_corp" class="tx-label" x="433.5" y="275" fill="#0f172a">VPN · SD-WAN</text>
+<rect data-a="n_ep" data-id="n_ep" data-glow="#64748b" x="46" y="110" width="241" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_ep" x="58" y="122" width="40" height="40" rx="9" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<rect data-a="n_ep" x="70" y="135" width="16" height="11" rx="2" fill="none" stroke="#334155" stroke-width="1.6"/>
+<path data-a="n_ep" d="M68,149 L88,149" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<text data-a="n_ep" class="tx-title" x="110" y="140" fill="#0f172a">User endpoints</text>
+<text data-a="n_ep" class="tx-sub" x="110" y="157" fill="#475569">root store · VPN · client auth</text>
+<rect data-a="b_ep" data-id="b_ep" x="58" y="172" width="127" height="20" rx="10" fill="rgba(0,188,212,.08)" stroke="rgba(0,131,143,.32)" stroke-width="1"/>
+<circle data-a="b_ep" cx="70" cy="182" r="3.2" fill="#00838f"/>
+<text data-a="b_ep" class="tx-tag" x="79" y="185.5" fill="#00838f">Falcon sensor</text>
+<rect data-a="n_srv" data-id="n_srv" data-glow="#64748b" x="301" y="110" width="241" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_srv" x="313" y="122" width="40" height="40" rx="9" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<rect data-a="n_srv" x="325" y="133" width="16" height="7" rx="1.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<rect data-a="n_srv" x="325" y="143" width="16" height="7" rx="1.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<circle data-a="n_srv" cx="328.5" cy="136.5" r="1" fill="#334155"/>
+<circle data-a="n_srv" cx="328.5" cy="146.5" r="1" fill="#334155"/>
+<text data-a="n_srv" class="tx-title" x="365" y="140" fill="#0f172a">Servers</text>
+<text data-a="n_srv" class="tx-sub" x="365" y="157" fill="#475569">TLS · RDP/SSH host keys</text>
+<rect data-a="b_srv" data-id="b_srv" x="313" y="172" width="127" height="20" rx="10" fill="rgba(0,188,212,.08)" stroke="rgba(0,131,143,.32)" stroke-width="1"/>
+<circle data-a="b_srv" cx="325" cy="182" r="3.2" fill="#00838f"/>
+<text data-a="b_srv" class="tx-tag" x="334" y="185.5" fill="#00838f">Falcon sensor</text>
+<rect data-a="n_pki" data-id="n_pki" data-glow="#64748b" x="556" y="110" width="241" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_pki" x="568" y="122" width="40" height="40" rx="9" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<rect data-a="n_pki" x="579" y="134" width="18" height="12" rx="1.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<path data-a="n_pki" d="M582,138 L590,138" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_pki" d="M582,141 L587,141" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<circle data-a="n_pki" cx="592" cy="146.5" r="3" fill="none" stroke="#334155" stroke-width="1.6"/>
+<path data-a="n_pki" d="M590.6,149.2 L590,152.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_pki" d="M593.4,149.2 L594,152.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<text data-a="n_pki" class="tx-title" x="620" y="140" fill="#0f172a">Internal PKI (AD CS)</text>
+<text data-a="n_pki" class="tx-sub" x="620" y="157" fill="#475569">issuing CA certificates</text>
+<rect data-a="b_pki" data-id="b_pki" x="568" y="172" width="137" height="20" rx="10" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<circle data-a="b_pki" cx="580" cy="182" r="3.2" fill="#334155"/>
+<text data-a="b_pki" class="tx-tag" x="589" y="185.5" fill="#334155">Host certs only</text>
+<rect data-a="z_falcon" data-id="z_falcon" x="841" y="28" width="277" height="218" rx="16" fill="rgba(0,188,212,.08)" stroke="rgba(0,131,143,.32)" stroke-width="1.3"/>
+<text data-a="z_falcon" class="tx-lane" x="859" y="55" fill="#00838f">CrowdStrike Falcon platform</text>
+<text data-a="z_falcon" class="tx-sub" x="859" y="73" fill="#475569">Inventory and dashboards</text>
+<path data-a="u_falcon" data-glow="#00acc1" d="M979.5,246 L979.5,296" fill="none" stroke="#00838f" stroke-width="1.8" stroke-dasharray="1.5 4.5" stroke-linecap="round"/>
+<circle data-a="u_falcon" cx="979.5" cy="246" r="3.5" fill="#ffffff" stroke="#00838f" stroke-width="1.6"/>
+<circle data-a="u_falcon" cx="979.5" cy="296" r="3.5" fill="#ffffff" stroke="#00838f" stroke-width="1.6"/>
+<text data-a="u_falcon" class="tx-label" x="991.5" y="275" fill="#0e7490">sensor telemetry</text>
+<rect data-a="n_fit" data-id="n_fit" data-glow="#00acc1" x="859" y="86" width="241" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_fit" x="871" y="98" width="40" height="40" rx="9" fill="rgba(0,188,212,.08)" stroke="rgba(0,131,143,.32)" stroke-width="1"/>
+<path data-a="n_fit" d="M891,108.5 L899,111.5 L899,118 L891,127.5 L883,118 L883,111.5 L891,108.5" fill="none" stroke="#00838f" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_fit" d="M887,118 L890,121 L895,115" fill="none" stroke="#00838f" stroke-width="1.6" stroke-linecap="round"/>
+<text data-a="n_fit" class="tx-title" x="923" y="116" fill="#0f172a">Falcon for IT</text>
+<text data-a="n_fit" class="tx-sub" x="923" y="133" fill="#475569">query tasks · CBOM</text>
+<rect data-a="n_siem" data-id="n_siem" data-glow="#00acc1" x="859" y="164" width="241" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_siem" x="871" y="176" width="40" height="40" rx="9" fill="rgba(0,188,212,.08)" stroke="rgba(0,131,143,.32)" stroke-width="1"/>
+<rect data-a="n_siem" x="882" y="188" width="18" height="15" rx="2" fill="none" stroke="#00838f" stroke-width="1.6"/>
+<path data-a="n_siem" d="M885,199 L889,194.5 L892,197 L897,191.5" fill="none" stroke="#00838f" stroke-width="1.6" stroke-linecap="round"/>
+<text data-a="n_siem" class="tx-title" x="923" y="194" fill="#0f172a">Next-Gen SIEM</text>
+<text data-a="n_siem" class="tx-sub" x="923" y="211" fill="#475569">PQC Readiness · Cert Reporting</text>
+<rect data-a="z_cloud" data-id="z_cloud" x="28" y="380" width="658.4" height="278" rx="16" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1.3"/>
+<text data-a="z_cloud" class="tx-lane" x="46" y="407" fill="#334155">Public cloud (VPC / VNet)</text>
+<text data-a="z_cloud" class="tx-sub" x="46" y="425" fill="#475569">Your side of shared responsibility</text>
+<path data-a="u_cloud" data-glow="#0284c7" d="M357.2,330 L357.2,380" fill="none" stroke="#334155" stroke-width="1.8"/>
+<circle data-a="u_cloud" cx="357.2" cy="330" r="3.5" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<circle data-a="u_cloud" cx="357.2" cy="380" r="3.5" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<text data-a="u_cloud" class="tx-label" x="369.2" y="359" fill="#0f172a">TLS policy</text>
+<rect data-a="n_vm" data-id="n_vm" data-glow="#64748b" x="109.2" y="438" width="241" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_vm" x="121.2" y="450" width="40" height="40" rx="9" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<rect data-a="n_vm" x="133.2" y="462" width="16" height="12" rx="1.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<path data-a="n_vm" d="M137.2,478 L145.2,478" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_vm" d="M141.2,474 L141.2,478" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_vm" d="M137.2,468 L140.2,468" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<text data-a="n_vm" class="tx-title" x="173.2" y="468" fill="#0f172a">Cloud workloads</text>
+<text data-a="n_vm" class="tx-sub" x="173.2" y="485" fill="#475569">VMs and container hosts</text>
+<rect data-a="b_vm" data-id="b_vm" x="121.2" y="500" width="127" height="20" rx="10" fill="rgba(0,188,212,.08)" stroke="rgba(0,131,143,.32)" stroke-width="1"/>
+<circle data-a="b_vm" cx="133.2" cy="510" r="3.2" fill="#00838f"/>
+<text data-a="b_vm" class="tx-tag" x="142.2" y="513.5" fill="#00838f">Falcon sensor</text>
+<rect data-a="n_lb" data-id="n_lb" data-glow="#64748b" x="364.2" y="438" width="241" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_lb" x="376.2" y="450" width="40" height="40" rx="9" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<circle data-a="n_lb" cx="396.2" cy="463" r="2.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<path data-a="n_lb" d="M396.2,465.5 L396.2,469" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_lb" d="M389.2,473 L389.2,469 L403.2,469 L403.2,473" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_lb" d="M396.2,469 L396.2,473" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<circle data-a="n_lb" cx="389.2" cy="475.5" r="2.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<circle data-a="n_lb" cx="396.2" cy="475.5" r="2.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<circle data-a="n_lb" cx="403.2" cy="475.5" r="2.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<text data-a="n_lb" class="tx-title" x="428.2" y="468" fill="#0f172a">Edge LB · API gateway</text>
+<text data-a="n_lb" class="tx-sub" x="428.2" y="485" fill="#475569">TLS termination, CDN</text>
+<rect data-a="b_lb" data-id="b_lb" x="376.2" y="500" width="144" height="20" rx="10" fill="rgba(233,30,99,.08)" stroke="rgba(194,24,91,.32)" stroke-width="1"/>
+<circle data-a="b_lb" cx="388.2" cy="510" r="3.2" fill="#c2185b"/>
+<text data-a="b_lb" class="tx-tag" x="397.2" y="513.5" fill="#c2185b">Architect review</text>
+<rect data-a="n_k8s" data-id="n_k8s" data-glow="#64748b" x="109.2" y="546" width="241" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_k8s" x="121.2" y="558" width="40" height="40" rx="9" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<path data-a="n_k8s" d="M141.2,568.5 L149.7,573.3 L149.7,582.7 L141.2,587.5 L132.7,582.7 L132.7,573.3 L141.2,568.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<circle data-a="n_k8s" cx="141.2" cy="578" r="3" fill="none" stroke="#334155" stroke-width="1.6"/>
+<path data-a="n_k8s" d="M141.2,571.5 L141.2,575" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_k8s" d="M141.2,581 L141.2,584.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<text data-a="n_k8s" class="tx-title" x="173.2" y="576" fill="#0f172a">Kubernetes · mesh</text>
+<text data-a="n_k8s" class="tx-sub" x="173.2" y="593" fill="#475569">short-lived mTLS certs</text>
+<rect data-a="b_k8s" data-id="b_k8s" x="121.2" y="608" width="107" height="20" rx="10" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<circle data-a="b_k8s" cx="133.2" cy="618" r="3.2" fill="#334155"/>
+<text data-a="b_k8s" class="tx-tag" x="142.2" y="621.5" fill="#334155">Nodes only</text>
+<rect data-a="n_kms" data-id="n_kms" data-glow="#64748b" x="364.2" y="546" width="241" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_kms" x="376.2" y="558" width="40" height="40" rx="9" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<circle data-a="n_kms" cx="392.2" cy="578" r="4" fill="none" stroke="#334155" stroke-width="1.6"/>
+<path data-a="n_kms" d="M396.2,578 L405.2,578" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_kms" d="M401.7,578 L401.7,581.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_kms" d="M405.2,578 L405.2,581.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<text data-a="n_kms" class="tx-title" x="428.2" y="576" fill="#0f172a">KMS · HSM · private CA</text>
+<text data-a="n_kms" class="tx-sub" x="428.2" y="593" fill="#475569">root and signing keys</text>
+<rect data-a="b_kms" data-id="b_kms" x="376.2" y="608" width="144" height="20" rx="10" fill="rgba(233,30,99,.08)" stroke="rgba(194,24,91,.32)" stroke-width="1"/>
+<circle data-a="b_kms" cx="388.2" cy="618" r="3.2" fill="#c2185b"/>
+<text data-a="b_kms" class="tx-tag" x="397.2" y="621.5" fill="#c2185b">Architect review</text>
+<rect data-a="z_supply" data-id="z_supply" x="712.4" y="380" width="405.6" height="278" rx="16" fill="rgba(233,30,99,.08)" stroke="rgba(194,24,91,.32)" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text data-a="z_supply" class="tx-lane" x="730.4" y="407" fill="#c2185b">Supply chain and third parties</text>
+<text data-a="z_supply" class="tx-sub" x="730.4" y="425" fill="#475569">Crypto you inherit</text>
+<path data-a="u_supply" data-glow="#e11d48" d="M915.2,330 L915.2,380" fill="none" stroke="#c2185b" stroke-width="1.8" stroke-dasharray="6 4"/>
+<circle data-a="u_supply" cx="915.2" cy="330" r="3.5" fill="#ffffff" stroke="#c2185b" stroke-width="1.6"/>
+<circle data-a="u_supply" cx="915.2" cy="380" r="3.5" fill="#ffffff" stroke="#c2185b" stroke-width="1.6"/>
+<text data-a="u_supply" class="tx-label" x="927.2" y="359" fill="#9d174d">APIs · updates</text>
+<rect data-a="n_saas" data-id="n_saas" data-glow="#64748b" x="794.7" y="438" width="241" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_saas" x="806.7" y="450" width="40" height="40" rx="9" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<rect data-a="n_saas" x="819.7" y="461.5" width="14" height="18" rx="1" fill="none" stroke="#334155" stroke-width="1.6"/>
+<rect data-a="n_saas" x="822.7" y="465" width="2.5" height="2.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<rect data-a="n_saas" x="828.2" y="465" width="2.5" height="2.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<rect data-a="n_saas" x="822.7" y="470" width="2.5" height="2.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<rect data-a="n_saas" x="828.2" y="470" width="2.5" height="2.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<rect data-a="n_saas" x="825.2" y="475" width="3" height="4.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<text data-a="n_saas" class="tx-title" x="858.7" y="468" fill="#0f172a">SaaS and partner APIs</text>
+<text data-a="n_saas" class="tx-sub" x="858.7" y="485" fill="#475569">their TLS, your data</text>
+<rect data-a="b_saas" data-id="b_saas" x="806.7" y="500" width="133" height="20" rx="10" fill="rgba(233,30,99,.08)" stroke="rgba(194,24,91,.32)" stroke-width="1"/>
+<circle data-a="b_saas" cx="818.7" cy="510" r="3.2" fill="#c2185b"/>
+<text data-a="b_saas" class="tx-tag" x="827.7" y="513.5" fill="#c2185b">Ask the vendor</text>
+<rect data-a="n_fw" data-id="n_fw" data-glow="#64748b" x="794.7" y="546" width="241" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_fw" x="806.7" y="558" width="40" height="40" rx="9" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<rect data-a="n_fw" x="820.7" y="572" width="12" height="12" rx="1.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<path data-a="n_fw" d="M823.7,569 L823.7,572" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_fw" d="M829.7,569 L829.7,572" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_fw" d="M823.7,584 L823.7,587" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_fw" d="M829.7,584 L829.7,587" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_fw" d="M817.7,575 L820.7,575" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_fw" d="M817.7,581 L820.7,581" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_fw" d="M832.7,575 L835.7,575" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_fw" d="M832.7,581 L835.7,581" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<text data-a="n_fw" class="tx-title" x="858.7" y="576" fill="#0f172a">Firmware and OT</text>
+<text data-a="n_fw" class="tx-sub" x="858.7" y="593" fill="#475569">hardware roots of trust</text>
+<rect data-a="b_fw" data-id="b_fw" x="806.7" y="608" width="139" height="20" rx="10" fill="rgba(233,30,99,.08)" stroke="rgba(194,24,91,.32)" stroke-width="1"/>
+<circle data-a="b_fw" cx="818.7" cy="618" r="3.2" fill="#c2185b"/>
+<text data-a="b_fw" class="tx-tag" x="827.7" y="621.5" fill="#c2185b">Hard to replace</text></svg></figure>
+<div class="legend"><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#00838f"/></svg>Falcon for IT inventories it</span><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#334155"/></svg>partial visibility</span><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#c2185b"/></svg>architect review needed</span><span><svg width="30" height="8" viewBox="0 0 30 8" aria-hidden="true"><line x1="1" y1="4" x2="29" y2="4" stroke="#00838f" stroke-width="1.6" stroke-dasharray="1.5 4.5"/></svg>Falcon telemetry</span><span><svg width="30" height="8" viewBox="0 0 30 8" aria-hidden="true"><line x1="1" y1="4" x2="29" y2="4" stroke="#c2185b" stroke-width="1.6" stroke-dasharray="6 4"/></svg>trust you inherit</span></div>
+</section></main></div></body></html>

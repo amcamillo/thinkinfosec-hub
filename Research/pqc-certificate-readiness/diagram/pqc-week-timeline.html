@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One week of warnings, thirty days to the gate</title>
+<style>
+:root { --tis-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.tx-tag    { font: 700 9.5px var(--tis-font); letter-spacing: 1.3px; text-transform: uppercase; }
+.tx-title  { font: 700 15px var(--tis-font); letter-spacing: -.1px; }
+.tx-sub    { font: 400 11.5px var(--tis-font); }
+.tx-label  { font: 600 11px var(--tis-font); }
+.tx-glabel { font: 800 10.5px var(--tis-font); letter-spacing: 1.8px; text-transform: uppercase; }
+.tx-gnote  { font: 400 11px var(--tis-font); }
+.tx-pill   { font: 600 11px var(--tis-font); }
+.tx-gate   { font: 700 11px var(--tis-font); }
+.tx-note   { font: 500 11px var(--tis-font); font-style: italic; }
+.tx-axis   { font: 600 10px var(--tis-font); letter-spacing: 1px; text-transform: uppercase; }
+.tx-lane   { font: 800 10.5px var(--tis-font); letter-spacing: 1.8px; text-transform: uppercase; }
+.tx-stat   { font: 900 34px var(--tis-font); letter-spacing: -1px; }
+.tx-step   { font: 500 12px var(--tis-font); }
+.tx-src    { font: italic 400 10.5px var(--tis-font); }
+
+:root {
+  --tis-magenta: #c2185b; --tis-teal: #00838f; --tis-navy: #0f172a;
+  --tis-ink: #0f172a; --tis-mute: #475569; --tis-line: rgba(15,23,42,.12);
+  --tis-glass: rgba(255,255,255,.94); --tis-glass-2: rgba(255,255,255,.98);
+}
+* { box-sizing: border-box; }
+html, body { background: #f8fafc; }
+body { margin: 0; overflow-x: hidden; font-family: var(--tis-font); color: var(--tis-ink); }
+.stage { position: relative; overflow: hidden; background: #f1f5f9; min-height: 100vh; }
+.stage .zone { position: absolute; inset: 0; }
+.stage .zone-magenta { background: linear-gradient(77deg, rgba(194,24,91,0.06) 0%, rgba(194,24,91,0.02) 40%, transparent 80%); }
+.stage .zone-teal { background: linear-gradient(57deg, transparent 20%, rgba(0,131,143,0.03) 60%, rgba(0,131,143,0.08) 100%); }
+.stage .wash  { background: rgba(255,255,255,.4); }
+.stage .grain { background-image: radial-gradient(rgba(15,23,42,.15) .5px, transparent .5px); background-size: 6px 6px; opacity: .15; }
+.wrap { position: relative; z-index: 1; padding: 44px 16px; display: flex; justify-content: center; }
+.panel { background: var(--tis-glass-2); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  border: 1px solid var(--tis-line); border-radius: 18px; padding: 28px 30px 24px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--tis-mute); margin: 0 0 10px; font-weight: 700; }
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #00838f; }
+h1 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 900; letter-spacing: -.5px; margin: 0 0 8px; color: #0f172a; text-wrap: balance; }
+.caption { color: var(--tis-mute); font-size: .95rem; line-height: 1.6; margin: 0 0 22px; max-width: 78ch; }
+.diagram { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
+.diagram svg { display: block; width: 100%; height: auto; min-width: 760px; margin: 0 auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--tis-line); font-size: 12px; color: var(--tis-mute); }
+.legend span { display: inline-flex; align-items: center; gap: 9px; }
+.legend svg { flex: none; }
+/* diagram primitives */
+.n-box   { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.03)); }
+.ghost .n-box { fill: rgba(248,250,252,.7); stroke: #94a3b8; stroke-dasharray: 5 4; }
+.tx-title { fill: #0f172a; }
+.tx-sub   { fill: #475569; }
+.tx-gnote { fill: #64748b; }
+.tx-note  { fill: #64748b; }
+.tx-label { fill: #0f172a; }
+.g-box    { fill: rgba(241,245,249,.6); stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 6 4; }
+.port     { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; }
+
+.panel { max-width: 1230px; }
+.diagram svg { min-width: 760px; }
+</style><style>
+.stage { background: #f6f8fc; min-height: 0; }
+.stage .zone-magenta { background: linear-gradient(77deg, rgba(255,45,120,.62) 0%, rgba(255,45,120,.34) 10%, rgba(255,45,120,.14) 22%, rgba(255,45,120,.04) 34%, rgba(255,45,120,0) 46%); }
+.stage .zone-teal { background: linear-gradient(57deg, rgba(0,191,207,0) 54%, rgba(0,191,207,.04) 66%, rgba(0,191,207,.14) 78%, rgba(0,191,207,.34) 90%, rgba(0,191,207,.62) 100%); }
+.stage .wash { background: rgba(255,255,255,.12); }
+.wrap { padding: 44px 40px; }
+.panel { background: #ffffff; box-shadow: 0 12px 36px rgba(15,23,42,.10); }
+</style></head>
+<body><div class="stage"><div class="zone zone-magenta"></div><div class="zone zone-teal"></div><div class="zone wash"></div><div class="zone grain"></div>
+<main class="wrap"><section class="panel">
+<p class="eyebrow">ThinkInfoSec · Post-quantum readiness</p>
+<h1>One week of warnings, thirty days to the gate</h1>
+<p class="caption">Dates per CyberScoop, VentureBeat, Crypto Briefing, the joint statement pages and CrowdStrike's blog. Ordinal spacing: events are in order, not to scale.</p>
+<figure class="diagram" style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 483" width="1168" style="max-width:1168px" role="img" aria-label="One week of warnings, thirty days to the gate: timeline visual"><defs></defs>
+<rect data-a="lanes" x="28" y="62.8" width="1112" height="148" fill="#f8fafc"/>
+<text data-a="lanes" class="tx-lane" x="38" y="136.8" fill="#c2185b">Rumour and research</text>
+<path data-a="lanes" d="M232,132.8 L1108,132.8" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 4"/>
+<text data-a="lanes" class="tx-lane" x="38" y="284.8" fill="#334155">Government</text>
+<path data-a="lanes" d="M232,280.8 L1108,280.8" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 4"/>
+<rect data-a="lanes" x="28" y="306.8" width="1112" height="148" fill="#f8fafc"/>
+<text data-a="lanes" class="tx-lane" x="38" y="380.8" fill="#00838f">Industry</text>
+<path data-a="lanes" d="M232,376.8 L1108,376.8" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 4"/>
+<path data-a="axis" d="M232,454.8 L1108,454.8" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<circle data-a="ev0" data-id="ev0" data-glow="#e91e63" cx="301.4" cy="132.8" r="5" fill="#c2185b"/>
+<path data-a="ev0c" d="M301.4,125.8 L301.4,124.8" fill="none" stroke="rgba(194,24,91,.32)" stroke-width="1.2"/>
+<text data-a="ev0l" class="tx-tag" x="303.4" y="87.8" fill="#c2185b">28 Nov</text>
+<text data-a="ev0l" class="tx-title" x="303.4" y="104.8" fill="#0f172a">RSA-2048 rumours</text>
+<text data-a="ev0l" class="tx-sub" x="303.4" y="118.8" fill="#475569">on X, never backed up</text>
+<circle data-a="ev1" data-id="ev1" data-glow="#e91e63" cx="424.3" cy="132.8" r="5" fill="#c2185b"/>
+<path data-a="ev1c" d="M424.3,139.8 L424.3,144.8" fill="none" stroke="rgba(194,24,91,.32)" stroke-width="1.2"/>
+<text data-a="ev1l" class="tx-tag" x="426.3" y="157.8" fill="#c2185b">30 Nov</text>
+<text data-a="ev1l" class="tx-title" x="426.3" y="174.8" fill="#0f172a">Anthropic lattice papers</text>
+<text data-a="ev1l" class="tx-sub" x="426.3" y="188.8" fill="#475569">theoretical, no practical break</text>
+<circle data-a="ev2" data-id="ev2" data-glow="#64748b" cx="547.1" cy="280.8" r="5" fill="#334155"/>
+<path data-a="ev2c" d="M547.1,273.8 L547.1,272.8" fill="none" stroke="rgba(51,65,85,.25)" stroke-width="1.2"/>
+<text data-a="ev2l" class="tx-tag" x="549.1" y="235.8" fill="#334155">02 Dec</text>
+<text data-a="ev2l" class="tx-title" x="549.1" y="252.8" fill="#0f172a">NSA advisory</text>
+<text data-a="ev2l" class="tx-sub" x="549.1" y="266.8" fill="#475569">accelerate PQC now</text>
+<circle data-a="ev3" data-id="ev3" data-glow="#00acc1" cx="670" cy="376.8" r="5" fill="#00838f"/>
+<path data-a="ev3c" d="M670,369.8 L670,368.8" fill="none" stroke="rgba(0,131,143,.32)" stroke-width="1.2"/>
+<text data-a="ev3l" class="tx-tag" x="672" y="331.8" fill="#00838f">02 Dec</text>
+<text data-a="ev3l" class="tx-title" x="672" y="348.8" fill="#0f172a">Joint statement</text>
+<text data-a="ev3l" class="tx-sub" x="672" y="362.8" fill="#475569">nine companies back NIST PQC</text>
+<circle data-a="ev4" data-id="ev4" data-glow="#00acc1" cx="792.9" cy="376.8" r="5" fill="#00838f"/>
+<path data-a="ev4c" d="M792.9,383.8 L792.9,388.8" fill="none" stroke="rgba(0,131,143,.32)" stroke-width="1.2"/>
+<text data-a="ev4l" class="tx-tag" x="794.9" y="401.8" fill="#00838f">03 Dec</text>
+<text data-a="ev4l" class="tx-title" x="794.9" y="418.8" fill="#0f172a">Prince: no longer a drill</text>
+<text data-a="ev4l" class="tx-sub" x="794.9" y="432.8" fill="#475569">Cloudflare target now 2027</text>
+<circle data-a="ev5" data-id="ev5" data-glow="#00acc1" cx="915.7" cy="376.8" r="5" fill="#00838f"/>
+<path data-a="ev5c" d="M915.7,369.8 L915.7,368.8" fill="none" stroke="rgba(0,131,143,.32)" stroke-width="1.2"/>
+<text data-a="ev5l" class="tx-tag" x="917.7" y="331.8" fill="#00838f">03 Dec</text>
+<text data-a="ev5l" class="tx-title" x="917.7" y="348.8" fill="#0f172a">CrowdStrike guidance</text>
+<text data-a="ev5l" class="tx-sub" x="917.7" y="362.8" fill="#475569">Falcon for IT readiness pack</text>
+<circle data-a="ev6" data-id="ev6" data-glow="#64748b" cx="1038.6" cy="280.8" r="5" fill="#334155"/>
+<path data-a="ev6c" d="M1038.6,273.8 L1038.6,272.8" fill="none" stroke="rgba(51,65,85,.25)" stroke-width="1.2"/>
+<text data-a="ev6l" class="tx-tag" x="1036.6" y="235.8" text-anchor="end" fill="#334155">01 Jan</text>
+<text data-a="ev6l" class="tx-title" x="1036.6" y="252.8" text-anchor="end" fill="#0f172a">CNSA 2.0 gate</text>
+<text data-a="ev6l" class="tx-sub" x="1036.6" y="266.8" text-anchor="end" fill="#475569">new NSS buys must be PQ</text>
+<path data-a="ann0" d="M547.1,44.8 L1038.6,44.8" fill="none" stroke="#334155" stroke-width="1.2"/>
+<path data-a="ann0" d="M547.1,39.8 L547.1,49.8" fill="none" stroke="#334155" stroke-width="1.2"/>
+<path data-a="ann0" d="M1038.6,39.8 L1038.6,49.8" fill="none" stroke="#334155" stroke-width="1.2"/>
+<text data-a="ann0" class="tx-label" x="792.9" y="36.8" text-anchor="middle" fill="#0f172a">30 days</text></svg></figure>
+
+</section></main></div></body></html>

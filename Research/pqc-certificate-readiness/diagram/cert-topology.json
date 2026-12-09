@@ -1,0 +1,39 @@
+{
+  "type": "topology",
+  "title": "Certificates live everywhere. The sensor sees part of the estate.",
+  "eyebrow": "ThinkInfoSec · Post-quantum readiness",
+  "caption": "Where certificates and keys sit across a typical hybrid estate. Teal badges mark what Falcon for IT inventories through the Falcon sensor, and magenta badges mark where architects need other evidence: provider settings, vendor attestations or a firmware roadmap. The coverage mapping is my read of CrowdStrike, AWS, Google Cloud and NSA guidance.",
+  "alt": "Network diagram. The corporate network (endpoints, servers, internal PKI) and the Falcon platform (Falcon for IT, Next-Gen SIEM dashboards) sit above an Internet/WAN backbone. Public cloud (workloads, edge load balancers, Kubernetes, KMS) and the supply chain (SaaS and partner APIs, firmware and OT) sit below it. Badges show which holders the Falcon sensor covers and which need architect review.",
+  "theme": "light",
+  "bus": { "label": "Internet / WAN", "note": "TLS 1.2 today · TLS 1.3 + hybrid ML-KEM next" },
+  "zones": [
+    { "id": "corp", "label": "Corporate network", "note": "On-prem and remote users", "tone": "neutral", "uplink": "VPN · SD-WAN" },
+    { "id": "falcon", "label": "CrowdStrike Falcon platform", "note": "Inventory and dashboards", "tone": "teal", "cols": 1, "link": "reference", "uplink": "sensor telemetry" },
+    { "id": "cloud", "label": "Public cloud (VPC / VNet)", "note": "Your side of shared responsibility", "tone": "neutral", "cols": 2, "uplink": "TLS policy" },
+    { "id": "supply", "label": "Supply chain and third parties", "note": "Crypto you inherit", "tone": "magenta", "style": "dashed", "cols": 1, "link": "conditional", "uplink": "APIs · updates" }
+  ],
+  "rows": [["corp", "falcon"], ["cloud", "supply"]],
+  "nodes": [
+    { "id": "ep", "zone": "corp", "icon": "laptop", "title": "User endpoints", "sub": "root store · VPN · client auth", "badge": { "label": "Falcon sensor", "tone": "teal" } },
+    { "id": "srv", "zone": "corp", "icon": "server", "title": "Servers", "sub": "TLS · RDP/SSH host keys", "badge": { "label": "Falcon sensor", "tone": "teal" } },
+    { "id": "pki", "zone": "corp", "icon": "certificate", "title": "Internal PKI (AD CS)", "sub": "issuing CA certificates", "badge": { "label": "Host certs only", "tone": "neutral" } },
+
+    { "id": "fit", "zone": "falcon", "icon": "shield", "title": "Falcon for IT", "sub": "query tasks · CBOM", "tone": "teal" },
+    { "id": "siem", "zone": "falcon", "icon": "dashboard", "title": "Next-Gen SIEM", "sub": "PQC Readiness · Cert Reporting", "tone": "teal" },
+
+    { "id": "vm", "zone": "cloud", "icon": "workload", "title": "Cloud workloads", "sub": "VMs and container hosts", "badge": { "label": "Falcon sensor", "tone": "teal" } },
+    { "id": "lb", "zone": "cloud", "icon": "balancer", "title": "Edge LB · API gateway", "sub": "TLS termination, CDN", "badge": { "label": "Architect review", "tone": "magenta" } },
+    { "id": "k8s", "zone": "cloud", "icon": "kubernetes", "title": "Kubernetes · mesh", "sub": "short-lived mTLS certs", "badge": { "label": "Nodes only", "tone": "neutral" } },
+    { "id": "kms", "zone": "cloud", "icon": "key", "title": "KMS · HSM · private CA", "sub": "root and signing keys", "badge": { "label": "Architect review", "tone": "magenta" } },
+
+    { "id": "saas", "zone": "supply", "icon": "building", "title": "SaaS and partner APIs", "sub": "their TLS, your data", "badge": { "label": "Ask the vendor", "tone": "magenta" } },
+    { "id": "fw", "zone": "supply", "icon": "chip", "title": "Firmware and OT", "sub": "hardware roots of trust", "badge": { "label": "Hard to replace", "tone": "magenta" } }
+  ],
+  "legend": [
+    { "tone": "teal", "label": "Falcon for IT inventories it" },
+    { "tone": "neutral", "label": "partial visibility" },
+    { "tone": "magenta", "label": "architect review needed" },
+    { "style": "reference", "label": "Falcon telemetry" },
+    { "style": "conditional", "label": "trust you inherit" }
+  ]
+}

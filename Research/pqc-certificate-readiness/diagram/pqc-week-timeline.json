@@ -1,0 +1,23 @@
+{
+  "type": "timeline",
+  "title": "One week of warnings, thirty days to the gate",
+  "eyebrow": "ThinkInfoSec · Post-quantum readiness",
+  "caption": "Dates per CyberScoop, VentureBeat, Crypto Briefing, the joint statement pages and CrowdStrike's blog. Ordinal spacing: events are in order, not to scale.",
+  "theme": "light",
+  "scale": "ordinal",
+  "lanes": [
+    { "id": "sig", "label": "Rumour and research", "tone": "magenta" },
+    { "id": "gov", "label": "Government", "tone": "neutral" },
+    { "id": "ind", "label": "Industry", "tone": "teal" }
+  ],
+  "events": [
+    { "lane": "sig", "date": "2026-11-28", "title": "RSA-2048 rumours", "sub": "on X, never backed up" },
+    { "lane": "sig", "date": "2026-11-30", "title": "Anthropic lattice papers", "sub": "theoretical, no practical break" },
+    { "id": "nsa", "lane": "gov", "date": "2026-12-02", "title": "NSA advisory", "sub": "accelerate PQC now" },
+    { "lane": "ind", "date": "2026-12-02", "title": "Joint statement", "sub": "nine companies back NIST PQC" },
+    { "lane": "ind", "date": "2026-12-03", "title": "Prince: no longer a drill", "sub": "Cloudflare target now 2027" },
+    { "lane": "ind", "date": "2026-12-03", "title": "CrowdStrike guidance", "sub": "Falcon for IT readiness pack" },
+    { "id": "cnsa", "lane": "gov", "date": "2027-01-01", "title": "CNSA 2.0 gate", "sub": "new NSS buys must be PQ" }
+  ],
+  "annotations": [{ "from": "nsa", "to": "cnsa", "label": "30 days" }]
+}
