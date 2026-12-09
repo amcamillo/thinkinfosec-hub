@@ -1,0 +1,23 @@
+{
+  "type": "race",
+  "title": "The deadlines are closer than the work is long",
+  "eyebrow": "ThinkInfoSec · Post-quantum readiness",
+  "caption": "Deadline track, from December 2026: Cloudflare's 2027 target, Google's and Microsoft's 2029 targets and the US federal 2030 deadline (per CyberScoop). The migration track is illustrative, my read of a typical enterprise programme, not measured data.",
+  "theme": "light",
+  "unit": "yr",
+  "tracks": [
+    { "label": "Published deadlines", "tone": "magenta", "segments": [
+      { "label": "Cloudflare done", "duration": 1 },
+      { "label": "Google, Microsoft done", "duration": 2 },
+      { "label": "US federal", "duration": 1 }
+    ] },
+    { "label": "A typical migration", "tone": "teal", "segments": [
+      { "label": "inventory", "duration": 1 },
+      { "label": "assess", "duration": 0.75 },
+      { "label": "TLS 1.3 + hybrid", "duration": 1.25 },
+      { "label": "PKI, code signing", "duration": 1.5 },
+      { "label": "firmware, OT refresh", "duration": 2, "style": "pending" }
+    ] }
+  ],
+  "finish": { "at": 4, "label": "2030: US federal PQC deadline" }
+}

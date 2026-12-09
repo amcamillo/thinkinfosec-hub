@@ -882,6 +882,34 @@
       "description": "Why put a gateway in the AI path at all? Production and developer challenge cases, tested hands-on with Falcon AI Gateway: tokenomics, the Kill Switch and outcome-led AI security.",
       "date": "2026-12-04",
       "thumb": "Research/falcon-ai-gateway-outcomes/cover.webp"
+    },
+    {
+      "id": "research-pqc-certificate-readiness",
+      "title": "No Longer a Drill",
+      "kind": "research",
+      "origin": "hub",
+      "pillar": "technology",
+      "people": [
+        "thought-leadership",
+        "teaching"
+      ],
+      "processes": [
+        "govern-assure",
+        "architect-zt",
+        "threat-model"
+      ],
+      "tech": [
+        59,
+        37,
+        2,
+        13,
+        60,
+        51
+      ],
+      "link": "Research/pqc-certificate-readiness/",
+      "description": "After Cloudflare’s warning and the NSA’s post-quantum advisory: how to find weak certificates with Falcon for IT, what the cloud providers advise, and where architects must look beyond the endpoint.",
+      "date": "2026-12-10",
+      "thumb": "Research/pqc-certificate-readiness/cover.webp"
     }
   ]
 }

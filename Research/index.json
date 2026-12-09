@@ -3,6 +3,81 @@
   "generated_from": "Research/*/meta.json",
   "items": [
     {
+      "id": "research-pqc-certificate-readiness",
+      "slug": "pqc-certificate-readiness",
+      "url": "https://amcamillo.github.io/thinkinfosec-hub/Research/pqc-certificate-readiness/",
+      "title": "No Longer a Drill",
+      "headline": "No Longer a Drill: finding weak certificates across your fleet, cloud and supply chain after the NSA's post-quantum advisory",
+      "summary": "After Cloudflare’s warning and the NSA’s post-quantum advisory: how to find weak certificates with Falcon for IT, what the cloud providers advise, and where architects must look beyond the endpoint.",
+      "published": "2026-12-10",
+      "updated": "2026-12-10",
+      "author": "Andre Camillo",
+      "cover": "https://amcamillo.github.io/thinkinfosec-hub/Research/pqc-certificate-readiness/cover.webp",
+      "reading_minutes": 14,
+      "pillar": "technology",
+      "people": [
+        "thought-leadership",
+        "teaching"
+      ],
+      "processes": [
+        "govern-assure",
+        "architect-zt",
+        "threat-model"
+      ],
+      "tech": [
+        59,
+        37,
+        2,
+        13,
+        60,
+        51
+      ],
+      "themes": [
+        "strategy-outlook",
+        "regulation-compliance",
+        "vulnerabilities-exploitation"
+      ],
+      "frameworks": [],
+      "regions": [
+        "global",
+        "us"
+      ],
+      "tags": [
+        "post-quantum",
+        "pqc",
+        "cnsa-2",
+        "ml-kem",
+        "ml-dsa",
+        "certificates",
+        "pki",
+        "crypto-agility",
+        "cbom",
+        "falcon-for-it",
+        "next-gen-siem",
+        "supply-chain"
+      ],
+      "vendors": [
+        "crowdstrike",
+        "cloudflare",
+        "aws",
+        "google",
+        "microsoft",
+        "anthropic",
+        "openai"
+      ],
+      "caveats": {
+        "ai_assisted": true,
+        "not_legal_advice": true
+      },
+      "sources": [
+        {
+          "url": "https://www.crowdstrike.com/en-us/blog/preparing-for-post-quantum-cryptography/",
+          "host": "crowdstrike.com",
+          "text": "CrowdStrike"
+        }
+      ]
+    },
+    {
       "id": "research-falcon-ai-gateway-outcomes",
       "slug": "falcon-ai-gateway-outcomes",
       "url": "https://amcamillo.github.io/thinkinfosec-hub/Research/falcon-ai-gateway-outcomes/",
