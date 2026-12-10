@@ -1,0 +1,51 @@
+{
+  "$schema": "../../catalog/research.schema.json",
+  "id": "research-nemesiis",
+  "slug": "nemesiis",
+  "cover": "cover.webp",
+  "title": "NemesIIS and the key that outlives the patch",
+  "summary": "CVE-2026-142748: one request to code execution on ASP.NET Framework under IIS, mass exploitation a day after the patch, and why stolen machine keys keep the door open.",
+  "published": "2026-12-11",
+  "author": "Andre Camillo",
+  "pillar": "process",
+  "people": [
+    "thought-leadership"
+  ],
+  "processes": [
+    "threat-model",
+    "detect-hunt",
+    "respond-recover"
+  ],
+  "tech": [
+    2,
+    37,
+    39,
+    40,
+    47
+  ],
+  "themes": [
+    "vulnerabilities-exploitation",
+    "detection-response"
+  ],
+  "frameworks": [],
+  "regions": [
+    "global"
+  ],
+  "tags": [
+    "nemesiis",
+    "iis",
+    "asp-net",
+    "machine-keys",
+    "viewstate",
+    "cve",
+    "crowdstrike"
+  ],
+  "vendors": [
+    "crowdstrike",
+    "microsoft"
+  ],
+  "caveats": {
+    "ai_assisted": true,
+    "not_legal_advice": true
+  }
+}

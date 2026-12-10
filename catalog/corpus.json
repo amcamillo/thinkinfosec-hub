@@ -910,6 +910,32 @@
       "description": "After Cloudflare’s warning and the NSA’s post-quantum advisory: how to find weak certificates with Falcon for IT, what the cloud providers advise, and where architects must look beyond the endpoint.",
       "date": "2026-12-10",
       "thumb": "Research/pqc-certificate-readiness/cover.webp"
+    },
+    {
+      "id": "research-nemesiis",
+      "title": "NemesIIS and the key that outlives the patch",
+      "kind": "research",
+      "origin": "hub",
+      "pillar": "process",
+      "people": [
+        "thought-leadership"
+      ],
+      "processes": [
+        "threat-model",
+        "detect-hunt",
+        "respond-recover"
+      ],
+      "tech": [
+        2,
+        37,
+        39,
+        40,
+        47
+      ],
+      "link": "Research/nemesiis/",
+      "description": "CVE-2026-142748: one request to code execution on ASP.NET Framework under IIS, mass exploitation a day after the patch, and why stolen machine keys keep the door open.",
+      "date": "2026-12-11",
+      "thumb": "Research/nemesiis/cover.webp"
     }
   ]
 }

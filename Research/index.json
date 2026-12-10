@@ -3,6 +3,102 @@
   "generated_from": "Research/*/meta.json",
   "items": [
     {
+      "id": "research-nemesiis",
+      "slug": "nemesiis",
+      "url": "https://amcamillo.github.io/thinkinfosec-hub/Research/nemesiis/",
+      "title": "NemesIIS and the key that outlives the patch",
+      "headline": "NemesIIS and the key that outlives the patch",
+      "summary": "CVE-2026-142748: one request to code execution on ASP.NET Framework under IIS, mass exploitation a day after the patch, and why stolen machine keys keep the door open.",
+      "published": "2026-12-11",
+      "updated": "2026-12-11",
+      "author": "Andre Camillo",
+      "cover": "https://amcamillo.github.io/thinkinfosec-hub/Research/nemesiis/cover.webp",
+      "reading_minutes": 11,
+      "pillar": "process",
+      "people": [
+        "thought-leadership"
+      ],
+      "processes": [
+        "threat-model",
+        "detect-hunt",
+        "respond-recover"
+      ],
+      "tech": [
+        2,
+        37,
+        39,
+        40,
+        47
+      ],
+      "themes": [
+        "vulnerabilities-exploitation",
+        "detection-response"
+      ],
+      "frameworks": [],
+      "regions": [
+        "global"
+      ],
+      "tags": [
+        "nemesiis",
+        "iis",
+        "asp-net",
+        "machine-keys",
+        "viewstate",
+        "cve",
+        "crowdstrike"
+      ],
+      "vendors": [
+        "crowdstrike",
+        "microsoft"
+      ],
+      "caveats": {
+        "ai_assisted": true,
+        "not_legal_advice": true
+      },
+      "sources": [
+        {
+          "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/",
+          "host": "crowdstrike.com",
+          "text": "CrowdStrike's Counter Adversary Operations write-up"
+        },
+        {
+          "url": "https://www.sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys",
+          "host": "sophos.com",
+          "text": "Sophos's analysis"
+        },
+        {
+          "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+          "host": "huntress.com",
+          "text": "Huntress"
+        },
+        {
+          "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+          "host": "bitdefender.com",
+          "text": "Bitdefender"
+        },
+        {
+          "url": "https://watchtowr.com/intelligence/nemesiis-microsoft-iis-remote-code-execution-cve-2026-142748/",
+          "host": "watchtowr.com",
+          "text": "watchTowr"
+        },
+        {
+          "url": "https://www.crowdstrike.com/en-us/resources/tech-hub/ng-siem/extend-iis-visibility-with-falcon-next-gen-siem/",
+          "host": "crowdstrike.com",
+          "text": "&ldquo;Extending Visibility into IIS Servers with CrowdStrike Falcon Next-Gen SIEM&rdquo;"
+        },
+        {
+          "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
+          "host": "msrc.microsoft.com",
+          "text": "MSRC advisory"
+        },
+        {
+          "url": "https://www.linkedin.com/in/amcamillo",
+          "host": "linkedin.com",
+          "text": "linkedin.com/in/amcamillo"
+        }
+      ]
+    },
+    {
       "id": "research-pqc-certificate-readiness",
       "slug": "pqc-certificate-readiness",
       "url": "https://amcamillo.github.io/thinkinfosec-hub/Research/pqc-certificate-readiness/",
