@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One day from patch to mass exploitation</title>
+<style>
+:root { --tis-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.tx-tag    { font: 700 9.5px var(--tis-font); letter-spacing: 1.3px; text-transform: uppercase; }
+.tx-title  { font: 700 15px var(--tis-font); letter-spacing: -.1px; }
+.tx-sub    { font: 400 11.5px var(--tis-font); }
+.tx-label  { font: 600 11px var(--tis-font); }
+.tx-glabel { font: 800 10.5px var(--tis-font); letter-spacing: 1.8px; text-transform: uppercase; }
+.tx-gnote  { font: 400 11px var(--tis-font); }
+.tx-pill   { font: 600 11px var(--tis-font); }
+.tx-gate   { font: 700 11px var(--tis-font); }
+.tx-note   { font: 500 11px var(--tis-font); font-style: italic; }
+.tx-axis   { font: 600 10px var(--tis-font); letter-spacing: 1px; text-transform: uppercase; }
+.tx-lane   { font: 800 10.5px var(--tis-font); letter-spacing: 1.8px; text-transform: uppercase; }
+.tx-stat   { font: 900 34px var(--tis-font); letter-spacing: -1px; }
+.tx-step   { font: 500 12px var(--tis-font); }
+.tx-src    { font: italic 400 10.5px var(--tis-font); }
+
+:root {
+  --tis-magenta: #c2185b; --tis-teal: #00838f; --tis-navy: #0f172a;
+  --tis-ink: #0f172a; --tis-mute: #475569; --tis-line: rgba(15,23,42,.12);
+  --tis-glass: rgba(255,255,255,.94); --tis-glass-2: rgba(255,255,255,.98);
+}
+* { box-sizing: border-box; }
+html, body { background: #f8fafc; }
+body { margin: 0; overflow-x: hidden; font-family: var(--tis-font); color: var(--tis-ink); }
+.stage { position: relative; overflow: hidden; background: #f1f5f9; min-height: 100vh; }
+.stage .zone { position: absolute; inset: 0; }
+.stage .zone-magenta { background: linear-gradient(77deg, rgba(194,24,91,0.06) 0%, rgba(194,24,91,0.02) 40%, transparent 80%); }
+.stage .zone-teal { background: linear-gradient(57deg, transparent 20%, rgba(0,131,143,0.03) 60%, rgba(0,131,143,0.08) 100%); }
+.stage .wash  { background: rgba(255,255,255,.4); }
+.stage .grain { background-image: radial-gradient(rgba(15,23,42,.15) .5px, transparent .5px); background-size: 6px 6px; opacity: .15; }
+.wrap { position: relative; z-index: 1; padding: 44px 16px; display: flex; justify-content: center; }
+.panel { background: var(--tis-glass-2); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  border: 1px solid var(--tis-line); border-radius: 18px; padding: 28px 30px 24px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--tis-mute); margin: 0 0 10px; font-weight: 700; }
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #00838f; }
+h1 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 900; letter-spacing: -.5px; margin: 0 0 8px; color: #0f172a; text-wrap: balance; }
+.caption { color: var(--tis-mute); font-size: .95rem; line-height: 1.6; margin: 0 0 22px; max-width: 78ch; }
+.diagram { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
+.diagram svg { display: block; width: 100%; height: auto; min-width: 760px; margin: 0 auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--tis-line); font-size: 12px; color: var(--tis-mute); }
+.legend span { display: inline-flex; align-items: center; gap: 9px; }
+.legend svg { flex: none; }
+/* diagram primitives */
+.n-box   { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.03)); }
+.ghost .n-box { fill: rgba(248,250,252,.7); stroke: #94a3b8; stroke-dasharray: 5 4; }
+.tx-title { fill: #0f172a; }
+.tx-sub   { fill: #475569; }
+.tx-gnote { fill: #64748b; }
+.tx-note  { fill: #64748b; }
+.tx-label { fill: #0f172a; }
+.g-box    { fill: rgba(241,245,249,.6); stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 6 4; }
+.port     { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; }
+
+.panel { max-width: 1243px; }
+.diagram svg { min-width: 760px; }
+</style><style>
+.stage { background: #f6f8fc; min-height: 0; }
+.stage .zone-magenta { background: linear-gradient(77deg, rgba(255,45,120,.62) 0%, rgba(255,45,120,.34) 10%, rgba(255,45,120,.14) 22%, rgba(255,45,120,.04) 34%, rgba(255,45,120,0) 46%); }
+.stage .zone-teal { background: linear-gradient(57deg, rgba(0,191,207,0) 54%, rgba(0,191,207,.04) 66%, rgba(0,191,207,.14) 78%, rgba(0,191,207,.34) 90%, rgba(0,191,207,.62) 100%); }
+.stage .wash { background: rgba(255,255,255,.12); }
+.wrap { padding: 44px 40px; }
+.panel { background: #ffffff; box-shadow: 0 12px 36px rgba(15,23,42,.10); }
+</style></head>
+<body><div class="stage"><div class="zone zone-magenta"></div><div class="zone zone-teal"></div><div class="zone wash"></div><div class="zone grain"></div>
+<main class="wrap"><section class="panel">
+<p class="eyebrow">ThinkInfoSec · Timeline</p>
+<h1>One day from patch to mass exploitation</h1>
+<p class="caption">Dates per CrowdStrike Counter Adversary Operations (9 Dec 2026), Huntress, watchTowr and Arctic Wolf.</p>
+<figure class="diagram" style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1181 447" width="1181" style="max-width:1181px" role="img" aria-label="One day from patch to mass exploitation: timeline visual"><defs></defs>
+<rect data-a="lanes" x="28" y="62.8" width="1125" height="96" fill="#f8fafc"/>
+<text data-a="lanes" class="tx-lane" x="38" y="136.8" fill="#334155">Microsoft / researcher</text>
+<path data-a="lanes" d="M245,132.8 L1121,132.8" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 4"/>
+<text data-a="lanes" class="tx-lane" x="38" y="232.8" fill="#c2185b">Attackers</text>
+<path data-a="lanes" d="M245,228.8 L1121,228.8" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 4"/>
+<rect data-a="lanes" x="28" y="254.8" width="1125" height="164" fill="#f8fafc"/>
+<text data-a="lanes" class="tx-lane" x="38" y="328.8" fill="#00838f">Defenders</text>
+<path data-a="lanes" d="M245,324.8 L1121,324.8" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 4"/>
+<path data-a="axis" d="M245,418.8 L1121,418.8" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<circle data-a="ev0" data-id="ev0" data-glow="#64748b" cx="284.9" cy="132.8" r="5" fill="#334155"/>
+<path data-a="ev0c" d="M284.9,125.8 L284.9,124.8" fill="none" stroke="rgba(51,65,85,.25)" stroke-width="1.2"/>
+<text data-a="ev0l" class="tx-tag" x="286.9" y="87.8" fill="#334155">08 Dec</text>
+<text data-a="ev0l" class="tx-title" x="286.9" y="104.8" fill="#0f172a">Disclosed and patched</text>
+<text data-a="ev0l" class="tx-sub" x="286.9" y="118.8" fill="#475569">details withheld by the researcher</text>
+<circle data-a="ev1" data-id="ev1" data-glow="#64748b" cx="550.3" cy="132.8" r="5" fill="#334155"/>
+<path data-a="ev1c" d="M550.3,125.8 L550.3,124.8" fill="none" stroke="rgba(51,65,85,.25)" stroke-width="1.2"/>
+<text data-a="ev1l" class="tx-tag" x="552.3" y="87.8" fill="#334155">09 Dec</text>
+<text data-a="ev1l" class="tx-title" x="552.3" y="104.8" fill="#0f172a">PoC public, full writeup</text>
+<text data-a="ev1l" class="tx-sub" x="552.3" y="118.8" fill="#475569">a third party published first</text>
+<rect data-a="ev2" data-id="ev2" data-glow="#e91e63" x="550.3" y="222.8" width="530.9" height="12" rx="6" fill="rgba(233,30,99,.08)" stroke="#c2185b" stroke-width="1.4"/>
+<path data-a="ev2c" d="M550.3,221.8 L550.3,220.8" fill="none" stroke="rgba(194,24,91,.32)" stroke-width="1.2"/>
+<text data-a="ev2l" class="tx-tag" x="552.3" y="183.8" fill="#c2185b">09 Dec – 11 Dec</text>
+<text data-a="ev2l" class="tx-title" x="552.3" y="200.8" fill="#0f172a">Mass exploitation, ongoing</text>
+<text data-a="ev2l" class="tx-sub" x="552.3" y="214.8" fill="#475569">web shells, machine keys, Cobalt Strike</text>
+<circle data-a="ev3" data-id="ev3" data-glow="#00acc1" cx="550.3" cy="324.8" r="5" fill="#00838f"/>
+<path data-a="ev3c" d="M550.3,317.8 L550.3,316.8" fill="none" stroke="rgba(0,131,143,.32)" stroke-width="1.2"/>
+<text data-a="ev3l" class="tx-tag" x="552.3" y="279.8" fill="#00838f">09 Dec</text>
+<text data-a="ev3l" class="tx-title" x="552.3" y="296.8" fill="#0f172a">OverWatch + Falcon Complete respond</text>
+<text data-a="ev3l" class="tx-sub" x="552.3" y="310.8" fill="#475569">numerous instances, mostly US</text>
+<circle data-a="ev4" data-id="ev4" data-glow="#00acc1" cx="550.3" cy="340.8" r="5" fill="#00838f"/>
+<path data-a="ev4c" d="M550.3,347.8 L550.3,352.8" fill="none" stroke="rgba(0,131,143,.32)" stroke-width="1.2"/>
+<text data-a="ev4l" class="tx-tag" x="552.3" y="365.8" fill="#00838f">09 Dec</text>
+<text data-a="ev4l" class="tx-title" x="552.3" y="382.8" fill="#0f172a">CISA KEV listing reported</text>
+<text data-a="ev4l" class="tx-sub" x="552.3" y="396.8" fill="#475569">per watchTowr and Arctic Wolf</text>
+<path data-a="ann0" d="M284.9,44.8 L550.3,44.8" fill="none" stroke="#334155" stroke-width="1.2"/>
+<path data-a="ann0" d="M284.9,39.8 L284.9,49.8" fill="none" stroke="#334155" stroke-width="1.2"/>
+<path data-a="ann0" d="M550.3,39.8 L550.3,49.8" fill="none" stroke="#334155" stroke-width="1.2"/>
+<text data-a="ann0" class="tx-label" x="417.6" y="36.8" text-anchor="middle" fill="#0f172a">about one day</text></svg></figure>
+<div class="legend"><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#c2185b"/></svg>attacker activity</span><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#00838f"/></svg>response</span></div>
+</section></main></div></body></html>
