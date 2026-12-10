@@ -2,6 +2,7 @@
   "$schema": "../../catalog/research.schema.json",
   "id": "research-nemesiis",
   "slug": "nemesiis",
+  "cover": "cover.webp",
   "title": "NemesIIS and the key that outlives the patch",
   "summary": "CVE-2026-142748: one request to code execution on ASP.NET Framework under IIS, mass exploitation a day after the patch, and why stolen machine keys keep the door open.",
   "published": "2026-12-11",
