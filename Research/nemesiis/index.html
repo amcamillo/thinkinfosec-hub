@@ -72,6 +72,7 @@
     "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
     "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
     "https://watchtowr.com/intelligence/nemesiis-microsoft-iis-remote-code-execution-cve-2026-142748/",
+    "https://www.crowdstrike.com/en-us/resources/tech-hub/endpoint-security/strengthen-endpoint-defenses-with-file-content-visibility/",
     "https://www.crowdstrike.com/en-us/resources/tech-hub/ng-siem/extend-iis-visibility-with-falcon-next-gen-siem/",
     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748",
     "https://www.linkedin.com/in/amcamillo"
@@ -170,7 +171,7 @@
     <li><a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet" target="_blank" rel="noopener"><b>3,157+</b><span>servers hit, as of 10 December</span><small>Huntress</small></a></li>
     <li><a href="https://watchtowr.com/intelligence/nemesiis-microsoft-iis-remote-code-execution-cve-2026-142748/" target="_blank" rel="noopener"><b>9 Dec</b><span>added to CISA&rsquo;s KEV catalogue</span><small>watchTowr &middot; Sophos</small></a></li>
   </ul>
-  <p class="asof">Six sources cited inline &middot; written for teams running IIS and for the partners advising them &middot; patch, then scope, then rotate keys.</p>
+  <p class="asof">Eight sources cited inline &middot; written for teams running IIS and for the partners advising them &middot; patch, then scope, then rotate keys.</p>
 </div>
 <div class="r-body">
 <nav class="toc" aria-label="On this page"><p class="toc-label">On this page</p><div class="toc-inner">
@@ -305,20 +306,46 @@
 
   <section id="falcon">
     <p class="kicker">CrowdStrike recommendations</p>
-    <h2>Turning on CrowdStrike&rsquo;s NemesIIS coverage</h2>
-    <p>On the same day as the blog, CrowdStrike&rsquo;s Tech Hub published <a href="https://www.crowdstrike.com/en-us/resources/tech-hub/ng-siem/extend-iis-visibility-with-falcon-next-gen-siem/" target="_blank" rel="noopener">&ldquo;Extending Visibility into IIS Servers with CrowdStrike Falcon Next-Gen SIEM&rdquo;</a> (Dylan Hancock, 9 December 2026). It&rsquo;s CrowdStrike&rsquo;s own technical guidance, so this section sticks closely to what it says. There are three things to switch on, plus a couple of extras that are my own read.</p>
+    <h2>Turning on CrowdStrike&rsquo;s NemesIIS coverage: endpoint policy to SIEM</h2>
+    <p>CrowdStrike followed the blog with two pieces of Tech Hub guidance, both by Dylan Hancock. One covers the endpoint: <a href="https://www.crowdstrike.com/en-us/resources/tech-hub/endpoint-security/strengthen-endpoint-defenses-with-file-content-visibility/" target="_blank" rel="noopener">&ldquo;NemesIIS and Beyond: Strengthening Endpoint Defenses with File Content Visibility&rdquo;</a> (10 December 2026). The other covers the SIEM: <a href="https://www.crowdstrike.com/en-us/resources/tech-hub/ng-siem/extend-iis-visibility-with-falcon-next-gen-siem/" target="_blank" rel="noopener">&ldquo;Extending Visibility into IIS Servers with CrowdStrike Falcon Next-Gen SIEM&rdquo;</a> (9 December 2026). Both are CrowdStrike&rsquo;s own technical guidance, so this section sticks closely to what they say. I&rsquo;ve put them in the order I&rsquo;d work through them: block first, then detect, then hunt, then widen what you can see. My own additions come last and are labelled.</p>
 
-    <h3>1 · Check the detections CrowdStrike has already shipped</h3>
+    <h3>1 · Harden the endpoint policy: block the web shell as it&rsquo;s written</h3>
+    <p>This is the change I&rsquo;d make first, because it acts before anyone has to hunt. CrowdStrike added a Windows prevention policy setting called <b>On-Write Suspicious File Content Visibility</b>. When a supported file is created or modified, the sensor checks its content and metadata against CrowdStrike&rsquo;s template rules, then against behavioural IOAs. The supported file types map almost exactly onto this attack:</p>
+    <ul>
+      <li><b>Web shell scripts:</b> <code>.asp</code>, <code>.aspx</code>, <code>.jsp</code>, <code>.php</code>, which covers the web shells CrowdStrike saw dropped after exploitation.</li>
+      <li><b>ASP.NET compilation artefacts:</b> <code>.vb</code> and <code>.compiled</code>. This is the interesting one for NemesIIS. The injected VB.NET gets compiled by ASP.NET, and CrowdStrike says it built &ldquo;targeted file content detections that focus on the IIS .NET compilation pipeline.&rdquo;</li>
+      <li><b>Also covered:</b> Microsoft shortcut files (<code>.lnk</code>) and ransomware notes (<code>.txt</code>, <code>.html</code>), which helps with the ransomware attempts Bitdefender reported.</li>
+    </ul>
+    <p>CrowdStrike reports &ldquo;100% efficacy in CrowdStrike preliminary testing&rdquo; for the compilation-pipeline detections. That&rsquo;s the vendor&rsquo;s own preliminary number, so it gets the standard vendor discount until someone outside the building reproduces it. The mechanism, though, makes sense: it watches the exact step where NemesIIS turns a URL into running code.</p>
+    <p><b>What you need:</b> Falcon Prevent or Falcon Insight XDR, the Windows sensor at version 7.37 or later, Windows Server 2012 or later (Windows 11 23H2+ and supported Windows 10 on the desktop side), and the Falcon Administrator role. It&rsquo;s available on all CrowdStrike clouds. CrowdStrike&rsquo;s steps:</p>
+    <ol>
+      <li>Go to <b>Endpoint Security &gt; Configure &gt; Prevention policies</b> and open the Windows prevention policy that covers your IIS servers.</li>
+      <li>Under <b>Next-gen antivirus &gt; On write</b>, turn on <b>On write suspicious file content visibility</b>, and save.</li>
+      <li>Under <b>Malware protection &gt; Execution blocking</b>, check that <b>Suspicious Process Prevention</b> is on, and save.</li>
+      <li>Assign the policy to the right host groups, then validate and widen it in rings.</li>
+    </ol>
+    <figure class="fig">
+      <img src="https://assets.crowdstrike.com/is/image/crowdstrikeinc/01-image-01?wid=2048&amp;hei=682&amp;fmt=png-alpha&amp;qlt=95,0&amp;resMode=sharp2&amp;op_usm=3.0,0.3,2,0" alt="Falcon prevention policy with On write suspicious file content visibility enabled" loading="lazy">
+      <figcaption>Step 2: &ldquo;On write suspicious file content visibility&rdquo; switched on in a Windows prevention policy. Screenshot from <a href="https://www.crowdstrike.com/en-us/resources/tech-hub/endpoint-security/strengthen-endpoint-defenses-with-file-content-visibility/" target="_blank" rel="noopener">CrowdStrike Tech Hub</a>.</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="https://assets.crowdstrike.com/is/image/crowdstrikeinc/02-image-02?wid=2048&amp;hei=406&amp;fmt=png-alpha&amp;qlt=95,0&amp;resMode=sharp2&amp;op_usm=3.0,0.3,2,0" alt="Falcon prevention policy with Suspicious Process Prevention enabled" loading="lazy">
+      <figcaption>Step 3: Suspicious Process Prevention confirmed on. Screenshot from <a href="https://www.crowdstrike.com/en-us/resources/tech-hub/endpoint-security/strengthen-endpoint-defenses-with-file-content-visibility/" target="_blank" rel="noopener">CrowdStrike Tech Hub</a>.</figcaption>
+    </figure>
+    <p class="warn"><strong>Roll it out in rings on web servers.</strong> CrowdStrike says testing showed &ldquo;no significant performance impact on most Windows servers,&rdquo; but that web servers &ldquo;may experience an impact depending on their workloads and the volume of supported file types being created or modified.&rdquo; An IIS box that compiles and rewrites lots of <code>.aspx</code> is exactly that workload. Start with a representative pre-production group, watch it, then widen. If you&rsquo;re in urgency case 1 and exposed right now, my read is that a fast first ring on your internet-facing IIS servers is worth the risk. Just keep someone watching performance.</p>
+    <p>When it fires, you&rsquo;ll see the usual prevention trail, which Insight XDR users can correlate in Advanced Event Search: <code>Event_EppDetectionSummaryEvent</code> (the detection), <code>QuarantinedFile</code>, <code>RemediationActionKillProcess</code> and <code>AssociateTreeIdWithRoot</code>.</p>
+
+    <h3>2 · Check the detections CrowdStrike has already shipped</h3>
     <p>There are two platform indicators of attack (IOAs): &ldquo;Microsoft - IIS - NemesIIS Activity Detected (CVE-2026-142748)&rdquo; and &ldquo;[Retrospective] Microsoft - IIS - NemesIIS Activity Detected (CVE-2026-142748)&rdquo;. My read: the retrospective one is the one to look at first if you fall into case 2 (patched, but exposed after 9 December), because it looks back at activity from before the detection existed.</p>
 
-    <h3>2 · Work through the Emerging Threat Dashboard</h3>
-    <p>The Next-Gen SIEM Emerging Threat Dashboard has a NemesIIS section with two hunts. The first runs on native sensor data and looks for suspicious processes started by IIS worker processes, attempts to access ASP.NET machine keys, and known indicators of compromise (IOCs). The second runs on IIS access logs and looks for HTTP requests that match NemesIIS. The page doesn&rsquo;t publish the queries behind them, but the second hunt depends on step 3 below.</p>
+    <h3>3 · Work through the Emerging Threat Dashboard</h3>
+    <p>The Next-Gen SIEM Emerging Threat Dashboard has a NemesIIS section with two hunts. The first runs on native sensor data and looks for suspicious processes started by IIS worker processes, attempts to access ASP.NET machine keys, and known indicators of compromise (IOCs). The second runs on IIS access logs and looks for HTTP requests that match NemesIIS. The page doesn&rsquo;t publish the queries behind them, but the second hunt depends on step 4 below.</p>
     <figure class="fig">
       <img src="https://assets.crowdstrike.com/is/image/crowdstrikeinc/02-emerging-threat-dashboard?wid=2048&amp;hei=634&amp;fmt=png-alpha&amp;qlt=95,0&amp;resMode=sharp2&amp;op_usm=3.0,0.3,2,0" alt="Falcon Next-Gen SIEM Emerging Threat Dashboard section for NemesIIS (CVE-2026-142748)" loading="lazy">
-      <figcaption>The NemesIIS section of the Emerging Threat Dashboard. Screenshot from <a href="https://www.crowdstrike.com/en-us/resources/tech-hub/ng-siem/extend-iis-visibility-with-falcon-next-gen-siem/" target="_blank" rel="noopener">CrowdStrike Tech Hub</a>.</figcaption>
+      <figcaption>The NemesIIS section of the Emerging Threat Dashboard. Screenshot from <a href="https://www.crowdstrike.com/en-us/resources/tech-hub/ng-siem/extend-iis-visibility-with-falcon-next-gen-siem/" target="_blank" rel="noopener">CrowdStrike Tech Hub (Next-Gen SIEM)</a>.</figcaption>
     </figure>
 
-    <h3>3 · Get the IIS logs into Next-Gen SIEM</h3>
+    <h3>4 · Get the IIS logs into Next-Gen SIEM</h3>
     <p>This one closes a real gap. Endpoint telemetry tells you <code>w3wp.exe</code> launched <code>cmd.exe</code>, but not which web request did it. With the IIS W3C access logs alongside, you can tie the shell back to the long, traversal-laden request and its source IP. On cost, per the page: &ldquo;Falcon Insight XDR customers can ingest up to 10 GB of third-party data per day into Falcon Next-Gen SIEM at no additional cost.&rdquo; It doesn&rsquo;t cover other licensing.</p>
     <ol>
       <li><b>Create the data connector.</b> Go to <b>Connectors &gt; Data connectors &gt; Data connections</b>, select <b>+ Add connection</b>, and pick <b>Microsoft IIS</b>. Then select <b>Generate API key</b> and copy the API key and API URL straight away, because the key is displayed only once.</li>
@@ -327,7 +354,7 @@
     </ol>
     <figure class="fig">
       <img src="https://assets.crowdstrike.com/is/image/crowdstrikeinc/01-microsoft-iis-data-connector?wid=2048&amp;hei=1285&amp;fmt=png-alpha&amp;qlt=95,0&amp;resMode=sharp2&amp;op_usm=3.0,0.3,2,0" alt="Microsoft IIS Data Connector in the Falcon Next-Gen SIEM data connectors list" loading="lazy">
-      <figcaption>Step 1: the Microsoft IIS data connector in the Next-Gen SIEM connector list. Screenshot from <a href="https://www.crowdstrike.com/en-us/resources/tech-hub/ng-siem/extend-iis-visibility-with-falcon-next-gen-siem/" target="_blank" rel="noopener">CrowdStrike Tech Hub</a>.</figcaption>
+      <figcaption>Step 1: the Microsoft IIS data connector in the Next-Gen SIEM connector list. Screenshot from <a href="https://www.crowdstrike.com/en-us/resources/tech-hub/ng-siem/extend-iis-visibility-with-falcon-next-gen-siem/" target="_blank" rel="noopener">CrowdStrike Tech Hub (Next-Gen SIEM)</a>.</figcaption>
     </figure>
     <p>To confirm the logs are arriving, check that the Microsoft IIS connection shows as Active, then run CrowdStrike&rsquo;s validation query in Advanced Event Search:</p>
 <pre><code>#Vendor="microsoft"
@@ -335,7 +362,7 @@
 | #event.module="iis"</code></pre>
     <p>From there, the page suggests reviewing source IPs, URI paths and response status codes.</p>
 
-    <h3>4 · My additions: hunt the sensor data yourself</h3>
+    <h3>5 · My additions: hunt the sensor data yourself</h3>
     <p>If you&rsquo;d rather not wait on the dashboard, here are two starting hunts I wrote in CrowdStrike Query Language. They follow CrowdStrike&rsquo;s own two signals from the blog (check the field names in your tenant before relying on them):</p>
 <pre><code>// Hunt 1: the IIS worker process launching a shell
 #event_simpleName=ProcessRollup2 event_platform=Win
@@ -356,6 +383,7 @@
     <h2>Architecting for Effective Solutions</h2>
     <ol>
       <li><b>Patch today.</b> Apply Microsoft&rsquo;s 8 December .NET Framework security update (<a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748" target="_blank" rel="noopener">MSRC advisory</a>) and restart. If you can&rsquo;t, restrict internet access to the affected servers until you can.</li>
+      <li><b>Harden the IIS prevention policy.</b> Turn on &ldquo;On write suspicious file content visibility&rdquo; and confirm Suspicious Process Prevention is on, on Windows sensor 7.37+. It inspects <code>.aspx</code> web shells and the <code>.vb</code>/<code>.compiled</code> artefacts NemesIIS leaves as they&rsquo;re written. Roll it out in rings, internet-facing servers first, and watch web-server performance.</li>
       <li><b>Scope the window.</b> List every internet-facing IIS server running ASP.NET Framework that was reachable on or after 9 December. That&rsquo;s your hunt list, not just your patch list.</li>
       <li><b>Check what Falcon has already caught.</b> Review hits on the &ldquo;Microsoft - IIS - NemesIIS Activity Detected&rdquo; IOA, and especially its &ldquo;[Retrospective]&rdquo; version, which looks back over activity from before the detection shipped. Then work through the NemesIIS hunts in the Emerging Threat Dashboard.</li>
       <li><b>Get the IIS logs into Next-Gen SIEM.</b> Add the Microsoft IIS connector, roll out the LogScale Collector to every IIS server, and run the validation query. That way the next request-to-shell question takes one search, not a forensic project.</li>

@@ -13,7 +13,7 @@
       "updated": "2026-12-11",
       "author": "Andre Camillo",
       "cover": "https://amcamillo.github.io/thinkinfosec-hub/Research/nemesiis/cover.webp",
-      "reading_minutes": 11,
+      "reading_minutes": 13,
       "pillar": "process",
       "people": [
         "thought-leadership"
@@ -80,6 +80,11 @@
           "url": "https://watchtowr.com/intelligence/nemesiis-microsoft-iis-remote-code-execution-cve-2026-142748/",
           "host": "watchtowr.com",
           "text": "watchTowr"
+        },
+        {
+          "url": "https://www.crowdstrike.com/en-us/resources/tech-hub/endpoint-security/strengthen-endpoint-defenses-with-file-content-visibility/",
+          "host": "crowdstrike.com",
+          "text": "&ldquo;NemesIIS and Beyond: Strengthening Endpoint Defenses with File Content Visibility&rdquo;"
         },
         {
           "url": "https://www.crowdstrike.com/en-us/resources/tech-hub/ng-siem/extend-iis-visibility-with-falcon-next-gen-siem/",
