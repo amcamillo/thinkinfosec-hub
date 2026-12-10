@@ -33,6 +33,8 @@ const SECTION_IDS = {
   'Vendors follow, and customers ask the obvious question': ['vendors', 'The question'],
   'How CrowdStrike gives you that inventory': ['falcon-for-it', 'Fleet visibility'],
   'Zooming out: where certificates actually live': ['zoom-out', 'Beyond the endpoint'],
+  'Which certificates actually break, and how': ['at-risk', 'The certificates'],
+  'Explore the Risk yourself': ['explorer', 'Explore it'],
   'What the cloud providers are telling customers': ['cloud', 'Cloud providers'],
   'Architecting for Effective Solutions': ['start', 'Architecting'],
 };
@@ -59,6 +61,8 @@ for (const b of blocks) {
     const [id, k] = SECTION_IDS[m[1]] || [m[1].toLowerCase().replace(/[^a-z0-9]+/g, '-'), 'Section'];
     startSection(id, k, m[1]); toc.push([id, k]); continue;
   }
+  if (/^<(div|details|table)\b/.test(b)) { out.push(b + '\n'); continue; } // raw HTML block: no inline pass, no blank lines inside
+  if (/^\*Table \d/.test(b)) { out.push(`<p class="tcap">${inline(b.replace(/^\*|\*$/g, ''))}</p>\n`); continue; }
   if ((m = b.match(/^### (.+)$/))) { out.push(`<h3>${inline(m[1])}</h3>\n`); continue; }
   if ((m = b.match(/^!\[([^\]]*)\]\(([^)]+)\)$/))) { pendingImg = { alt: m[1], src: m[2] }; continue; }
   if (pendingImg && /^\*Figure \d/.test(b)) {
