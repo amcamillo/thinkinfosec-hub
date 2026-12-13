@@ -305,6 +305,26 @@
       "group": "guide"
     },
     {
+      "id": "learn-cca-exam-explorer",
+      "title": "Claude Certified Architect: Exam Explorer",
+      "kind": "learn",
+      "origin": "hub",
+      "pillar": "people",
+      "people": [
+        "teaching",
+        "skills-career"
+      ],
+      "processes": [
+        "enable-certify"
+      ],
+      "tech": [
+        63
+      ],
+      "link": "Learn/cca-exam-explorer/",
+      "description": "Unofficial CCA-F study aid: 240 sourced practice questions with per-question provenance, filters and seeded quizzes.",
+      "group": "guide"
+    },
+    {
       "id": "video-falcon-skills",
       "title": "Learn CrowdStrike Falcon Skills",
       "kind": "learn",
