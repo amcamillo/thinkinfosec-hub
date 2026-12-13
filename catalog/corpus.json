@@ -936,6 +936,33 @@
       "description": "CVE-2026-142748: one request to code execution on ASP.NET Framework under IIS, mass exploitation a day after the patch, and why stolen machine keys keep the door open.",
       "date": "2026-12-11",
       "thumb": "Research/nemesiis/cover.webp"
+    },
+    {
+      "id": "research-the-herald",
+      "title": "The herald arrives: December's flood of agentic attacks",
+      "kind": "research",
+      "origin": "hub",
+      "pillar": "process",
+      "people": [
+        "thought-leadership"
+      ],
+      "processes": [
+        "threat-model",
+        "respond-recover",
+        "architect-zt"
+      ],
+      "tech": [
+        38,
+        43,
+        45,
+        46,
+        47,
+        61
+      ],
+      "link": "Research/the-herald/",
+      "description": "Three weeks after Double Agents, the agentic attack frameworks it described hit Australia, New Zealand and beyond. Who was hit, who's calling for action, and how to architect a response that runs at machine speed.",
+      "date": "2026-12-13",
+      "thumb": "Research/the-herald/cover.webp"
     }
   ]
 }

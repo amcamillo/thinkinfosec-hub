@@ -1,0 +1,248 @@
+{
+ "asof": "2026-12-13",
+ "note": "Status: data = the organisation or a government agency confirmed personal data was exposed. incident = an incident was confirmed but no data loss has been (outage, DDoS, or scope not confirmed). reported = press report, single-source coverage, or a leak-site or extortion claim. Grouped rows count once.",
+ "orgs": [
+  {
+   "org": "Woolworths Group",
+   "cc": "AU",
+   "sector": "Retail & consumer",
+   "exposed": "Names, DOB, addresses, emails, phones, Everyday Rewards card numbers; online store offline after a second incident on 8 Dec",
+   "records": "~14M customers",
+   "by": "Woolworths (4 Dec), via ABC and SBS",
+   "ai": "Not stated",
+   "status": "data"
+  },
+  {
+   "org": "Australia Post",
+   "cc": "AU",
+   "sector": "Logistics & delivery",
+   "exposed": "Names, addresses, contact details; staff employment and salary/super data possible",
+   "records": "5M+ customers, ~300k staff",
+   "by": "Australia Post (8 Dec), via ABC and SBS",
+   "ai": "Not stated",
+   "status": "data"
+  },
+  {
+   "org": "Bunnings",
+   "cc": "AU",
+   "sector": "Retail & consumer",
+   "exposed": "Names, emails, some phone numbers (AU and NZ customers and suppliers)",
+   "records": "~70,000",
+   "by": "Bunnings (9 Dec), via SBS and RNZ",
+   "ai": "Not stated",
+   "status": "data"
+  },
+  {
+   "org": "NAB",
+   "cc": "AU",
+   "sector": "Financial services",
+   "exposed": "DDoS took online banking down for hours; no customer data compromised",
+   "records": "None",
+   "by": "NAB (9 Dec), via SBS",
+   "ai": "Not stated",
+   "status": "incident"
+  },
+  {
+   "org": "Crown Resorts",
+   "cc": "AU",
+   "sector": "Hospitality",
+   "exposed": "Crown Rewards member details, via a third-party provider",
+   "records": "~10,000",
+   "by": "Crown Resorts website, via ABC",
+   "ai": "Not stated",
+   "status": "data"
+  },
+  {
+   "org": "Boost Juice (Retail Zoo)",
+   "cc": "AU",
+   "sector": "Retail & consumer",
+   "exposed": "Loyalty member details, via third-party Vibe loyalty provider",
+   "records": "~15,000",
+   "by": "Retail Zoo, via Nine and SBS",
+   "ai": "Not stated",
+   "status": "data"
+  },
+  {
+   "org": "Attorney-General's Department",
+   "cc": "AU",
+   "sector": "Government & justice",
+   "exposed": "Family Dispute Resolution practitioners' names, contact details, addresses, DOB",
+   "records": "Not given",
+   "by": "Department (11 Dec), via ABC",
+   "ai": "Not stated",
+   "status": "data"
+  },
+  {
+   "org": "Monash IVF",
+   "cc": "AU",
+   "sector": "Healthcare",
+   "exposed": "Patient health data copied; 53 patients' financial data",
+   "records": "53 confirmed (group claims 18,000+)",
+   "by": "Monash IVF, via SBS",
+   "ai": "Not stated",
+   "status": "data"
+  },
+  {
+   "org": "4WD Supacentre",
+   "cc": "AU",
+   "sector": "Retail & consumer",
+   "exposed": "Online purchases made 30 Nov to 9 Dec",
+   "records": "Not given",
+   "by": "Adventure Kings, via SBS",
+   "ai": "Not stated",
+   "status": "data"
+  },
+  {
+   "org": "Several health providers",
+   "cc": "AU",
+   "sector": "Healthcare",
+   "exposed": "Cabrini, 4Cyte, Albury Wodonga Health and others 'understood' to be hit",
+   "records": "Not given",
+   "by": "Press (SBS), unconfirmed",
+   "ai": "Not stated",
+   "status": "reported"
+  },
+  {
+   "org": "Crown Law",
+   "cc": "NZ",
+   "sector": "Government & justice",
+   "exposed": "Unauthorised access to an IT system, contained; Newstalk ZB reports ~40 GB taken, unconfirmed by Crown Law",
+   "records": "Not given",
+   "by": "Acting Attorney-General's office (10 Dec)",
+   "ai": "Not stated",
+   "status": "incident"
+  },
+  {
+   "org": "Woolworths NZ",
+   "cc": "NZ",
+   "sector": "Retail & consumer",
+   "exposed": "Online shopping suspended most of the week",
+   "records": "Not given",
+   "by": "Woolworths NZ, via RNZ",
+   "ai": "Not stated",
+   "status": "incident"
+  },
+  {
+   "org": "DoorDash",
+   "cc": "US",
+   "sector": "Logistics & delivery",
+   "exposed": "Names, emails, phones, delivery addresses (incl. NZ users); no passwords or cards",
+   "records": "273.9M emails (HIBP count, not DoorDash's)",
+   "by": "DoorDash, via ABC; count by Have I Been Pwned",
+   "ai": "Yes, stated by DoorDash",
+   "status": "data"
+  },
+  {
+   "org": "Perplexity",
+   "cc": "US",
+   "sector": "Technology & AI",
+   "exposed": "Targeted by an autonomous campaign; company says controls blocked access",
+   "records": "None claimed",
+   "by": "Press, sources disagree",
+   "ai": "Reported",
+   "status": "reported"
+  },
+  {
+   "org": "Korean financial institutions",
+   "cc": "KR",
+   "sector": "Financial services",
+   "exposed": "Customer personal data, via ARTEX",
+   "records": "~67,000 people",
+   "by": "FBI FLASH-20261113-001",
+   "ai": "Yes, per FBI",
+   "status": "data"
+  },
+  {
+   "org": "LG Energy Solution",
+   "cc": "KR",
+   "sector": "Manufacturing",
+   "exposed": "Battery production lines suspended after a breach",
+   "records": "Not given",
+   "by": "Press, single source",
+   "ai": "Not stated",
+   "status": "reported"
+  },
+  {
+   "org": "Several large Japanese firms",
+   "cc": "JP",
+   "sector": "Mixed",
+   "exposed": "Intrusions attributed to a China-developed AI tool",
+   "records": "Not given",
+   "by": "Press, single source, unverified",
+   "ai": "Reported",
+   "status": "reported"
+  },
+  {
+   "org": "UK Atomic Energy Authority",
+   "cc": "GB",
+   "sector": "Government & justice",
+   "exposed": "Cyber incident; some Microsoft services closed as a precaution",
+   "records": "Not given",
+   "by": "Press",
+   "ai": "Not stated",
+   "status": "reported"
+  },
+  {
+   "org": "Munich Re",
+   "cc": "DE",
+   "sector": "Financial services",
+   "exposed": "Internet-facing systems taken offline after attacks on several units",
+   "records": "Not given",
+   "by": "Press, single source",
+   "ai": "Not stated",
+   "status": "reported"
+  },
+  {
+   "org": "Nestlé",
+   "cc": "CH",
+   "sector": "Retail & consumer",
+   "exposed": "Extortion claim by a group calling itself Emperador; company investigating",
+   "records": "Not given",
+   "by": "Claim, unverified",
+   "ai": "Not stated",
+   "status": "reported"
+  }
+ ],
+ "places": {
+  "AU": [
+   "Australia",
+   133.5,
+   -25.5
+  ],
+  "NZ": [
+   "New Zealand",
+   172.5,
+   -41.5
+  ],
+  "US": [
+   "United States",
+   -98,
+   39
+  ],
+  "KR": [
+   "South Korea",
+   127.8,
+   36.4
+  ],
+  "JP": [
+   "Japan",
+   138.5,
+   36.5
+  ],
+  "GB": [
+   "United Kingdom",
+   -2,
+   53.5
+  ],
+  "DE": [
+   "Germany",
+   10.4,
+   51.2
+  ],
+  "CH": [
+   "Switzerland",
+   8.2,
+   46.8
+  ]
+ }
+}

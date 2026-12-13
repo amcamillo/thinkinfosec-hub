@@ -1,0 +1,33 @@
+{
+  "type": "stats",
+  "title": "The tempo, in the agencies' own numbers",
+  "subtitle": "Agency counts, and every one of them says the same thing: the clock belongs to the attacker.",
+  "eyebrow": "ThinkInfoSec · Stats",
+  "caption": "Figures as published by each agency. The FBI's 15-minute figure cites Unit 42's Global Incident Response Report 2026.",
+  "cards": [
+    {
+      "value": "82,000+",
+      "label": "cybercrime reports to ASD in 2025–26, about one every six minutes",
+      "source": "ASD Annual Cyber Threat Report 2025–26",
+      "tone": "magenta"
+    },
+    {
+      "value": "1 a day",
+      "label": "AI-driven cyber attacks NCSC NZ is handling",
+      "source": "Catriona Robinson, NCSC NZ, to RNZ, Dec 2026",
+      "tone": "magenta"
+    },
+    {
+      "value": "15 min",
+      "label": "from a vulnerability's announcement to attackers scanning for it",
+      "source": "FBI Countershift 01, citing Unit 42 IR Report 2026",
+      "tone": "magenta"
+    },
+    {
+      "value": "< 3 h",
+      "label": "initial targeting to privileged access, in some intrusions",
+      "source": "FBI Countershift 01, citing the ARTEX FLASH",
+      "tone": "magenta"
+    }
+  ]
+}

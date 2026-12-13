@@ -3,6 +3,158 @@
   "generated_from": "Research/*/meta.json",
   "items": [
     {
+      "id": "research-the-herald",
+      "slug": "the-herald",
+      "url": "https://amcamillo.github.io/thinkinfosec-hub/Research/the-herald/",
+      "title": "The herald arrives: December's flood of agentic attacks",
+      "headline": "The Herald Arrives: December's Flood of Agentic Attacks, and Why the Answer Has to Run at Machine Speed",
+      "summary": "Three weeks after Double Agents, the agentic attack frameworks it described hit Australia, New Zealand and beyond. Who was hit, who's calling for action, and how to architect a response that runs at machine speed.",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "author": "Andre Camillo",
+      "cover": "https://amcamillo.github.io/thinkinfosec-hub/Research/the-herald/cover.webp",
+      "reading_minutes": 19,
+      "pillar": "process",
+      "people": [
+        "thought-leadership"
+      ],
+      "processes": [
+        "threat-model",
+        "respond-recover",
+        "architect-zt"
+      ],
+      "tech": [
+        38,
+        43,
+        45,
+        46,
+        47,
+        61
+      ],
+      "themes": [
+        "agentic-threats",
+        "incident-analysis",
+        "vulnerabilities-exploitation",
+        "regulation-compliance"
+      ],
+      "frameworks": [],
+      "regions": [
+        "au",
+        "nz",
+        "global"
+      ],
+      "tags": [
+        "artex",
+        "agentic-offensive-frameworks",
+        "fbi-countershift",
+        "woolworths",
+        "australia-post",
+        "crown-law",
+        "brad-smith",
+        "automated-patching",
+        "machine-speed"
+      ],
+      "vendors": [
+        "crowdstrike",
+        "microsoft",
+        "palo-alto-networks",
+        "tanium",
+        "automox",
+        "qualys"
+      ],
+      "caveats": {
+        "ai_assisted": true,
+        "not_legal_advice": true
+      },
+      "sources": [
+        {
+          "url": "https://cloudsecurityalliance.org/artifacts/aof",
+          "host": "cloudsecurityalliance.org",
+          "text": "Cloud Security Alliance's &ldquo;The Third Wave&rdquo;"
+        },
+        {
+          "url": "https://www.ic3.gov/CSA/2026/261208.pdf",
+          "host": "ic3.gov",
+          "text": "Countershift 01: Defend at Machine Speed"
+        },
+        {
+          "url": "https://www.rnz.co.nz/news/science-and-technology/3163504/pace-is-just-escalating-national-cyber-security-centre-dealing-with-one-ai-cyber-attack-daily",
+          "host": "rnz.co.nz",
+          "text": "told RNZ"
+        },
+        {
+          "url": "https://www.axios.com/2026/12/10/ai-hacking-wave-thousands-cyberattacks",
+          "host": "axios.com",
+          "text": "Axios"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-12-09/woolworths-australia-post-data-breach-asx-markets-live-updates/107477420",
+          "host": "abc.net.au",
+          "text": "ABC's live coverage"
+        },
+        {
+          "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+          "host": "blogs.microsoft.com",
+          "text": "&ldquo;AI safety can't wait&rdquo;"
+        },
+        {
+          "url": "https://www.cnbc.com/2026/12/08/microsoft-president-asks-congress-to-pass-ai-safety-regulation-in-2027.html",
+          "host": "cnbc.com",
+          "text": "CNBC"
+        },
+        {
+          "url": "https://www.sbs.com.au/news/article/australia-cyber-attacks-explained/mr9aows1t",
+          "host": "sbs.com.au",
+          "text": "SBS"
+        },
+        {
+          "url": "https://thenextweb.com/news/australia-global-response-ai-hacks-g20-bunnings",
+          "host": "thenextweb.com",
+          "text": "TNW"
+        },
+        {
+          "url": "https://www.pm.gov.au/media/strengthening-australia-against-ai-driven-cyber-incidents",
+          "host": "pm.gov.au",
+          "text": "Rapid Review"
+        },
+        {
+          "url": "https://www.rnz.co.nz/news/politics/3168059/government-denies-wave-of-cyber-attacks-is-a-crisis-as-experts-increasingly-raise-alarm",
+          "host": "rnz.co.nz",
+          "text": "RNZ"
+        },
+        {
+          "url": "https://itbrief.com.au/story/ciso-alliance-warns-on-autonomous-ai-led-cyberattacks",
+          "host": "itbrief.com.au",
+          "text": "&ldquo;The Third Wave&rdquo;"
+        },
+        {
+          "url": "https://www.tanium.com/solutions/automated-patch-management/",
+          "host": "tanium.com",
+          "text": "Tanium"
+        },
+        {
+          "url": "https://www.automox.com/blog/autonomous-endpoint-management-isnt-just-efficiency-its-a-security-imperative",
+          "host": "automox.com",
+          "text": "Automox"
+        },
+        {
+          "url": "https://blog.qualys.com/product-tech/2026/07/21/ai-vulnerability-discovery-automated-remediation",
+          "host": "blog.qualys.com",
+          "text": "Qualys"
+        },
+        {
+          "url": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-unleashes-agentic-security-workforce-transform",
+          "host": "ir.crowdstrike.com",
+          "text": "Exposure Prioritization Agent"
+        },
+        {
+          "url": "https://www.linkedin.com/in/amcamillo",
+          "host": "linkedin.com",
+          "text": "linkedin.com/in/amcamillo"
+        }
+      ]
+    },
+    {
       "id": "research-nemesiis",
       "slug": "nemesiis",
       "url": "https://amcamillo.github.io/thinkinfosec-hub/Research/nemesiis/",
