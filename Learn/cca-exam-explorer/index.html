@@ -34,6 +34,7 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,main:focus,.fb:focus,.slide:focu
 .brand{padding:0 8px}
 .kicker{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 .kicker::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--strong);flex:none}
+a.hubl{text-decoration:none;border-radius:6px} a.hubl::before{display:none} a.hubl:hover{color:var(--strong);text-decoration:underline;text-underline-offset:3px} a.hubl:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 .brand .nm{margin-top:8px;font-weight:800;color:var(--strong);line-height:1.25;font-size:1.02rem}
 .navl{display:grid;gap:4px}
 .navi{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:var(--body);font-weight:600;cursor:pointer;text-align:left;position:relative}
@@ -865,9 +866,9 @@ function appEl() {
   const main = h("main", { id: "main", class: "surface", tabindex: "-1" }, body);
   const skip = h("a", { class: "skip", href: "#main", onclick: (ev) => { ev.preventDefault(); main.focus(); } }, "Skip to content");
   const o = overall();
-  if (wide) return h("div", { class: "app" }, skip, h("aside", { class: "side" }, h("div", { class: "brand" }, logoImg("logo"), h("div", null, h("div", { class: "kicker" }, "ThinkInfoSec"), h("div", { class: "nm" }, "CCA-F exam explorer"))), h("nav", { class: "navl", "aria-label": "Sections" }, navItems()),
+  if (wide) return h("div", { class: "app" }, skip, h("aside", { class: "side" }, h("div", { class: "brand" }, logoImg("logo"), h("div", null, h("a", { class: "kicker hubl", href: "../../index.html#guides", title: "Back to the ThinkInfoSec hub" }, "\u2190 ThinkInfoSec hub"), h("div", { class: "nm" }, "CCA-F exam explorer"))), h("nav", { class: "navl", "aria-label": "Sections" }, navItems()),
     h("div", { class: "foot" }, h("span", { class: "nums" }, o.seen + " of " + QS.length + " answered" + (o.pct === null ? "" : " · " + o.pct + "% accuracy")), h("span", null, "Unofficial study aid, not affiliated with Anthropic. Bank " + META.bank + ", built " + META.built + ". Everything runs in your browser; nothing is sent anywhere. ", h("a", { href: "THIRD-PARTY-NOTICES.txt" }, "Third-party notices"), "."), h("div", null, themeBtn()))), h("div", { class: "mainwrap" }, main));
-  return h("div", { class: "app" }, skip, h("div", { class: "topbar" }, h("div", { class: "brand" }, logoImg("logo"), h("div", null, h("div", { class: "kicker" }, "ThinkInfoSec"), h("div", { class: "nm" }, "CCA-F exam explorer"))), themeBtn()), h("div", { class: "mainwrap" }, main), h("nav", { class: "tabbar", "aria-label": "Sections" }, navItems()));
+  return h("div", { class: "app" }, skip, h("div", { class: "topbar" }, h("div", { class: "brand" }, logoImg("logo"), h("div", null, h("a", { class: "kicker hubl", href: "../../index.html#guides", title: "Back to the ThinkInfoSec hub" }, "\u2190 ThinkInfoSec hub"), h("div", { class: "nm" }, "CCA-F exam explorer"))), themeBtn()), h("div", { class: "mainwrap" }, main), h("nav", { class: "tabbar", "aria-label": "Sections" }, navItems()));
 }
 function render() {
   const prevView = root.getAttribute("data-view"), y = window.scrollY, oldSlide = root.querySelector(".slide"), oldTop = oldSlide ? oldSlide.scrollTop : 0, keep = S.keep; S.keep = false;
