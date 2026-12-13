@@ -1,0 +1,57 @@
+{
+  "type": "race",
+  "title": "A patch cycle measured in days loses to an intrusion measured in hours",
+  "subtitle": "The attacker's track is the FBI's. The two patch tracks are illustrative, but the gap between them is why automated, ringed patching stops being a nice-to-have.",
+  "eyebrow": "ThinkInfoSec · Race",
+  "caption": "Attacker track per FBI Countershift 01: under three hours from initial targeting to privileged access, in some intrusions. Both patch tracks are illustrative, my read of a typical change cycle, not measured data.",
+  "unit": "h",
+  "tracks": [
+    {
+      "label": "Attacker",
+      "tone": "magenta",
+      "segments": [
+        {
+          "label": "targeting to privileged access",
+          "duration": 3
+        }
+      ]
+    },
+    {
+      "label": "Automated rings",
+      "tone": "teal",
+      "segments": [
+        {
+          "label": "rings + verify",
+          "duration": 8
+        }
+      ]
+    },
+    {
+      "label": "Manual cycle",
+      "tone": "neutral",
+      "segments": [
+        {
+          "label": "triage",
+          "duration": 8
+        },
+        {
+          "label": "change board",
+          "duration": 40
+        },
+        {
+          "label": "test",
+          "duration": 48
+        },
+        {
+          "label": "deploy",
+          "duration": 24,
+          "style": "pending"
+        }
+      ]
+    }
+  ],
+  "finish": {
+    "at": 3,
+    "label": "privileged access: under 3 h"
+  }
+}

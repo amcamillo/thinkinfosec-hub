@@ -1,0 +1,17 @@
+{
+  "type": "scale",
+  "title": "Confirmed exposure runs across four orders of magnitude",
+  "subtitle": "Each bar is a record count someone has actually confirmed. The log axis is the only way the loyalty-program leaks and the national-scale ones fit on the same page.",
+  "eyebrow": "ThinkInfoSec · Scale",
+  "caption": "Records or people exposed, as confirmed by the organisation or a government agency. DoorDash's figure is Have I Been Pwned's count of unique emails, not DoorDash's own.",
+  "axis": "log",
+  "items": [
+    { "label": "DoorDash (HIBP count)", "value": 273900000, "display": "273.9M emails", "source": "Have I Been Pwned, 7 Dec 2026", "tone": "magenta" },
+    { "label": "Woolworths", "value": 14000000, "display": "~14M customers", "source": "Woolworths, via ABC and SBS, Dec 2026", "tone": "magenta" },
+    { "label": "Australia Post", "value": 5000000, "display": "5M+ customers", "source": "Australia Post, via ABC and SBS, Dec 2026", "tone": "magenta" },
+    { "label": "Bunnings (AU and NZ)", "value": 70000, "display": "~70,000", "source": "Bunnings, via SBS and RNZ, Dec 2026", "tone": "magenta" },
+    { "label": "Korean finance (ARTEX)", "value": 67000, "display": "~67,000 people", "source": "FBI FLASH-20261113-001", "tone": "magenta" },
+    { "label": "Boost Juice", "value": 15000, "display": "~15,000", "source": "Retail Zoo, via SBS, Dec 2026", "tone": "magenta" },
+    { "label": "Crown Resorts", "value": 10000, "display": "~10,000", "source": "Crown Resorts, via ABC, Dec 2026", "tone": "magenta" }
+  ]
+}

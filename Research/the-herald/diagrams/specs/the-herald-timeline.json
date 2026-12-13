@@ -1,0 +1,99 @@
+{
+  "type": "timeline",
+  "title": "Four weeks from the FBI's warning to a wave across Australia and New Zealand",
+  "subtitle": "The alerts came first and the breaches followed them. That order is why I keep saying the warning wasn't the hard part.",
+  "eyebrow": "ThinkInfoSec · Timeline",
+  "caption": "Dates as published by the FBI, ABC, SBS, RNZ, Microsoft and CNBC. Crown Law's date is approximate ('late November'). My compilation.",
+  "lanes": [
+    {
+      "id": "gov",
+      "label": "Agencies",
+      "tone": "teal"
+    },
+    {
+      "id": "atk",
+      "label": "Breaches",
+      "tone": "magenta"
+    },
+    {
+      "id": "ind",
+      "label": "Industry",
+      "tone": "neutral"
+    }
+  ],
+  "events": [
+    {
+      "id": "flash",
+      "lane": "gov",
+      "date": "2026-11-13",
+      "title": "FBI FLASH on ARTEX",
+      "sub": "agentic pen-test tool abused"
+    },
+    {
+      "lane": "ind",
+      "date": "2026-11-25",
+      "title": "Double Agents",
+      "sub": "ThinkInfoSec briefing"
+    },
+    {
+      "lane": "atk",
+      "date": "2026-11-28",
+      "title": "Crown Law (NZ)",
+      "sub": "late Nov, contained"
+    },
+    {
+      "lane": "atk",
+      "date": "2026-12-04",
+      "title": "Woolworths, Australia Post",
+      "sub": "~14M and 5M+ customers"
+    },
+    {
+      "lane": "gov",
+      "date": "2026-12-05",
+      "title": "FBI PSA",
+      "sub": "\"a broader shift\""
+    },
+    {
+      "lane": "gov",
+      "date": "2026-12-08",
+      "title": "FBI Countershift 01",
+      "sub": "defend at machine speed"
+    },
+    {
+      "lane": "ind",
+      "date": "2026-12-08",
+      "title": "Brad Smith",
+      "sub": "\"AI safety can't wait\""
+    },
+    {
+      "lane": "atk",
+      "date": "2026-12-09",
+      "title": "Bunnings, NAB",
+      "sub": "70k records; DDoS outage"
+    },
+    {
+      "id": "agd",
+      "lane": "atk",
+      "date": "2026-12-11",
+      "title": "Attorney-General's Dept",
+      "sub": "confirmed 11 Dec"
+    }
+  ],
+  "annotations": [
+    {
+      "from": "flash",
+      "to": "agd",
+      "label": "four weeks"
+    }
+  ],
+  "legend": [
+    {
+      "tone": "magenta",
+      "label": "confirmed breach or outage"
+    },
+    {
+      "tone": "teal",
+      "label": "agency guidance"
+    }
+  ]
+}

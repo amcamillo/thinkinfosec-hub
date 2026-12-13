@@ -1,0 +1,14 @@
+{
+  "type": "phases",
+  "title": "Decide before the warning, then let the machines act",
+  "subtitle": "My response architecture for the flood, built on the FBI's three Countershift actions plus the patching step everyone keeps leaving to Tuesday.",
+  "eyebrow": "ThinkInfoSec · Phases",
+  "caption": "Stages 01, 03 and 04 follow FBI Countershift 01. Stage 02 and the grouping are my read.",
+  "phases": [
+    { "tag": "01 · decide", "title": "Pre-approve the moves", "tone": "teal", "steps": ["Standing authority to isolate", "Circuit breakers, not alerts", "Named alternate approver"] },
+    { "tag": "02 · patch", "title": "Patch in rings", "tone": "teal", "steps": ["Every edge asset owned", "KEV-listed: auto-approve", "Canary, then rollback ready"] },
+    { "tag": "03 · contain", "title": "End the session", "tone": "teal", "steps": ["Revoke tokens, not just sign-in", "Non-human identities too", "Rotate keys and secrets"] },
+    { "tag": "04 · verify", "title": "Prove it held", "tone": "teal", "steps": ["Repeat the everyday task", "Owner for every gap", "90 days of auth logs"] }
+  ],
+  "span": { "from": 0, "to": 1, "label": "done before the warning arrives" }
+}
