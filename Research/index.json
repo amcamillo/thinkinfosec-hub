@@ -3,6 +3,1101 @@
   "generated_from": "Research/*/meta.json",
   "items": [
     {
+      "id": "research-anz-reckoning",
+      "slug": "anz-reckoning",
+      "url": "https://amcamillo.github.io/thinkinfosec-hub/Research/anz-reckoning/",
+      "title": "The ANZ reckoning: agentic threats and 249 disclosures",
+      "headline": "ARTEX, Agentic Threats, and the Late-2026 ANZ Cyber Reckoning",
+      "summary": "Agentic attack frameworks met a historic third-party SaaS cascade across Australia and New Zealand. What actually hit, what it means, where to put controls, and a verified register of 249 disclosures.",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "author": "Andre Camillo",
+      "cover": "https://amcamillo.github.io/thinkinfosec-hub/Research/anz-reckoning/cover.webp",
+      "reading_minutes": 104,
+      "pillar": "process",
+      "people": [
+        "thought-leadership"
+      ],
+      "processes": [
+        "threat-model",
+        "respond-recover",
+        "architect-zt",
+        "channel-mssp"
+      ],
+      "tech": [
+        7,
+        18,
+        45,
+        46,
+        47,
+        58,
+        60,
+        61
+      ],
+      "themes": [
+        "agentic-threats",
+        "incident-analysis",
+        "identity-access",
+        "regulation-compliance"
+      ],
+      "frameworks": [],
+      "regions": [
+        "au",
+        "nz"
+      ],
+      "tags": [
+        "artex",
+        "agentic-offensive-frameworks",
+        "supply-chain",
+        "yotpo",
+        "bazaarvoice",
+        "dicker-data",
+        "gdap",
+        "falcon-exposure-management",
+        "falcon-for-it",
+        "falcon-shield",
+        "falcon-identity-protection",
+        "charlotte-ai"
+      ],
+      "vendors": [
+        "crowdstrike",
+        "microsoft",
+        "google",
+        "palo-alto-networks"
+      ],
+      "caveats": {
+        "ai_assisted": true,
+        "not_legal_advice": true
+      },
+      "sources": [
+        {
+          "url": "https://youtube.com/shorts/xfTD35PATp8",
+          "host": "youtube.com",
+          "text": "Falcon Exposure Management"
+        },
+        {
+          "url": "https://youtube.com/shorts/LYrUrH8SoGQ",
+          "host": "youtube.com",
+          "text": "Falcon for IT"
+        },
+        {
+          "url": "https://www.ic3.gov/csa/2026/261113.pdf",
+          "host": "ic3.gov",
+          "text": "FBI's FLASH-20261113-001"
+        },
+        {
+          "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
+          "host": "cloud.google.com",
+          "text": "16–17 November 2026"
+        },
+        {
+          "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+          "host": "cisa.gov",
+          "text": "Defending Against Malicious Use of Agentic Offensive Frameworks"
+        },
+        {
+          "url": "https://www.fbi.gov/countershift",
+          "host": "fbi.gov",
+          "text": "fbi.gov/countershift"
+        },
+        {
+          "url": "https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/",
+          "host": "unit42.paloaltonetworks.com",
+          "text": "its latest Com-affiliated extortion research"
+        },
+        {
+          "url": "https://www.theguardian.com/australia-news/2026/dec/10/tony-burke-warns-of-new-era-of-cyber-attacks-as-woolworths-online-shopping-outage-enters-third-day",
+          "host": "theguardian.com",
+          "text": "pointed to ARTEX on 10 December"
+        },
+        {
+          "url": "https://www.yotpo.com/blog/notice-of-security-incident/",
+          "host": "yotpo.com",
+          "text": "official incident notice"
+        },
+        {
+          "url": "https://www.ncsc.govt.nz/insights-and-research/quarterly-cyber-security-insights/quarter-three-cyber-security-insights-2026/",
+          "host": "ncsc.govt.nz",
+          "text": "Quarter Three Cyber Security Insights 2026"
+        },
+        {
+          "url": "https://www.cyber.gov.au/about-us/view-all-content/reports-and-statistics/annual-cyber-threat-report-2025-2026",
+          "host": "cyber.gov.au",
+          "text": "Annual Cyber Threat Report 2025–26"
+        },
+        {
+          "url": "https://getready.govt.nz/emergency/cyber-attacks",
+          "host": "getready.govt.nz",
+          "text": "Get Ready guidance for cyber incidents and major technology outages"
+        },
+        {
+          "url": "https://breached.nz/",
+          "host": "breached.nz",
+          "text": "Breached Down Under"
+        },
+        {
+          "url": "https://assured.au/insights/australian-breach-tracker/",
+          "host": "assured.au",
+          "text": "Assured Australian Breach Tracker"
+        },
+        {
+          "url": "https://infoleak.nz/",
+          "host": "infoleak.nz",
+          "text": "InfoLeak NZ"
+        },
+        {
+          "url": "https://cybersecurityhunter.com/",
+          "host": "cybersecurityhunter.com",
+          "text": "CyberSecurity Hunter"
+        },
+        {
+          "url": "https://dmarge.com/watches/rolex-australia-data-breach",
+          "host": "dmarge.com",
+          "text": "DMARGE report quoting Rolex Austral…"
+        },
+        {
+          "url": "https://www.dickerdata.com.au/blog/cyber-security-incident-update",
+          "host": "dickerdata.com.au",
+          "text": "Dicker Data, Cyber Security Inciden…"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-12-20/australias-home-affairs-hit-by-cyber-attack-on-online-services/107521296",
+          "host": "abc.net.au",
+          "text": "ABC News report quoting the Departm…"
+        },
+        {
+          "url": "https://www.tommeetippee.com/en-au/pages/customer-data-security-notice",
+          "host": "tommeetippee.com",
+          "text": "Tommee Tippee customer data securit…"
+        },
+        {
+          "url": "https://www.officeworks.com.au/resources/pdfs/media-centre/2026/bazaarvoice_media_release.pdf",
+          "host": "officeworks.com.au",
+          "text": "Officeworks statement on Bazaarvoic…"
+        },
+        {
+          "url": "https://www.henne.com.au/pages/privacy-policy",
+          "host": "henne.com.au",
+          "text": "Henne privacy policy notice on the…"
+        },
+        {
+          "url": "https://golf.com.au/ga-connect-update-3rd-party-club-software",
+          "host": "golf.com.au",
+          "text": "Golf Australia GA CONNECT update, 1…"
+        },
+        {
+          "url": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+          "host": "thenightly.com.au",
+          "text": "The Nightly list of Australian busi…"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-12-19/kmart-yotpo-data-breach/107519640",
+          "host": "abc.net.au",
+          "text": "ABC News report of Aldi's 19 Decemb…"
+        },
+        {
+          "url": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/",
+          "host": "smartcompany.com.au",
+          "text": "SmartCompany, list of Australian re…"
+        },
+        {
+          "url": "https://www.brisbanetimes.com.au/national/queensland/sunshine-coast-council-confirms-hack-thousands-of-files-accessed-20261218-p61nnw.html",
+          "host": "brisbanetimes.com.au",
+          "text": "Brisbane Times report with Sunshine…"
+        },
+        {
+          "url": "https://attack.mitre.org/tactics/TA0001/",
+          "host": "attack.mitre.org",
+          "text": "TA0001"
+        },
+        {
+          "url": "https://attack.mitre.org/tactics/TA0009/",
+          "host": "attack.mitre.org",
+          "text": "TA0009"
+        },
+        {
+          "url": "https://www.smartcompany.com.au/exclusive/redcat-cyber-breach-major-aussie-food-chains-loyalty-programs/",
+          "host": "smartcompany.com.au",
+          "text": "SmartCompany: Redcat cyber breach a…"
+        },
+        {
+          "url": "https://www.dailymail.com/news/article-16381317/Kmart-Patagonia-Australian-cyberattacks-hack.html",
+          "host": "dailymail.com",
+          "text": "Daily Mail Australia report quoting…"
+        },
+        {
+          "url": "https://smbtech.au/news/sydney-coffee-roaster-pablo-rustys-swept-up-in-global-yotpo-data-breach/",
+          "host": "smbtech.au",
+          "text": "SMBtech report quoting the Pablo &…"
+        },
+        {
+          "url": "https://www.theguardian.com/business/2026/dec/18/coles-urges-christmas-grocery-shopping-by-monday-stretched-supply-lines-woolworths-cyber-attacks",
+          "host": "theguardian.com",
+          "text": "The Guardian report on the PHE Inte…"
+        },
+        {
+          "url": "https://nimble.com.au/incident/cyber/web.html/",
+          "host": "nimble.com.au",
+          "text": "Nimble notice, Important informatio…"
+        },
+        {
+          "url": "https://www.hearing.com.au/news-and-articles/cyber-security-statement_december-2026",
+          "host": "hearing.com.au",
+          "text": "Hearing Australia cyber security in…"
+        },
+        {
+          "url": "https://www.stuff.co.nz/nz-news/361070681/hacks-outages-and-ai-warnings-your-guide-whats-actually-going-stuffs-finn-hogan",
+          "host": "stuff.co.nz",
+          "text": "Stuff report on the Eckersley's Yot…"
+        },
+        {
+          "url": "https://earlysettler.com.au/pages/cyber-security",
+          "host": "earlysettler.com.au",
+          "text": "Early Settler cyber security notice…"
+        },
+        {
+          "url": "https://support.beaconlighting.com.au/hc/en-us/articles/65519518438553-What-do-I-need-to-know-about-the-recent-Yotpo-cybersecurity-incident",
+          "host": "support.beaconlighting.com.au",
+          "text": "Beacon Lighting Yotpo cybersecurity…"
+        },
+        {
+          "url": "https://www.amp.com.au/about-amp/news/2026/december/AMP-Bank-home-loan-customer-security-update",
+          "host": "amp.com.au",
+          "text": "AMP Bank home loan customer securit…"
+        },
+        {
+          "url": "https://www.stuff.co.nz/nz-news/361072438/nz-muscle-customers-hit-data-breach-despite-retailer-cutting-ties-provider",
+          "host": "stuff.co.nz",
+          "text": "Stuff, Mocka emailed customers, 17…"
+        },
+        {
+          "url": "https://forefrontit.com.au/australian-data-breach-tracker/",
+          "host": "forefrontit.com.au",
+          "text": "Forefront IT Australian data breach…"
+        },
+        {
+          "url": "https://frankbody.com/pages/security-notice",
+          "host": "frankbody.com",
+          "text": "frank body security notice"
+        },
+        {
+          "url": "https://help.endotaspa.com.au/hc/en-au/articles/65484865893529-yotpo-data-security-incident",
+          "host": "help.endotaspa.com.au",
+          "text": "endota Yotpo data security incident…"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-12-17/yotpo-data-breach-hits-major-retailers-kathmandu-ripcurl/107511614",
+          "host": "abc.net.au",
+          "text": "ABC News, Yotpo data breach hits Au…"
+        },
+        {
+          "url": "https://www.msplus.org.au/funraisin",
+          "host": "msplus.org.au",
+          "text": "MS Plus statement on Funraisin inci…"
+        },
+        {
+          "url": "https://au.loopearplugs.com/pages/yotpo-incidents-notice",
+          "host": "au.loopearplugs.com",
+          "text": "Loop Australia security incident no…"
+        },
+        {
+          "url": "https://www.cyberdaily.au/security/14609-exclusive-2027-dataleaks-claims-legal-aid-nsw-hack-family-law-case-data-allegedly-compromised",
+          "host": "cyberdaily.au",
+          "text": "Cyber Daily report with NSW governm…"
+        },
+        {
+          "url": "https://announcements.asx.com.au/asxpdf/20261217/pdf/077zb8s4fbchtb.pdf",
+          "host": "announcements.asx.com.au",
+          "text": "Klevo Group ASX announcement, notif…"
+        },
+        {
+          "url": "https://mumbrella.com.au/isentia-shuts-down-platform-after-cyber-breach-948719",
+          "host": "mumbrella.com.au",
+          "text": "Mumbrella: Isentia shuts down platf…"
+        },
+        {
+          "url": "https://mumbrella.com.au/its-like-your-emails-going-down-pr-teams-grapple-with-isentia-cyber-breach-948761",
+          "host": "mumbrella.com.au",
+          "text": "Mumbrella: ‘It’s like your emails g…"
+        },
+        {
+          "url": "https://www.industrie.com.au/pages/privacy-policy",
+          "host": "industrie.com.au",
+          "text": "Industrie privacy policy cyber inci…"
+        },
+        {
+          "url": "https://www.beserk.com.au/blogs/news/beserk-cybersecurity-incident",
+          "host": "beserk.com.au",
+          "text": "Beserk cybersecurity incident notic…"
+        },
+        {
+          "url": "https://www.insurancejournal.com/news/international/2026/12/18/896434.htm",
+          "host": "insurancejournal.com",
+          "text": "Insurance Journal republication of…"
+        },
+        {
+          "url": "https://www.ripcurl.com.au/",
+          "host": "ripcurl.com.au",
+          "text": "Rip Curl website"
+        },
+        {
+          "url": "https://www.kathmandu.co.nz/pages/privacy-statement",
+          "host": "kathmandu.co.nz",
+          "text": "Kathmandu privacy statement"
+        },
+        {
+          "url": "https://www.1news.co.nz/2026/12/16/skycity-decjuba-latest-companies-to-be-hit-by-data-breach/",
+          "host": "1news.co.nz",
+          "text": "1News report of Decjuba customer em…"
+        },
+        {
+          "url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
+          "host": "rnz.co.nz",
+          "text": "RNZ, 18 December 2026"
+        },
+        {
+          "url": "https://www.universalstore.com/pages/cyber-security-notice",
+          "host": "universalstore.com",
+          "text": "Universal Store cyber security noti…"
+        },
+        {
+          "url": "https://financialregister.com.au/news/rip-curl-kathmandu-and-purebaby-customers-caught-up-in-yotpo-data-breach",
+          "host": "financialregister.com.au",
+          "text": "Financial Register report of Pureba…"
+        },
+        {
+          "url": "https://announcements.asx.com.au/asxpdf/20261216/pdf/077x5sg0mn48qj.pdf",
+          "host": "announcements.asx.com.au",
+          "text": "Origin Energy ASX release PDF, 16 D…"
+        },
+        {
+          "url": "https://www.nudiejeans.com/en-AU/company/security-notice",
+          "host": "nudiejeans.com",
+          "text": "Nudie Jeans customer security notic…"
+        },
+        {
+          "url": "https://www.drapersonline.com/news/cyber-attack-tracker-scamp-dude-and-meshki-latest-fashion-retailers-hit",
+          "host": "drapersonline.com",
+          "text": "Drapers report quoting Meshki custo…"
+        },
+        {
+          "url": "https://www.nsw.gov.au/ministerial-releases/corrective-services-nsw-cyber-security-update",
+          "host": "nsw.gov.au",
+          "text": "NSW Government Corrective Services…"
+        },
+        {
+          "url": "https://www.berribarmera.sa.gov.au/your-council/latest-news/important-update-regarding-cyber-incident",
+          "host": "berribarmera.sa.gov.au",
+          "text": "Berri Barmera Council update on cyb…"
+        },
+        {
+          "url": "https://asx.api.markitdigital.com/asx-research/1.0/file/2924-03175391-2A1717289",
+          "host": "asx.api.markitdigital.com",
+          "text": "Alliance Aviation Services ASX rele…"
+        },
+        {
+          "url": "https://www.applianceretailer.com.au/miele-customer-information-accessed-in-cybersecurity-incident/",
+          "host": "applianceretailer.com.au",
+          "text": "Appliance Retailer report of Miele…"
+        },
+        {
+          "url": "https://www.sydneyeyehospitalfoundation.org.au/blog/cyber-security-alert",
+          "host": "sydneyeyehospitalfoundation.org.au",
+          "text": "Sydney Eye Hospital Foundation cybe…"
+        },
+        {
+          "url": "https://surfdivenski.gorgias.help/en-US/yotpo-data-security-incident-9574234",
+          "host": "surfdivenski.gorgias.help",
+          "text": "Surf Dive 'n Ski Yotpo data securit…"
+        },
+        {
+          "url": "https://quiksilver.gorgias.help/en-US/yotpo-data-security-incident-9574228",
+          "host": "quiksilver.gorgias.help",
+          "text": "Roxy Yotpo data security incident n…"
+        },
+        {
+          "url": "https://help.kantoko.com.au/hc/en-au/articles/18778959921295-Kantoko-security-incident-update",
+          "host": "help.kantoko.com.au",
+          "text": "Kantoko security incident update, 1…"
+        },
+        {
+          "url": "https://www.designerappliances.com.au/pages/data-breach-information",
+          "host": "designerappliances.com.au",
+          "text": "Designer Appliances data breach inf…"
+        },
+        {
+          "url": "https://bondisands.com.au/pages/bazaarvoice-data-breach",
+          "host": "bondisands.com.au",
+          "text": "Bondi Sands Bazaarvoice data breach…"
+        },
+        {
+          "url": "https://billabong.gorgias.help/en-US/yotpo-data-security-incident-9574227",
+          "host": "billabong.gorgias.help",
+          "text": "Billabong Yotpo data security incid…"
+        },
+        {
+          "url": "https://trustnothing.au/blog/arnold-thomas-becker-december-2026",
+          "host": "trustnothing.au",
+          "text": "Trust Nothing summary quoting Arnol…"
+        },
+        {
+          "url": "https://alexandraaustralia.com/pages/yotpo-data-notice",
+          "host": "alexandraaustralia.com",
+          "text": "ALEXANDRA notice about the Yotpo da…"
+        },
+        {
+          "url": "https://gaysydneydaily.com.au/2026/12/14/teamm8-customers-yotpo-data-breach/",
+          "host": "gaysydneydaily.com.au",
+          "text": "Gay Sydney Daily, quoting TEAMM8 cu…"
+        },
+        {
+          "url": "https://www.officeworks.com.au/resources/pdfs/media-centre/2026/moorup_media_release.pdf",
+          "host": "officeworks.com.au",
+          "text": "Officeworks statement on Moorup cyb…"
+        },
+        {
+          "url": "https://www.cdsb.qld.gov.au/news/cyber-response",
+          "host": "cdsb.qld.gov.au",
+          "text": "Queensland Government cyber respons…"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-12-14/tas-legal-aid-online-service-taken-down-amid-suspicious-activity/107496862",
+          "host": "abc.net.au",
+          "text": "ABC News, 14 Dec"
+        },
+        {
+          "url": "https://www.triplewhale.com/blog/security-incident-update",
+          "host": "triplewhale.com",
+          "text": "Triple Whale security incident upda…"
+        },
+        {
+          "url": "https://www.originenergy.com.au/about/investors-media/1bill-investigating-cyber-security-incident/",
+          "host": "originenergy.com.au",
+          "text": "Origin Energy 1Bill investigating c…"
+        },
+        {
+          "url": "https://www.premier.tas.gov.au/latest-news/2026/december/cybersecurity-incident-confirmed-overnight",
+          "host": "premier.tas.gov.au",
+          "text": "Tasmanian Government statement, cyb…"
+        },
+        {
+          "url": "https://res.cloudinary.com/david-jones/image/upload/v1796973621/Contentful/SS26/Media/David_Jones_Press_Release_Cyber_Incident.pdf",
+          "host": "res.cloudinary.com",
+          "text": "David Jones cybersecurity incident…"
+        },
+        {
+          "url": "https://www.sbs.com.au/news/article/cyber-attacks-cause-mass-disruption-worldwide-as-more-australian-companies-breached/aqxajbe94",
+          "host": "sbs.com.au",
+          "text": "SBS News report with Virgin Austral…"
+        },
+        {
+          "url": "https://itwire.com/business-it-news/security/david-jones-hacked-the-188-year-old-department-store-joins-australias-cyber-hit-list-five-weeks-after-entering-administration",
+          "host": "itwire.com",
+          "text": "iTWire, 11 Dec (University of Sydne…"
+        },
+        {
+          "url": "https://www.regionalaustraliabank.com.au/security-incident-information",
+          "host": "regionalaustraliabank.com.au",
+          "text": "Regional Australia Bank security in…"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-12-11/cyber-attacks-woolworths-bunnings-latest/107487496",
+          "host": "abc.net.au",
+          "text": "ABC News live blog quoting the Parl…"
+        },
+        {
+          "url": "https://www.northsydney.nsw.gov.au/news/article/511/important-update-on-council-s-eservices-outage",
+          "host": "northsydney.nsw.gov.au",
+          "text": "North Sydney Council: Important upd…"
+        },
+        {
+          "url": "https://afgonline.com.au/update-on-the-recent-afg-cyber-incident/",
+          "host": "afgonline.com.au",
+          "text": "AFG cyber incident update page"
+        },
+        {
+          "url": "https://www.brokerdaily.au/broker/22361-afg-confirms-broker-data-accessed-in-cyber-breach",
+          "host": "brokerdaily.au",
+          "text": "Broker Daily, 11 December 2026"
+        },
+        {
+          "url": "https://www.bunnings.com.au/help-centre/bunnings-cyber-security-incident",
+          "host": "bunnings.com.au",
+          "text": "Bunnings cyber security incident he…"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302",
+          "host": "abc.net.au",
+          "text": "ABC News: cyber attacks live blog,…"
+        },
+        {
+          "url": "https://www.theweeklysource.com.au/aged-care-cyber-security-incidents/",
+          "host": "theweeklysource.com.au",
+          "text": "The Weekly Source: Aged care cyber…"
+        },
+        {
+          "url": "https://announcements.asx.com.au/asxpdf/20261210/pdf/077pjg7zpnkhzy.pdf",
+          "host": "announcements.asx.com.au",
+          "text": "McPherson's ASX announcement, Cyber…"
+        },
+        {
+          "url": "https://www.lchs.com.au/updates/",
+          "host": "lchs.com.au",
+          "text": "Latrobe Community Health Service up…"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-12-10/monash-ivf-hacker-threatens-data-release/107484078",
+          "host": "abc.net.au",
+          "text": "ABC News, 10 Dec"
+        },
+        {
+          "url": "https://www.jcu.edu.sg/personal-data-breach-notice",
+          "host": "jcu.edu.sg",
+          "text": "JCU Singapore personal data breach…"
+        },
+        {
+          "url": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/",
+          "host": "smartcompany.com.au",
+          "text": "SmartCompany report of JB Hi-Fi cus…"
+        },
+        {
+          "url": "https://www.forhealth.com.au/notification-of-cyber-incident/",
+          "host": "forhealth.com.au",
+          "text": "ForHealth notification of cyber inc…"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-12-10/live-updates-markets-blog-december-10/107481258",
+          "host": "abc.net.au",
+          "text": "ABC News: markets live blog, 10 Dec…"
+        },
+        {
+          "url": "https://www.marketscreener.com/news/australia-s-endeavour-hit-by-woolworths-cyber-incident-says-no-material-impact-yet-ce7850dbdd81f12c",
+          "host": "marketscreener.com",
+          "text": "Reuters via MarketScreener"
+        },
+        {
+          "url": "https://7news.com.au/news/cyber-attack/cyberattack-crisis-live-bunnings-confirms-70000-customers-and-suppliers-impacted-by-data-breach-c-23283093",
+          "host": "7news.com.au",
+          "text": "7NEWS live coverage quoting Black D…"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-12-11/australian-attorney-general-department-hit-by-cyber-attack/107489054",
+          "host": "abc.net.au",
+          "text": "ABC News report with AGD statement"
+        },
+        {
+          "url": "https://www.tfehotels.com/en/important-notice/",
+          "host": "tfehotels.com",
+          "text": "TFE Hotels important security update"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-12-09/nab-online-banking-down-with-company-racing-to-restore-services/107481196",
+          "host": "abc.net.au",
+          "text": "ABC News (NAB statement)"
+        },
+        {
+          "url": "https://australiancybersecuritymagazine.com.au/nab-hit-by-cyberattack-as-australian-banks-face-heightened-cyber-threats/",
+          "host": "australiancybersecuritymagazine.com.au",
+          "text": "Australian Cyber Security Magazine"
+        },
+        {
+          "url": "https://www.mindaustralia.org.au/news/notice-service-users-cyber-security-incident",
+          "host": "mindaustralia.org.au",
+          "text": "Mind Australia notice for service u…"
+        },
+        {
+          "url": "https://www.marketindex.com.au/asx/mp1/announcements/cyber-security-incident-2A1716111",
+          "host": "marketindex.com.au",
+          "text": "Megaport ASX cyber security inciden…"
+        },
+        {
+          "url": "https://www.estiahealth.com.au/news/media-releases/cyber-security-incident/",
+          "host": "estiahealth.com.au",
+          "text": "Estia Health cyber security inciden…"
+        },
+        {
+          "url": "https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident",
+          "host": "auspost.com.au",
+          "text": "Australia Post cyber security incid…"
+        },
+        {
+          "url": "https://www.scanlantheodore.com/au/customer-statement",
+          "host": "scanlantheodore.com",
+          "text": "Scanlan Theodore Triple Whale custo…"
+        },
+        {
+          "url": "https://bendigohealth.org.au/news/page/2849",
+          "host": "bendigohealth.org.au",
+          "text": "Bendigo Health statement, 7 Dec"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-12-17/health-service-hacks-victoria-inevitable-cybersecurity-experts/107509898",
+          "host": "abc.net.au",
+          "text": "ABC News, 17 Dec"
+        },
+        {
+          "url": "https://www.medmate.com.au/",
+          "host": "medmate.com.au",
+          "text": "Medmate telehealth services importa…"
+        },
+        {
+          "url": "https://announcements.asx.com.au/asxpdf/20261214/pdf/077t1md67r9rgq.pdf",
+          "host": "announcements.asx.com.au",
+          "text": "Woolworths Group ASX update, 14 Dec…"
+        },
+        {
+          "url": "https://www.maytronics.com.au/public-notice-dec-2026/",
+          "host": "maytronics.com.au",
+          "text": "Maytronics Australia public notice"
+        },
+        {
+          "url": "https://7news.com.au/news/cyber-attack/urgent-warning-for-gold-coast-theme-park-visitors-after-village-roadshow-data-breach-exposes-personal-details-c-23255728",
+          "host": "7news.com.au",
+          "text": "7NEWS report of Village Roadshow cu…"
+        },
+        {
+          "url": "https://www.news.com.au/technology/online/hacking/personal-details-of-sea-life-melbourne-aquarium-pass-holders-exposed-in-data-breach/news-story/39a4d032875082a1b4edcce203fac9d8",
+          "host": "news.com.au",
+          "text": "news.com.au report with Merlin spok…"
+        },
+        {
+          "url": "https://www.regis.com.au/newsroom-important-message-about-a-cyber-security-incident-affecting-regis-healthcare/",
+          "host": "regis.com.au",
+          "text": "Regis Healthcare cyber security inc…"
+        },
+        {
+          "url": "https://petsure.com.au/petsure-cyber-incident/",
+          "host": "petsure.com.au",
+          "text": "PetSure cyber incident notice"
+        },
+        {
+          "url": "https://www.monashivfgroup.com.au/statement-from-monash-ivf/",
+          "host": "monashivfgroup.com.au",
+          "text": "Monash IVF Group cyber incident sta…"
+        },
+        {
+          "url": "https://help.doordash.com/en-au/consumers/article/november-2026-security-incident",
+          "host": "help.doordash.com",
+          "text": "DoorDash Australia security inciden…"
+        },
+        {
+          "url": "https://www.sparkydirect.com.au/security-notice",
+          "host": "sparkydirect.com.au",
+          "text": "Sparky Direct security notice, upda…"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-12-03/dan-murphys-my-dans-customer-information-data-breach/107459406",
+          "host": "abc.net.au",
+          "text": "ABC News report with Dan Murphy's s…"
+        },
+        {
+          "url": "https://www.crownresorts.com.au/media-centre/announcements/security-incident-update",
+          "host": "crownresorts.com.au",
+          "text": "Crown Resorts security incident upd…"
+        },
+        {
+          "url": "https://www.cabrini.com.au/cyber-incident-update-11-december/",
+          "host": "cabrini.com.au",
+          "text": "Cabrini Health cyber incident updat…"
+        },
+        {
+          "url": "https://www.awh.org.au/news/cyber-security-incident-at-albury-wodonga-health-december-11-update/",
+          "host": "awh.org.au",
+          "text": "Albury Wodonga Health December 11 u…"
+        },
+        {
+          "url": "https://www.murdoch.edu.au/mymurdoch/announcements/cybersecurity-incident--turnitin",
+          "host": "murdoch.edu.au",
+          "text": "Murdoch University Turnitin cyberse…"
+        },
+        {
+          "url": "https://www.news.com.au/finance/business/retail/lorna-jane-hacked-warns-customers-to-please-be-cautious/news-story/5e1e895692cbc61c68df62cf7f922abc",
+          "host": "news.com.au",
+          "text": "news.com.au report quoting Lorna Ja…"
+        },
+        {
+          "url": "https://www.news.com.au/technology/online/hacking/snowys-camping-goods-warns-cyber-attack-on-website-may-have-exposed-customer-passwords-and-details/news-story/b29787ae3083363f8a524438a30a08f4",
+          "host": "news.com.au",
+          "text": "news.com.au: Snowys Camping Goods w…"
+        },
+        {
+          "url": "https://cybertrackerau.com/incidents/825",
+          "host": "cybertrackerau.com",
+          "text": "CyberTrackerAU: Snowys Camping Good…"
+        },
+        {
+          "url": "https://www.latrobe.edu.au/mylatrobe/important-information-about-turnitin/",
+          "host": "latrobe.edu.au",
+          "text": "La Trobe important information abou…"
+        },
+        {
+          "url": "https://announcements.asx.com.au/asxpdf/20261202/pdf/077d1y0h51fk4p.pdf",
+          "host": "announcements.asx.com.au",
+          "text": "Kinatico ASX release closing invest…"
+        },
+        {
+          "url": "https://www.marketindex.com.au/data-api/api/v1/announcements/XASX:KYP:6A1357503/pdf/inline/kinatico-response-to-cyber-incident",
+          "host": "marketindex.com.au",
+          "text": "Kinatico ASX response PDF, 27 Novem…"
+        },
+        {
+          "url": "https://www.fctgl.com/news/unusual-activity-in-a-third-party-booking-system",
+          "host": "fctgl.com",
+          "text": "Flight Centre Travel Group incident…"
+        },
+        {
+          "url": "https://www.cyberdaily.au/security/14487-exclusive-darwin-based-accountancy-firm-listed-by-hyflock-ransomware",
+          "host": "cyberdaily.au",
+          "text": "Cyber Daily, 24-25 Nov (firm statem…"
+        },
+        {
+          "url": "https://www.cyberdaily.au/security/14493-exclusive-o-brien-group-australia-finds-no-evidence-of-breach-following-lockbit-claims",
+          "host": "cyberdaily.au",
+          "text": "Cyber Daily: O’Brien Group Australi…"
+        },
+        {
+          "url": "https://www.itnews.com.au/news/have-i-been-pwned-pwned-by-exploited-azure-flaw-probably-not-founder-says-630687",
+          "host": "itnews.com.au",
+          "text": "iTnews: Have I Been Pwned pwned by…"
+        },
+        {
+          "url": "https://news.sulat.com/2026/11/28/hibp-api-key-azure-notice/",
+          "host": "news.sulat.com",
+          "text": "Sulat: HIBP tells API key holders t…"
+        },
+        {
+          "url": "https://www.chrislynchmedia.com/news-items/sony-warns-new-zealand-photographers-after-data-breach/",
+          "host": "chrislynchmedia.com",
+          "text": "Chris Lynch Media: Sony warns New Z…"
+        },
+        {
+          "url": "https://region.com.au/merici-college-shuts-down-it-systems-following-a-potential-cyber-incident/1018390/",
+          "host": "region.com.au",
+          "text": "Region Canberra, 25 Nov (college an…"
+        },
+        {
+          "url": "https://announcements.asx.com.au/asxpdf/20261125/pdf/07713j5lcmq88h.pdf",
+          "host": "announcements.asx.com.au",
+          "text": "Peninsula Energy ASX announcement,…"
+        },
+        {
+          "url": "https://announcements.asx.com.au/asxpdf/20261123/pdf/076xp3zgpmxkky.pdf",
+          "host": "announcements.asx.com.au",
+          "text": "Peninsula Energy ASX trading halt,…"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-11-20/former-sa-health-worker-inappropriately-accessed-records/107409402",
+          "host": "abc.net.au",
+          "text": "ABC News: Former SA Health worker i…"
+        },
+        {
+          "url": "https://belldirect.com.au/data-security-incident",
+          "host": "belldirect.com.au",
+          "text": "Bell Direct data security incident…"
+        },
+        {
+          "url": "https://www.bellfg.com.au/wp-content/uploads/2026/11/3154953.pdf",
+          "host": "bellfg.com.au",
+          "text": "Bell Financial Group ASX release PD…"
+        },
+        {
+          "url": "https://www.cyberdaily.au/security/14464-exclusive-golf-australia-reader-data-allegedly-offered-for-sale-on-hacking-forum",
+          "host": "cyberdaily.au",
+          "text": "Cyber Daily: Golf Australia reader…"
+        },
+        {
+          "url": "https://www.cabcharge.com.au/cabcharge-data-breach",
+          "host": "cabcharge.com.au",
+          "text": "Cabcharge data breach public notice"
+        },
+        {
+          "url": "https://attack.mitre.org/tactics/TA0040/",
+          "host": "attack.mitre.org",
+          "text": "TA0040"
+        },
+        {
+          "url": "https://ia.acs.org.au/article/2026/coles-launches-investigation-into-cyber-incident.html",
+          "host": "ia.acs.org.au",
+          "text": "ACS Information Age"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-11-16/coles-investigates-cybersecurity-breach-but-little-detail/107390824",
+          "host": "abc.net.au",
+          "text": "ABC News: Coles investigates cybers…"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-11-11/vcaa-website-hacked-during-exam-period/107375210",
+          "host": "abc.net.au",
+          "text": "ABC News: VCAA website hacked durin…"
+        },
+        {
+          "url": "https://www.cyberdaily.au/security/14436-breached-hacker-defaces-vcaa-website-says-exams-sold-to-students",
+          "host": "cyberdaily.au",
+          "text": "Cyber Daily: Hacker defaces VCAA we…"
+        },
+        {
+          "url": "https://www.bookeasy.com/bookeasy-status-update/",
+          "host": "bookeasy.com",
+          "text": "Bookeasy status update"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-11-14/campers-personal-data-compromised-via-bookeasy-platform-hack/107386186",
+          "host": "abc.net.au",
+          "text": "ABC News: Campers personal data com…"
+        },
+        {
+          "url": "https://www.cyberdaily.au/security/14423-exclusive-townsville-s-calvary-christian-college-investigating-cyber-incident",
+          "host": "cyberdaily.au",
+          "text": "Cyber Daily, 10 Nov (college statem…"
+        },
+        {
+          "url": "https://www.cyberdaily.au/security/14406-exclusive-epichealth-medical-clinics-confirms-ransomware-related-data-breach",
+          "host": "cyberdaily.au",
+          "text": "Cyber Daily, 5 Nov (clinic statemen…"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1973832/000197383226000171/agaq3sep2026earningsrelease.htm",
+          "host": "sec.gov",
+          "text": "AngloGold Ashanti: Third quarter 20…"
+        },
+        {
+          "url": "https://mining.com.au/anglogold-peninsula-disclose-mining-cyber-incidents/",
+          "host": "mining.com.au",
+          "text": "Mining.com.au: AngloGold, Peninsula…"
+        },
+        {
+          "url": "https://www.medicalrepublic.com.au/police-investigating-nsw-health-cyber-breach/130686",
+          "host": "medicalrepublic.com.au",
+          "text": "Medical Republic"
+        },
+        {
+          "url": "https://www.abc.net.au/news/2026-11-04/cyber-security-nsw-police-investigate-cyber-breach-at-nsw-health/107344174",
+          "host": "abc.net.au",
+          "text": "ABC News: Police investigate cybers…"
+        },
+        {
+          "url": "https://www.cyberdaily.au/security/14393-exclusive-sydney-based-first-state-auctions-customer-data-impacted-by-cyber-incident",
+          "host": "cyberdaily.au",
+          "text": "Cyber Daily, 3 Nov (company stateme…"
+        },
+        {
+          "url": "https://australianaviation.com.au/2026/11/qantas-customer-data-possibly-exposed-in-amadeus-hack/",
+          "host": "australianaviation.com.au",
+          "text": "Australian Aviation: Qantas custome…"
+        },
+        {
+          "url": "https://www.cyberdaily.au/security/14385-qantas-customer-data-possibly-exposed-in-amadeus-hack",
+          "host": "cyberdaily.au",
+          "text": "Cyber Daily: Qantas customer data p…"
+        },
+        {
+          "url": "https://healthsharevic.org.au/tenders/tenders/details/535",
+          "host": "healthsharevic.org.au",
+          "text": "HealthShare Victoria: Tender detail…"
+        },
+        {
+          "url": "https://www.theage.com.au/politics/victoria/bidders-furious-after-data-breach-bungle-blows-up-50-million-hospital-tender-20261102-p613l1.html",
+          "host": "theage.com.au",
+          "text": "The Age: Bidders furious after data…"
+        },
+        {
+          "url": "https://www.nzherald.co.nz/business/the-warehouse-as-colour-kmart-and-ara-institute-among-organisations-caught-up-in-cyber-security-breaches/P3TJVENCMRBYNNMH6LU2WFCFBE/",
+          "host": "nzherald.co.nz",
+          "text": "NZ Herald reporting with The Wareho…"
+        },
+        {
+          "url": "https://www.interest.co.nz/technology/141562/govt-weighs-new-cyber-laws-attacks-surge-ombudsman-learning-platform-breached",
+          "host": "interest.co.nz",
+          "text": "interest.co.nz report of Chief Ombu…"
+        },
+        {
+          "url": "https://www.rnz.co.nz/news/education/3254278/up-to-900-schools-affected-by-plagiarism-detection-service-hack",
+          "host": "rnz.co.nz",
+          "text": "RNZ, up to 900 schools affected by…"
+        },
+        {
+          "url": "https://www.earthsciences.nz/news/security-incident-notification",
+          "host": "earthsciences.nz",
+          "text": "Earth Sciences New Zealand security…"
+        },
+        {
+          "url": "https://www.ara.ac.nz/news-and-events/news-stories/ara-investigating-information-privacy-breach/",
+          "host": "ara.ac.nz",
+          "text": "Ara Institute notice, 18 December 2…"
+        },
+        {
+          "url": "https://haveibeenpwned.com/",
+          "host": "haveibeenpwned.com",
+          "text": "haveibeenpwned.com report/notice"
+        },
+        {
+          "url": "https://www.ncsc.govt.nz/report/",
+          "host": "ncsc.govt.nz",
+          "text": "ncsc.govt.nz report/notice"
+        },
+        {
+          "url": "https://www.nzherald.co.nz/nz/auckland/schools-on-alert-after-breaches-at-turnitin-and-school-boards-association/JVHYCYR3FVEXRFDGS226JTPOZY/",
+          "host": "nzherald.co.nz",
+          "text": "NZ Herald, schools on alert after b…"
+        },
+        {
+          "url": "https://www.rnz.co.nz/news/business/3250995/christchurch-council-investigates-possible-data-breach",
+          "host": "rnz.co.nz",
+          "text": "RNZ, Christchurch council investiga…"
+        },
+        {
+          "url": "https://www.aut.ac.nz/news/stories/aut-responding-to-cyber-incident",
+          "host": "aut.ac.nz",
+          "text": "AUT responding to cyber incident"
+        },
+        {
+          "url": "https://www.rnz.co.nz/news/business/3227754/new-zealand-retailers-including-sleepstore-kathmandu-face-breach-of-third-party-app-yotpo",
+          "host": "rnz.co.nz",
+          "text": "RNZ report of The Sleep Store custo…"
+        },
+        {
+          "url": "https://www.nzherald.co.nz/nz/cyber-attacks-kathmandu-ruby-the-sleep-store-and-bear-moo-caught-up-in-hack-of-global-e-commerce-provider-yotpo/RTCCOZ2US5BGVFLAX4RN2GOCOE/",
+          "host": "nzherald.co.nz",
+          "text": "NZ Herald report of Ruby customer n…"
+        },
+        {
+          "url": "https://de.lumene.com/pages/security-incident-at-our-service-provider-yotpo",
+          "host": "de.lumene.com",
+          "text": "de.lumene.com report/notice"
+        },
+        {
+          "url": "https://www.1news.co.nz/",
+          "host": "1news.co.nz",
+          "text": "1News NZ report (Dec 2026)"
+        },
+        {
+          "url": "https://www.cyberdaily.au/",
+          "host": "cyberdaily.au",
+          "text": "Cyber Daily report on RBNZ website"
+        },
+        {
+          "url": "https://www.rnz.co.nz/news/politics/3148118/crown-law-hacked-late-last-month",
+          "host": "rnz.co.nz",
+          "text": "RNZ report with Crown Law statements"
+        },
+        {
+          "url": "https://thespinoff.co.nz/politics/17-12-2026/government-accused-of-downplaying-cyber-attack-risks",
+          "host": "thespinoff.co.nz",
+          "text": "thespinoff.co.nz report/notice"
+        },
+        {
+          "url": "https://cryptocurrency.org.nz/news/stacked-formerly-lightning-pay-says-hacker-took-customer-names-and-purchase-histories",
+          "host": "cryptocurrency.org.nz",
+          "text": "cryptocurrency.org.nz report/notice"
+        },
+        {
+          "url": "https://www.ird.govt.nz/",
+          "host": "ird.govt.nz",
+          "text": "ird.govt.nz report/notice"
+        },
+        {
+          "url": "https://thespinoff.co.nz/faqs-2026",
+          "host": "thespinoff.co.nz",
+          "text": "The Spinoff security incident FAQs"
+        },
+        {
+          "url": "https://thespinoff.co.nz/business/04-12-2026/the-spinoff-is-latest-media-company-to-be-hit-by-cyber-attack",
+          "host": "thespinoff.co.nz",
+          "text": "The Spinoff, The Spinoff is latest…"
+        },
+        {
+          "url": "https://www.rnzcgp.org.nz/news/college/member-data-breach/",
+          "host": "rnzcgp.org.nz",
+          "text": "RNZCGP member data breach notice"
+        },
+        {
+          "url": "https://www.rnz.co.nz/news/business_media/2988744/unauthorised-access-nz-herald-owner-nzme-hit-in-cyber-attack",
+          "host": "rnz.co.nz",
+          "text": "RNZ, NZME hit in cyber attack"
+        },
+        {
+          "url": "https://support.brooksrunning.co.nz/hc/en-us/articles/18612298814479-Bazaarvoice-data-security-incident-affecting-Brooks-customer-s-personal-information",
+          "host": "support.brooksrunning.co.nz",
+          "text": "support.brooksrunning.co.nz report/…"
+        },
+        {
+          "url": "https://cryptocurrency.org.nz/news/easy-crypto-hacked-past-customers-names-and-emails-may-have-been-accessed-closed-accounts-too",
+          "host": "cryptocurrency.org.nz",
+          "text": "cryptocurrency.org.nz report/notice"
+        },
+        {
+          "url": "https://www.mfat.govt.nz/en/media-and-resources/contract-management-system-cyber-incident",
+          "host": "mfat.govt.nz",
+          "text": "MFAT contract management system cyb…"
+        },
+        {
+          "url": "https://thearabianpost.com/bazaarvoice-breach-prompts-further-new-zealand-customer-alerts/",
+          "host": "thearabianpost.com",
+          "text": "thearabianpost.com report/notice"
+        },
+        {
+          "url": "https://www.animates.co.nz/bazaarvoice-security-notice",
+          "host": "animates.co.nz",
+          "text": "animates.co.nz report/notice"
+        },
+        {
+          "url": "https://www.nzherald.co.nz/business/noel-leeming-customers-names-and-order-details-stolen-in-bazaarvoice-breach/WALEKUV3E5H7DJFB6S4URHNEBQ/",
+          "host": "nzherald.co.nz",
+          "text": "NZ Herald report with Noel Leeming…"
+        },
+        {
+          "url": "https://www.mpamag.com/nz/specialty/aggregators/trail-restores-adviser-access-after-cyber-scare-but-client-portal-stays-offline/599224",
+          "host": "mpamag.com",
+          "text": "NZ Adviser: Trail restores adviser…"
+        },
+        {
+          "url": "https://www.mpamag.com/nz/news/general/trail-security-incident-hits-one-business-as-adviser-platform-returns/600236",
+          "host": "mpamag.com",
+          "text": "NZ Adviser: Trail security incident…"
+        },
+        {
+          "url": "https://securitybrief.co.nz/story/rnz-investigating-potential-cyber-breach",
+          "host": "securitybrief.co.nz",
+          "text": "SecurityBrief New Zealand: RNZ inve…"
+        },
+        {
+          "url": "https://www.1news.co.nz/2026/11/25/rnz-investigates-potential-cyber-breach-newspapers-also-hit/",
+          "host": "1news.co.nz",
+          "text": "1News: RNZ investigates potential c…"
+        },
+        {
+          "url": "https://www.odt.co.nz/news/allied-media-cyber-incident-questions-and-answers-kmg26ggj",
+          "host": "odt.co.nz",
+          "text": "Allied Media cyber incident Q&A (OD…"
+        },
+        {
+          "url": "https://newswire.co.nz/2026/11/flight-centre-accommodation-booking-breach-new-zealand-customers/",
+          "host": "newswire.co.nz",
+          "text": "newswire.co.nz report/notice"
+        },
+        {
+          "url": "https://www.1news.co.nz/2026/11/20/nz-defence-force-database-compromised-websites-taken-down/",
+          "host": "1news.co.nz",
+          "text": "1news.co.nz report/notice"
+        },
+        {
+          "url": "https://socradar.io/data-breach/lighting-direct-thegentlemen-ransomware-2026/",
+          "host": "socradar.io",
+          "text": "socradar.io report/notice"
+        },
+        {
+          "url": "https://www.bookit.co.nz/bookit-status-update/",
+          "host": "bookit.co.nz",
+          "text": "bookit.co.nz report/notice"
+        },
+        {
+          "url": "https://www.linkedin.com/in/amcamillo",
+          "host": "linkedin.com",
+          "text": "linkedin.com/in/amcamillo"
+        }
+      ]
+    },
+    {
       "id": "research-the-herald",
       "slug": "the-herald",
       "url": "https://amcamillo.github.io/thinkinfosec-hub/Research/the-herald/",

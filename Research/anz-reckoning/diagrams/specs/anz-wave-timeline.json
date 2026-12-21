@@ -1,0 +1,45 @@
+{
+  "type": "timeline",
+  "title": "From open-source pen-test tool to civil-defence advice",
+  "subtitle": "How global agentic-framework warnings converged with the November and December 2026 cyber wave across Australia and New Zealand.",
+  "eyebrow": "ThinkInfoSec · Timeline",
+  "caption": "Chronological order (ordinal spacing, not linear time) from July to 21 Dec 2026 so December's cluster stays readable. Global dates per FBI, CISA, Google GTIG and Microsoft; ANZ dates per company notices, NCSC NZ, NEMA and Australian press.",
+  "alt": "Three-lane chronological timeline from July to December 2026 covering global agentic offensive frameworks and advisories, Australia's wave, and New Zealand's wave.",
+  "theme": "light",
+  "browser": "chrome",
+  "scale": "ordinal",
+  "width": 1360,
+  "lanes": [
+    { "id": "global", "label": "Global AOFs & alerts", "tone": "magenta" },
+    { "id": "au", "label": "Australia", "tone": "neutral" },
+    { "id": "nz", "label": "New Zealand", "tone": "teal" }
+  ],
+  "events": [
+    { "id": "artex_rel", "lane": "global", "date": "2026-07-15", "title": "ARTEX released", "sub": "repo pulled 8 Oct" },
+    { "lane": "global", "date": "2026-10-21", "title": "Storm-0940 report", "sub": "Microsoft: <3h to admin" },
+    { "lane": "global", "date": "2026-11-13", "title": "FBI FLASH", "sub": "ARTEX overview" },
+    { "lane": "global", "date": "2026-11-17", "title": "GTIG tracker", "sub": "CAIRN, PentAGI" },
+    { "lane": "global", "date": "2026-11-30", "title": "CISA / FBI AOF alert", "sub": "SIGMA added 15 Dec" },
+    { "lane": "global", "date": "2026-12-08", "title": "FBI Countershift 01", "sub": "defend at machine speed" },
+    { "lane": "au", "date": "2026-11-10", "title": "OpenAI review", "sub": "18 recs accepted" },
+    { "lane": "au", "date": "2026-11-16", "title": "Coles ASX notice", "sub": "no data loss confirmed" },
+    { "lane": "au", "date": "2026-12-04", "title": "Woolworths", "sub": "~14M; 2nd hit 8 Dec" },
+    { "lane": "au", "date": "2026-12-08", "title": "Australia Post", "sub": "5M+ cust., ~335k staff" },
+    { "lane": "au", "date": "2026-12-10", "title": "Bunnings & NSC", "sub": "70k; Burke cites ARTEX" },
+    { "lane": "au", "date": "2026-12-16", "title": "Yotpo wave", "sub": "82 AU/NZ brands" },
+    { "id": "dec21", "lane": "au", "date": "2026-12-21", "title": "Dicker Data", "sub": "GDAP, 57 tenants" },
+    { "lane": "nz", "date": "2026-11-20", "title": "NZDF & Seekom", "sub": "vendor / iBex" },
+    { "lane": "nz", "date": "2026-11-25", "title": "NCSC Q3 & Allied", "sub": "1,694; Play" },
+    { "lane": "nz", "date": "2026-12-03", "title": "Easy Crypto", "sub": "~238k legacy" },
+    { "lane": "nz", "date": "2026-12-10", "title": "Crown Law", "sub": "IT breach" },
+    { "lane": "nz", "date": "2026-12-14", "title": "NEMA & CSIRP", "sub": "3-day prep" }
+  ],
+  "annotations": [
+    { "from": "artex_rel", "to": "dec21", "label": "5 months from GitHub pen-test tool to trans-Tasman emergency guidance" }
+  ],
+  "legend": [
+    { "tone": "magenta", "label": "global AOFs and agency alerts" },
+    { "tone": "neutral", "label": "Australia disclosures and policy" },
+    { "tone": "teal", "label": "New Zealand disclosures and policy" }
+  ]
+}

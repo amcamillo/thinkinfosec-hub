@@ -1,0 +1,66 @@
+{
+  "$schema": "../../catalog/research.schema.json",
+  "id": "research-anz-reckoning",
+  "slug": "anz-reckoning",
+  "cover": "cover.webp",
+  "title": "The ANZ reckoning: agentic threats and 249 disclosures",
+  "headline": "ARTEX, Agentic Threats, and the Late-2026 ANZ Cyber Reckoning",
+  "summary": "Agentic attack frameworks met a historic third-party SaaS cascade across Australia and New Zealand. What actually hit, what it means, where to put controls, and a verified register of 249 disclosures.",
+  "published": "2026-12-21",
+  "author": "Andre Camillo",
+  "pillar": "process",
+  "people": [
+    "thought-leadership"
+  ],
+  "processes": [
+    "threat-model",
+    "respond-recover",
+    "architect-zt",
+    "channel-mssp"
+  ],
+  "tech": [
+    7,
+    18,
+    45,
+    46,
+    47,
+    58,
+    60,
+    61
+  ],
+  "themes": [
+    "agentic-threats",
+    "incident-analysis",
+    "identity-access",
+    "regulation-compliance"
+  ],
+  "frameworks": [],
+  "regions": [
+    "au",
+    "nz"
+  ],
+  "tags": [
+    "artex",
+    "agentic-offensive-frameworks",
+    "supply-chain",
+    "yotpo",
+    "bazaarvoice",
+    "dicker-data",
+    "gdap",
+    "falcon-exposure-management",
+    "falcon-for-it",
+    "falcon-shield",
+    "falcon-identity-protection",
+    "charlotte-ai"
+  ],
+  "vendors": [
+    "crowdstrike",
+    "microsoft",
+    "google",
+    "palo-alto-networks"
+  ],
+  "caveats": {
+    "ai_assisted": true,
+    "not_legal_advice": true
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "type": "entity",
+  "title": "Why one vendor breach looked like a hundred attacks",
+  "subtitle": "How shared SaaS plugins, booking platforms and delegated-admin paths fanned out across Australia and New Zealand in November–December 2026.",
+  "eyebrow": "ThinkInfoSec · Blast-Radius Map",
+  "caption": "Counts from this briefing's Nov–Dec 2026 register. Grouping shows shared upstream exposure, not attribution to a single threat actor or ARTEX.",
+  "alt": "Radial entity map with ANZ Retailers, Unions & Agencies at the centre linked to Yotpo, Bazaarvoice, Booking & Ticketing SaaS, Union M365 Connector, Funraisin & Simpology, Delegated Cloud Admin, and Agentic Offensive Frameworks.",
+  "theme": "light",
+  "browser": "chrome",
+  "focus": "anz",
+  "entities": [
+    { "id": "anz", "kind": "org", "title": "AU & NZ estates", "sub": "249 unique disclosures", "tone": "teal" },
+    { "id": "yotpo", "kind": "tool", "title": "Yotpo", "sub": "reviews & loyalty (82 brands)", "tone": "magenta" },
+    { "id": "bv", "kind": "tool", "title": "Bazaarvoice", "sub": "reviews SaaS (14 brands)", "tone": "magenta" },
+    { "id": "book", "kind": "tool", "title": "Booking & tickets", "sub": "Seekom, Bookit, Bookeasy, Accesso", "tone": "magenta" },
+    { "id": "union", "kind": "asset", "title": "Union M365 link", "sub": "ANMF, CPSU, MEAA, Prof. AU", "tone": "magenta" },
+    { "id": "fin", "kind": "tool", "title": "Funraisin / Simpology", "sub": "charity & mortgage SaaS", "tone": "neutral" },
+    { "id": "gdap", "kind": "asset", "title": "CSP / GDAP access", "sub": "Dicker Data (57 tenants)", "tone": "magenta" },
+    { "id": "aof", "kind": "actor", "title": "AOFs & automated scan", "sub": "ARTEX, CAIRN, PentAGI", "tone": "magenta" }
+  ],
+  "relations": [
+    { "from": "yotpo", "to": "anz", "verb": "cascaded to", "style": "conditional" },
+    { "from": "bv", "to": "anz", "verb": "cascaded to", "style": "conditional" },
+    { "from": "book", "to": "anz", "verb": "exposed guests", "style": "conditional" },
+    { "from": "union", "to": "anz", "verb": "shared connector", "style": "conditional" },
+    { "from": "fin", "to": "anz", "verb": "skimmer / portal", "style": "optional" },
+    { "from": "gdap", "to": "anz", "verb": "delegated admin", "style": "conditional" },
+    { "from": "aof", "to": "anz", "verb": "hunts edges", "style": "reference" }
+  ],
+  "legend": [
+    { "style": "conditional", "label": "confirmed upstream cascade" },
+    { "style": "optional", "label": "sector SaaS vector" },
+    { "style": "reference", "label": "broad landscape pressure (unattributed per victim)" }
+  ]
+}

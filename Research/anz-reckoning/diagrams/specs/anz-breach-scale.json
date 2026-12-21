@@ -1,0 +1,91 @@
+{
+  "type": "scale",
+  "title": "Four orders of magnitude across ANZ breaches",
+  "subtitle": "Confirmed people or record counts disclosed between 1 November and 21 December 2026, plotted on a log scale so smaller public-sector breaches stay visible.",
+  "eyebrow": "ThinkInfoSec · Confirmed Record Counts",
+  "caption": "Log scale. Only organisation- or agency-confirmed figures are plotted; attacker-only claims (such as HEB Construction or unconfirmed Monash IVF totals) are excluded. Global DoorDash HIBP counts are excluded so the chart stays ANZ-scoped.",
+  "alt": "Log-scale horizontal bar chart comparing confirmed ANZ breach counts from 832 at the NZ Office of the Ombudsman up to 14 million at Woolworths Group.",
+  "theme": "light",
+  "browser": "chrome",
+  "axis": "log",
+  "ticks": [
+    { "value": 100, "label": "100" },
+    { "value": 1000, "label": "1k" },
+    { "value": 10000, "label": "10k" },
+    { "value": 100000, "label": "100k" },
+    { "value": 1000000, "label": "1M" },
+    { "value": 10000000, "label": "10M" }
+  ],
+  "items": [
+    {
+      "label": "Woolworths Group (AU & NZ)",
+      "value": 14000000,
+      "display": "~14M",
+      "source": "Woolworths notice, 4 Dec 2026 (ABC/SBS)",
+      "tone": "magenta"
+    },
+    {
+      "label": "Australia Post (AU, +~335k staff)",
+      "value": 5000000,
+      "display": "5M+ cust.",
+      "source": "Australia Post notice, 8 Dec 2026",
+      "tone": "magenta"
+    },
+    {
+      "label": "Corrective Services NSW (Just Connect)",
+      "value": 550000,
+      "display": "~550k",
+      "source": "NSW Govt statement, 15–16 Dec 2026",
+      "tone": "magenta"
+    },
+    {
+      "label": "Flight Centre Travel Group (AU & NZ)",
+      "value": 500000,
+      "display": "500k",
+      "source": "Flight Centre notice, 26 Nov 2026",
+      "tone": "neutral"
+    },
+    {
+      "label": "ANMF WA branch member warning (AU)",
+      "value": 350000,
+      "display": "~350k+",
+      "source": "ANMF notice, 17 Dec 2026",
+      "tone": "neutral"
+    },
+    {
+      "label": "Easy Crypto legacy system (NZ)",
+      "value": 238000,
+      "display": "~238k",
+      "source": "Easy Crypto notice, Dec 2026",
+      "tone": "teal"
+    },
+    {
+      "label": "Bunnings / Wesfarmers (AU & NZ)",
+      "value": 70000,
+      "display": "~70k",
+      "source": "Wesfarmers ASX notice, 10 Dec 2026",
+      "tone": "neutral"
+    },
+    {
+      "label": "Noel Leeming (NZ)",
+      "value": 30000,
+      "display": "~30k",
+      "source": "Noel Leeming notice, 30 Nov 2026",
+      "tone": "teal"
+    },
+    {
+      "label": "Crown Resorts (Crown Rewards, AU)",
+      "value": 10000,
+      "display": "~10k",
+      "source": "Crown Resorts notice, 3 Dec 2026",
+      "tone": "neutral"
+    },
+    {
+      "label": "Office of the Ombudsman (NZ)",
+      "value": 832,
+      "display": "832",
+      "source": "Chief Ombudsman notice, Dec 2026",
+      "tone": "teal"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "type": "topology",
+  "title": "Where December's failures lived, and where controls go",
+  "subtitle": "Trust boundaries in a typical ANZ enterprise estate: the four zones attackers actually abused next to the controls built to contain machine-speed intrusions.",
+  "eyebrow": "ThinkInfoSec · Reference Architecture",
+  "caption": "Architectural synthesis mapped from CISA/FBI AOF guidance (30 Nov / 15 Dec), FBI Countershift 01 (8 Dec), NCSC NZ CSIRP (14 Dec) and observed Nov–Dec 2026 ANZ breach conditions. Mapping is my read.",
+  "alt": "Network topology diagram with four zones around an Internet/WAN backbone: Internet Edge & Pre-Prod above left, Automated Containment & SOC above right, Third-Party SaaS & Connectors below left, and Identity & Non-Human Principals below right.",
+  "theme": "light",
+  "browser": "chrome",
+  "bus": { "label": "Internet / WAN", "note": "Machine-speed recon, AOF scanning and credential reuse" },
+  "zones": [
+    { "id": "edge", "label": "Edge, legacy & pre-prod", "note": "Unattended surfaces AOFs find first", "tone": "magenta", "style": "dashed", "cols": 1, "uplink": "HTTPS · APIs", "link": "conditional" },
+    { "id": "soc", "label": "Automated containment & SOC", "note": "Pre-authorised playbooks (<15 min)", "tone": "teal", "cols": 1, "uplink": "telemetry · API", "link": "reference" },
+    { "id": "saas", "label": "Third-party SaaS & connectors", "note": "Inherited blast radius", "tone": "magenta", "style": "dashed", "cols": 2, "uplink": "OAuth · webhooks", "link": "conditional" },
+    { "id": "idp", "label": "Identity & delegated admin", "note": "Humans, service principals, CSP/GDAP", "tone": "neutral", "cols": 1, "uplink": "SSO · MFA" }
+  ],
+  "rows": [["edge", "soc"], ["saas", "idp"]],
+  "nodes": [
+    { "id": "preprod", "zone": "edge", "icon": "server", "title": "Test / legacy portals", "sub": "no prod PII · auth on writes", "badge": { "label": "High AOF target", "tone": "magenta" } },
+    { "id": "iis", "zone": "edge", "icon": "key", "title": "IIS / machine keys", "sub": "patch + rotate post-CVE", "badge": { "label": "Rotate keys", "tone": "magenta" } },
+    { "id": "edr", "zone": "soc", "icon": "shield", "title": "EDR & sensor coverage", "sub": "no unmanaged Windows gaps", "badge": { "label": "Auto-isolate", "tone": "teal" } },
+    { "id": "siem", "zone": "soc", "icon": "dashboard", "title": "Offloaded SIEM + SIGMA", "sub": "egress & burst detections", "badge": { "label": "Behaviour first", "tone": "teal" } },
+    { "id": "mkt", "zone": "saas", "icon": "building", "title": "Reviews & loyalty SaaS", "sub": "data minimisation at sync", "badge": { "label": "Strip excess PII", "tone": "magenta" } },
+    { "id": "m365", "zone": "saas", "icon": "cloud", "title": "External M365 connectors", "sub": "scoped least privilege", "badge": { "label": "Audit consent", "tone": "magenta" } },
+    { "id": "gdap", "zone": "idp", "icon": "user", "title": "CSP / GDAP & TAP", "sub": "JIT, alert on new admin", "badge": { "label": "Zero standing", "tone": "teal" } },
+    { "id": "nhi", "zone": "idp", "icon": "certificate", "title": "Service principals", "sub": "short-lived workload IDs", "badge": { "label": "No static keys", "tone": "teal" } }
+  ],
+  "legend": [
+    { "tone": "magenta", "label": "exposed surface / action required" },
+    { "tone": "teal", "label": "containment / target control" },
+    { "style": "conditional", "label": "external / inherited risk" },
+    { "style": "reference", "label": "out-of-band telemetry" }
+  ]
+}
