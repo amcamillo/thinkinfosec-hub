@@ -13,7 +13,7 @@
       "updated": "2026-12-21",
       "author": "Andre Camillo",
       "cover": "https://amcamillo.github.io/thinkinfosec-hub/Research/anz-reckoning/cover.webp",
-      "reading_minutes": 104,
+      "reading_minutes": 109,
       "pillar": "process",
       "people": [
         "thought-leadership"
@@ -1089,6 +1089,11 @@
           "url": "https://www.bookit.co.nz/bookit-status-update/",
           "host": "bookit.co.nz",
           "text": "bookit.co.nz report/notice"
+        },
+        {
+          "url": "https://www.crowdstrike.com/explore/crowdstrike-content/2026-crowdstrike-artex",
+          "host": "crowdstrike.com",
+          "text": "ARTEX and the Rise of Agentic Cyberattacks: Ten Steps Security Leaders Must Take Now"
         },
         {
           "url": "https://www.linkedin.com/in/amcamillo",
