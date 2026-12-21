@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where December's failures lived, and where controls go</title>
+<style>
+:root { --tis-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.tx-tag    { font: 700 9.5px var(--tis-font); letter-spacing: 1.3px; text-transform: uppercase; }
+.tx-title  { font: 700 15px var(--tis-font); letter-spacing: -.1px; }
+.tx-sub    { font: 400 11.5px var(--tis-font); }
+.tx-label  { font: 600 11px var(--tis-font); }
+.tx-glabel { font: 800 10.5px var(--tis-font); letter-spacing: 1.8px; text-transform: uppercase; }
+.tx-gnote  { font: 400 11px var(--tis-font); }
+.tx-pill   { font: 600 11px var(--tis-font); }
+.tx-gate   { font: 700 11px var(--tis-font); }
+.tx-note   { font: 500 11px var(--tis-font); font-style: italic; }
+.tx-axis   { font: 600 10px var(--tis-font); letter-spacing: 1px; text-transform: uppercase; }
+.tx-lane   { font: 800 10.5px var(--tis-font); letter-spacing: 1.8px; text-transform: uppercase; }
+.tx-stat   { font: 900 34px var(--tis-font); letter-spacing: -1px; }
+.tx-step   { font: 500 12px var(--tis-font); }
+.tx-src    { font: italic 400 10.5px var(--tis-font); }
+
+:root {
+  --tis-magenta: #c2185b; --tis-teal: #00838f; --tis-navy: #0f172a;
+  --tis-ink: #0f172a; --tis-mute: #475569; --tis-line: rgba(15,23,42,.12);
+  --tis-glass: rgba(255,255,255,.94); --tis-glass-2: rgba(255,255,255,.98);
+}
+* { box-sizing: border-box; }
+html, body { background: #f8fafc; }
+body { margin: 0; overflow-x: hidden; font-family: var(--tis-font); color: var(--tis-ink); }
+.stage { position: relative; overflow: hidden; background: #f1f5f9; min-height: 100vh; }
+.stage .zone { position: absolute; inset: 0; }
+.stage .zone-magenta { background: linear-gradient(77deg, rgba(194,24,91,0.06) 0%, rgba(194,24,91,0.02) 40%, transparent 80%); }
+.stage .zone-teal { background: linear-gradient(57deg, transparent 20%, rgba(0,131,143,0.03) 60%, rgba(0,131,143,0.08) 100%); }
+.stage .wash  { background: rgba(255,255,255,.4); }
+.stage .grain { background-image: radial-gradient(rgba(15,23,42,.15) .5px, transparent .5px); background-size: 6px 6px; opacity: .15; }
+.wrap { position: relative; z-index: 1; padding: 44px 16px; display: flex; justify-content: center; }
+.panel { background: var(--tis-glass-2); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  border: 1px solid var(--tis-line); border-radius: 18px; padding: 28px 30px 24px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--tis-mute); margin: 0 0 10px; font-weight: 700; }
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #00838f; }
+h1 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 900; letter-spacing: -.5px; margin: 0 0 8px; color: #0f172a; text-wrap: balance; }
+.subtitle { color: #334155; font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.5; font-weight: 500; margin: 0 0 22px; max-width: 72ch; text-wrap: pretty; }
+.caption { color: var(--tis-mute); font-size: .85rem; line-height: 1.55; margin: 14px 0 0; max-width: 90ch; }
+.diagram { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
+.diagram svg { display: block; width: 100%; height: auto; min-width: 760px; margin: 0 auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--tis-line); font-size: 12px; color: var(--tis-mute); }
+.legend span { display: inline-flex; align-items: center; gap: 9px; }
+.legend svg { flex: none; }
+/* diagram primitives */
+.n-box   { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.03)); }
+.ghost .n-box { fill: rgba(248,250,252,.7); stroke: #94a3b8; stroke-dasharray: 5 4; }
+.tx-title { fill: #0f172a; }
+.tx-sub   { fill: #475569; }
+.tx-gnote { fill: #64748b; }
+.tx-note  { fill: #64748b; }
+.tx-label { fill: #0f172a; }
+.g-box    { fill: rgba(241,245,249,.6); stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 6 4; }
+.port     { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; }
+
+.panel { max-width: 1016px; }
+.diagram svg { min-width: 760px; }
+</style><style>
+.stage { background: #f6f8fc; min-height: 0; }
+.stage .zone-magenta { background: linear-gradient(77deg, rgba(255,45,120,.62) 0%, rgba(255,45,120,.34) 10%, rgba(255,45,120,.14) 22%, rgba(255,45,120,.04) 34%, rgba(255,45,120,0) 46%); }
+.stage .zone-teal { background: linear-gradient(57deg, rgba(0,191,207,0) 54%, rgba(0,191,207,.04) 66%, rgba(0,191,207,.14) 78%, rgba(0,191,207,.34) 90%, rgba(0,191,207,.62) 100%); }
+.stage .wash { background: rgba(255,255,255,.12); }
+.wrap { padding: 44px 40px; }
+.panel { background: #ffffff; box-shadow: 0 12px 36px rgba(15,23,42,.10); }
+</style><style>html.embed .eyebrow,html.embed h1,html.embed .subtitle,html.embed .caption{display:none}html.embed .stage{min-height:0}
+html.embed body{overflow:hidden}html.embed .wrap{width:1014px;padding:10px}html.embed .panel{padding:14px 16px 12px;max-width:none}
+html.embed .diagram{overflow:visible}html.embed .diagram svg{min-width:0}</style>
+<script>if (/[?&]embed\b/.test(location.search)) { const h = document.documentElement; h.classList.add('embed');
+  const fit = () => { h.style.zoom = innerWidth / 1014; }; addEventListener('resize', fit); fit(); }</script>
+</head>
+<body><div class="stage"><div class="zone zone-magenta"></div><div class="zone zone-teal"></div><div class="zone wash"></div><div class="zone grain"></div>
+<main class="wrap"><section class="panel">
+<p class="eyebrow">ThinkInfoSec · Reference Architecture</p>
+<h1>Where December's failures lived, and where controls go</h1>
+<p class="subtitle">Trust boundaries in a typical ANZ enterprise estate: the four zones attackers actually abused next to the controls built to contain machine-speed intrusions.</p>
+<figure class="diagram" style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 954 746" width="954" style="max-width:954px" role="img" aria-label="Network topology diagram with four zones around an Internet/WAN backbone: Internet Edge &amp; Pre-Prod above left, Automated Containment &amp; SOC above right, Third-Party SaaS &amp; Connectors below left, and Identity &amp; Non-Human Principals below right."><defs></defs>
+<rect data-a="bus" data-id="bus" x="28" y="356" width="898" height="34" rx="17" fill="#0f172a"/>
+<text data-a="bus" class="tx-lane" x="50" y="377" fill="#ffffff">Internet / WAN</text>
+<text data-a="bus" class="tx-axis" x="904" y="377" text-anchor="end" fill="#ffffff">Machine-speed recon, AOF scanning and credential reuse</text>
+<rect data-a="z_edge" data-id="z_edge" x="28" y="28" width="436" height="278" rx="16" fill="rgba(233,30,99,.08)" stroke="rgba(194,24,91,.32)" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text data-a="z_edge" class="tx-lane" x="46" y="55" fill="#c2185b">Edge, legacy &amp; pre-prod</text>
+<text data-a="z_edge" class="tx-sub" x="46" y="73" fill="#475569">Unattended surfaces AOFs find first</text>
+<path data-a="u_edge" data-glow="#e11d48" d="M246,306 L246,356" fill="none" stroke="#c2185b" stroke-width="1.8" stroke-dasharray="6 4"/>
+<circle data-a="u_edge" cx="246" cy="306" r="3.5" fill="#ffffff" stroke="#c2185b" stroke-width="1.6"/>
+<circle data-a="u_edge" cx="246" cy="356" r="3.5" fill="#ffffff" stroke="#c2185b" stroke-width="1.6"/>
+<text data-a="u_edge" class="tx-label" x="258" y="335" fill="#9d174d">HTTPS · APIs</text>
+<rect data-a="n_preprod" data-id="n_preprod" data-glow="#64748b" x="115" y="86" width="262" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_preprod" x="127" y="98" width="40" height="40" rx="9" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<rect data-a="n_preprod" x="139" y="109" width="16" height="7" rx="1.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<rect data-a="n_preprod" x="139" y="119" width="16" height="7" rx="1.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<circle data-a="n_preprod" cx="142.5" cy="112.5" r="1" fill="#334155"/>
+<circle data-a="n_preprod" cx="142.5" cy="122.5" r="1" fill="#334155"/>
+<text data-a="n_preprod" class="tx-title" x="179" y="116" fill="#0f172a">Test / legacy portals</text>
+<text data-a="n_preprod" class="tx-sub" x="179" y="133" fill="#475569">no prod PII · auth on writes</text>
+<rect data-a="b_preprod" data-id="b_preprod" x="127" y="148" width="141" height="20" rx="10" fill="rgba(233,30,99,.08)" stroke="rgba(194,24,91,.32)" stroke-width="1"/>
+<circle data-a="b_preprod" cx="139" cy="158" r="3.2" fill="#c2185b"/>
+<text data-a="b_preprod" class="tx-tag" x="148" y="161.5" fill="#c2185b">High AOF target</text>
+<rect data-a="n_iis" data-id="n_iis" data-glow="#64748b" x="115" y="194" width="262" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_iis" x="127" y="206" width="40" height="40" rx="9" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<circle data-a="n_iis" cx="143" cy="226" r="4" fill="none" stroke="#334155" stroke-width="1.6"/>
+<path data-a="n_iis" d="M147,226 L156,226" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_iis" d="M152.5,226 L152.5,229.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_iis" d="M156,226 L156,229.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<text data-a="n_iis" class="tx-title" x="179" y="224" fill="#0f172a">IIS / machine keys</text>
+<text data-a="n_iis" class="tx-sub" x="179" y="241" fill="#475569">patch + rotate post-CVE</text>
+<rect data-a="b_iis" data-id="b_iis" x="127" y="256" width="115" height="20" rx="10" fill="rgba(233,30,99,.08)" stroke="rgba(194,24,91,.32)" stroke-width="1"/>
+<circle data-a="b_iis" cx="139" cy="266" r="3.2" fill="#c2185b"/>
+<text data-a="b_iis" class="tx-tag" x="148" y="269.5" fill="#c2185b">Rotate keys</text>
+<rect data-a="z_soc" data-id="z_soc" x="490" y="28" width="436" height="278" rx="16" fill="rgba(0,188,212,.08)" stroke="rgba(0,131,143,.32)" stroke-width="1.3"/>
+<text data-a="z_soc" class="tx-lane" x="508" y="55" fill="#00838f">Automated containment &amp; SOC</text>
+<text data-a="z_soc" class="tx-sub" x="508" y="73" fill="#475569">Pre-authorised playbooks (&lt;15 min)</text>
+<path data-a="u_soc" data-glow="#00acc1" d="M708,306 L708,356" fill="none" stroke="#00838f" stroke-width="1.8" stroke-dasharray="1.5 4.5" stroke-linecap="round"/>
+<circle data-a="u_soc" cx="708" cy="306" r="3.5" fill="#ffffff" stroke="#00838f" stroke-width="1.6"/>
+<circle data-a="u_soc" cx="708" cy="356" r="3.5" fill="#ffffff" stroke="#00838f" stroke-width="1.6"/>
+<text data-a="u_soc" class="tx-label" x="720" y="335" fill="#0e7490">telemetry · API</text>
+<rect data-a="n_edr" data-id="n_edr" data-glow="#64748b" x="577" y="86" width="262" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_edr" x="589" y="98" width="40" height="40" rx="9" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<path data-a="n_edr" d="M609,108.5 L617,111.5 L617,118 L609,127.5 L601,118 L601,111.5 L609,108.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_edr" d="M605,118 L608,121 L613,115" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<text data-a="n_edr" class="tx-title" x="641" y="116" fill="#0f172a">EDR &amp; sensor coverage</text>
+<text data-a="n_edr" class="tx-sub" x="641" y="133" fill="#475569">no unmanaged Windows gaps</text>
+<rect data-a="b_edr" data-id="b_edr" x="589" y="148" width="120" height="20" rx="10" fill="rgba(0,188,212,.08)" stroke="rgba(0,131,143,.32)" stroke-width="1"/>
+<circle data-a="b_edr" cx="601" cy="158" r="3.2" fill="#00838f"/>
+<text data-a="b_edr" class="tx-tag" x="610" y="161.5" fill="#00838f">Auto-isolate</text>
+<rect data-a="n_siem" data-id="n_siem" data-glow="#64748b" x="577" y="194" width="262" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_siem" x="589" y="206" width="40" height="40" rx="9" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<rect data-a="n_siem" x="600" y="218" width="18" height="15" rx="2" fill="none" stroke="#334155" stroke-width="1.6"/>
+<path data-a="n_siem" d="M603,229 L607,224.5 L610,227 L615,221.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<text data-a="n_siem" class="tx-title" x="641" y="224" fill="#0f172a">Offloaded SIEM + SIGMA</text>
+<text data-a="n_siem" class="tx-sub" x="641" y="241" fill="#475569">egress &amp; burst detections</text>
+<rect data-a="b_siem" data-id="b_siem" x="589" y="256" width="140" height="20" rx="10" fill="rgba(0,188,212,.08)" stroke="rgba(0,131,143,.32)" stroke-width="1"/>
+<circle data-a="b_siem" cx="601" cy="266" r="3.2" fill="#00838f"/>
+<text data-a="b_siem" class="tx-tag" x="610" y="269.5" fill="#00838f">Behaviour first</text>
+<rect data-a="z_saas" data-id="z_saas" x="28" y="440" width="574" height="278" rx="16" fill="rgba(233,30,99,.08)" stroke="rgba(194,24,91,.32)" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text data-a="z_saas" class="tx-lane" x="46" y="467" fill="#c2185b">Third-party SaaS &amp; connectors</text>
+<text data-a="z_saas" class="tx-sub" x="46" y="485" fill="#475569">Inherited blast radius</text>
+<path data-a="u_saas" data-glow="#e11d48" d="M315,390 L315,440" fill="none" stroke="#c2185b" stroke-width="1.8" stroke-dasharray="6 4"/>
+<circle data-a="u_saas" cx="315" cy="390" r="3.5" fill="#ffffff" stroke="#c2185b" stroke-width="1.6"/>
+<circle data-a="u_saas" cx="315" cy="440" r="3.5" fill="#ffffff" stroke="#c2185b" stroke-width="1.6"/>
+<text data-a="u_saas" class="tx-label" x="327" y="419" fill="#9d174d">OAuth · webhooks</text>
+<rect data-a="n_mkt" data-id="n_mkt" data-glow="#64748b" x="46" y="552" width="262" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_mkt" x="58" y="564" width="40" height="40" rx="9" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<rect data-a="n_mkt" x="71" y="575.5" width="14" height="18" rx="1" fill="none" stroke="#334155" stroke-width="1.6"/>
+<rect data-a="n_mkt" x="74" y="579" width="2.5" height="2.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<rect data-a="n_mkt" x="79.5" y="579" width="2.5" height="2.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<rect data-a="n_mkt" x="74" y="584" width="2.5" height="2.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<rect data-a="n_mkt" x="79.5" y="584" width="2.5" height="2.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<rect data-a="n_mkt" x="76.5" y="589" width="3" height="4.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<text data-a="n_mkt" class="tx-title" x="110" y="582" fill="#0f172a">Reviews &amp; loyalty SaaS</text>
+<text data-a="n_mkt" class="tx-sub" x="110" y="599" fill="#475569">data minimisation at sync</text>
+<rect data-a="b_mkt" data-id="b_mkt" x="58" y="614" width="139" height="20" rx="10" fill="rgba(233,30,99,.08)" stroke="rgba(194,24,91,.32)" stroke-width="1"/>
+<circle data-a="b_mkt" cx="70" cy="624" r="3.2" fill="#c2185b"/>
+<text data-a="b_mkt" class="tx-tag" x="79" y="627.5" fill="#c2185b">Strip excess PII</text>
+<rect data-a="n_m365" data-id="n_m365" data-glow="#64748b" x="322" y="552" width="262" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_m365" x="334" y="564" width="40" height="40" rx="9" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<path data-a="n_m365" d="M349,590 L347,589.6 L345.4,587.6 L345.6,585 L347.6,583.3 L348.6,580 L351.6,578 L355,578.2 L357.6,580.4 L360.6,580.6 L362.8,583 L363,586.4 L361.4,589.2 L359,590 L349,590" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<text data-a="n_m365" class="tx-title" x="386" y="582" fill="#0f172a">External M365 connectors</text>
+<text data-a="n_m365" class="tx-sub" x="386" y="599" fill="#475569">scoped least privilege</text>
+<rect data-a="b_m365" data-id="b_m365" x="334" y="614" width="130" height="20" rx="10" fill="rgba(233,30,99,.08)" stroke="rgba(194,24,91,.32)" stroke-width="1"/>
+<circle data-a="b_m365" cx="346" cy="624" r="3.2" fill="#c2185b"/>
+<text data-a="b_m365" class="tx-tag" x="355" y="627.5" fill="#c2185b">Audit consent</text>
+<rect data-a="z_idp" data-id="z_idp" x="628" y="440" width="298" height="278" rx="16" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1.3"/>
+<text data-a="z_idp" class="tx-lane" x="646" y="467" fill="#334155">Identity &amp; delegated admin</text>
+<text data-a="z_idp" class="tx-sub" x="646" y="485" fill="#475569">Humans, service principals, CSP/GDAP</text>
+<path data-a="u_idp" data-glow="#0284c7" d="M777,390 L777,440" fill="none" stroke="#334155" stroke-width="1.8"/>
+<circle data-a="u_idp" cx="777" cy="390" r="3.5" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<circle data-a="u_idp" cx="777" cy="440" r="3.5" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<text data-a="u_idp" class="tx-label" x="789" y="419" fill="#0f172a">SSO · MFA</text>
+<rect data-a="n_gdap" data-id="n_gdap" data-glow="#64748b" x="646" y="498" width="262" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_gdap" x="658" y="510" width="40" height="40" rx="9" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<circle data-a="n_gdap" cx="678" cy="526" r="4" fill="none" stroke="#334155" stroke-width="1.6"/>
+<path data-a="n_gdap" d="M670,539 L670.6,535.6 L673.4,533 L682.6,533 L685.4,535.6 L686,539" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<text data-a="n_gdap" class="tx-title" x="710" y="528" fill="#0f172a">CSP / GDAP &amp; TAP</text>
+<text data-a="n_gdap" class="tx-sub" x="710" y="545" fill="#475569">JIT, alert on new admin</text>
+<rect data-a="b_gdap" data-id="b_gdap" x="658" y="560" width="129" height="20" rx="10" fill="rgba(0,188,212,.08)" stroke="rgba(0,131,143,.32)" stroke-width="1"/>
+<circle data-a="b_gdap" cx="670" cy="570" r="3.2" fill="#00838f"/>
+<text data-a="b_gdap" class="tx-tag" x="679" y="573.5" fill="#00838f">Zero standing</text>
+<rect data-a="n_nhi" data-id="n_nhi" data-glow="#64748b" x="646" y="606" width="262" height="94" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect data-a="n_nhi" x="658" y="618" width="40" height="40" rx="9" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)" stroke-width="1"/>
+<rect data-a="n_nhi" x="669" y="630" width="18" height="12" rx="1.5" fill="none" stroke="#334155" stroke-width="1.6"/>
+<path data-a="n_nhi" d="M672,634 L680,634" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_nhi" d="M672,637 L677,637" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<circle data-a="n_nhi" cx="682" cy="642.5" r="3" fill="none" stroke="#334155" stroke-width="1.6"/>
+<path data-a="n_nhi" d="M680.6,645.2 L680,648.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<path data-a="n_nhi" d="M683.4,645.2 L684,648.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>
+<text data-a="n_nhi" class="tx-title" x="710" y="636" fill="#0f172a">Service principals</text>
+<text data-a="n_nhi" class="tx-sub" x="710" y="653" fill="#475569">short-lived workload IDs</text>
+<rect data-a="b_nhi" data-id="b_nhi" x="658" y="668" width="131" height="20" rx="10" fill="rgba(0,188,212,.08)" stroke="rgba(0,131,143,.32)" stroke-width="1"/>
+<circle data-a="b_nhi" cx="670" cy="678" r="3.2" fill="#00838f"/>
+<text data-a="b_nhi" class="tx-tag" x="679" y="681.5" fill="#00838f">No static keys</text></svg></figure>
+<div class="legend"><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#c2185b"/></svg>exposed surface / action required</span><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#00838f"/></svg>containment / target control</span><span><svg width="30" height="8" viewBox="0 0 30 8" aria-hidden="true"><line x1="1" y1="4" x2="29" y2="4" stroke="#c2185b" stroke-width="1.6" stroke-dasharray="6 4"/></svg>external / inherited risk</span><span><svg width="30" height="8" viewBox="0 0 30 8" aria-hidden="true"><line x1="1" y1="4" x2="29" y2="4" stroke="#00838f" stroke-width="1.6" stroke-dasharray="1.5 4.5"/></svg>out-of-band telemetry</span></div>
+<p class="caption">Architectural synthesis mapped from CISA/FBI AOF guidance (30 Nov / 15 Dec), FBI Countershift 01 (8 Dec), NCSC NZ CSIRP (14 Dec) and observed Nov–Dec 2026 ANZ breach conditions. Mapping is my read.</p>
+</section></main></div><script type="application/json" id="tv-anim">{"steps":[{"a":"bus","effect":"grow","at":0,"dur":700},{"a":"z_edge","effect":"fade","at":600,"dur":500},{"a":"u_edge","effect":"draw","at":800,"dur":500},{"a":"u_edge","effect":"travel","at":800,"dur":700},{"a":"n_preprod","effect":"pop","at":950,"dur":400},{"a":"b_preprod","effect":"fade","at":2700,"dur":350},{"a":"n_preprod","effect":"glow","at":2700,"dur":800},{"a":"n_iis","effect":"pop","at":1110,"dur":400},{"a":"b_iis","effect":"fade","at":2790,"dur":350},{"a":"n_iis","effect":"glow","at":2790,"dur":800},{"a":"z_soc","effect":"fade","at":1020,"dur":500},{"a":"u_soc","effect":"draw","at":1220,"dur":500},{"a":"u_soc","effect":"travel","at":1220,"dur":700},{"a":"n_edr","effect":"pop","at":1370,"dur":400},{"a":"b_edr","effect":"fade","at":3120,"dur":350},{"a":"n_edr","effect":"glow","at":3120,"dur":800},{"a":"n_siem","effect":"pop","at":1530,"dur":400},{"a":"b_siem","effect":"fade","at":3210,"dur":350},{"a":"n_siem","effect":"glow","at":3210,"dur":800},{"a":"z_saas","effect":"fade","at":1440,"dur":500},{"a":"u_saas","effect":"draw","at":1640,"dur":500},{"a":"u_saas","effect":"travel","at":1640,"dur":700},{"a":"n_mkt","effect":"pop","at":1790,"dur":400},{"a":"b_mkt","effect":"fade","at":3540,"dur":350},{"a":"n_mkt","effect":"glow","at":3540,"dur":800},{"a":"n_m365","effect":"pop","at":1950,"dur":400},{"a":"b_m365","effect":"fade","at":3630,"dur":350},{"a":"n_m365","effect":"glow","at":3630,"dur":800},{"a":"z_idp","effect":"fade","at":1860,"dur":500},{"a":"u_idp","effect":"draw","at":2060,"dur":500},{"a":"u_idp","effect":"travel","at":2060,"dur":700},{"a":"n_gdap","effect":"pop","at":2210,"dur":400},{"a":"b_gdap","effect":"fade","at":3960,"dur":350},{"a":"n_gdap","effect":"glow","at":3960,"dur":800},{"a":"n_nhi","effect":"pop","at":2370,"dur":400},{"a":"b_nhi","effect":"fade","at":4050,"dur":350},{"a":"n_nhi","effect":"glow","at":4050,"dur":800}],"hold":2500,"fade":700,"gap":500}</script>
+<script>// thinkinfosec-visuals animation runtime, inlined into <name>.animated.html for every type except flow.
+// Data: JSON in a tv-anim data block: { steps:[{a,effect,at,dur}], hold, fade, gap }
+// Shapes opt in with data-a="<target>". Rendering is a pure function of time, so the GIF capture can seek.
+// API: window.flowAnim = { period, end, seek(ms), play(), pause() }, the same contract as the flow runtime.
+(() => {
+  const D = JSON.parse(document.getElementById('tv-anim').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.querySelector('.diagram svg');
+  const ease = p => 1 - Math.pow(1 - p, 3);
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const fmt = (el, v) => {
+    const [ip, fp] = v.toFixed(+(el.dataset.decimals || 0)).split('.');
+    const s = (el.dataset.sep ? ip.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : ip) + (fp != null ? '.' + fp : '');
+    return (el.dataset.prefix || '') + s + (el.dataset.suffix || '');
+  };
+  const colorOf = el => el.dataset.glow || el.getAttribute('stroke') || el.getAttribute('fill') || '#fff';
+
+  const byEl = new Map();
+  for (const s of D.steps) for (const el of svg.querySelectorAll(`[data-a="${CSS.escape(s.a)}"]`)) {
+    if (!byEl.has(el)) byEl.set(el, []);
+    byEl.get(el).push(s);
+  }
+  for (const [el, list] of byEl) {
+    const grows = list.some(s => s.effect === 'grow'), bottom = el.dataset.origin === 'bottom';
+    el.style.transformBox = 'fill-box';
+    el.style.transformOrigin = grows ? (bottom ? 'center bottom' : 'left center') : 'center';
+    if (list.some(s => s.effect === 'draw') && el.getTotalLength && !el.getAttribute('stroke-dasharray')) {
+      const L = el.getTotalLength(); el.dataset.len = L; el.style.strokeDasharray = `${L} ${L}`;
+      el.dataset.marker = el.getAttribute('marker-end') || '';
+    }
+    if (list.some(s => s.effect === 'travel') && el.getTotalLength) {
+      const dot = document.createElementNS(NS, 'circle');
+      dot.setAttribute('r', '3.6'); dot.setAttribute('fill', colorOf(el));
+      dot.style.filter = `drop-shadow(0 0 4px ${colorOf(el)})`;
+      el.parentNode.appendChild(dot); el._dot = dot;
+    }
+  }
+
+  const end = Math.max(0, ...D.steps.map(s => s.at + s.dur));
+  const period = end + D.hold + D.fade + D.gap;
+
+  function render(t) {
+    svg.style.opacity = String(1 - (t > end + D.hold ? clamp((t - end - D.hold) / D.fade) : 0));
+    for (const [el, list] of byEl) {
+      let opacity = 1, scale = 1, sx = 1, glow = 0;
+      for (const s of list) {
+        const raw = clamp((t - s.at) / s.dur), p = ease(raw), started = raw > 0;
+        if (s.effect === 'pop') { opacity *= started ? p : 0; scale *= 0.9 + 0.1 * p; }
+        else if (s.effect === 'fade') opacity *= started ? p : 0;
+        else if (s.effect === 'grow') { sx *= p; if (!started) opacity = 0; }
+        else if (s.effect === 'draw') {
+          if (el.dataset.len) {
+            el.style.strokeDashoffset = String(+el.dataset.len * (1 - p)); if (!started) opacity = 0;
+            // the arrowhead appears only once the line has reached it
+            if (el.dataset.marker) { if (raw >= 1) el.setAttribute('marker-end', el.dataset.marker); else el.removeAttribute('marker-end'); }
+          }
+          else opacity *= started ? p : 0;
+        }
+        else if (s.effect === 'count' && el.dataset.count != null) el.textContent = fmt(el, +el.dataset.count * p);
+        else if (s.effect === 'travel' && el._dot) {
+          const pt = el.getPointAtLength(el.getTotalLength() * p);
+          el._dot.style.display = started && raw < 1 ? '' : 'none';
+          el._dot.setAttribute('cx', pt.x); el._dot.setAttribute('cy', pt.y);
+        }
+        else if (s.effect === 'glow') glow = Math.max(glow, !started ? 0 : raw < 0.5 ? raw * 2 : Math.max(0.35, 1 - (raw - 0.5) * 1.3));
+      }
+      el.style.opacity = String(opacity);
+      el.style.transform = [sx !== 1 ? (el.dataset.origin === 'bottom' ? `scaleY(${sx})` : `scaleX(${sx})`) : '', scale !== 1 ? `scale(${scale})` : ''].join(' ').trim();
+      el.style.filter = glow > 0 ? `drop-shadow(0 0 ${(8 * glow).toFixed(1)}px ${colorOf(el)})` : '';
+    }
+  }
+
+  let raf = 0, t0 = null, playing = false;
+  const loop = now => { if (t0 == null) t0 = now; render((now - t0) % period); raf = requestAnimationFrame(loop); };
+  const api = {
+    period, end,
+    seek(ms) { cancelAnimationFrame(raf); render(((ms % period) + period) % period); },
+    play() { cancelAnimationFrame(raf); t0 = null; raf = requestAnimationFrame(loop); },
+    pause() { cancelAnimationFrame(raf); },
+  };
+  window.flowAnim = api;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { render(end); return; }
+  // Rest on the finished frame: a paused or never-observed embed (zoomed iframes can misreport visibility) must never sit blank.
+  if (/[?&]capture\b/.test(location.search)) { render(0); return; }
+  render(end);
+  new IntersectionObserver(es => { for (const e of es) {
+    if (e.isIntersecting && !playing) { playing = true; api.play(); }
+    else if (!e.isIntersecting && playing) { playing = false; api.pause(); render(end); }
+  } }, { threshold: 0 }).observe(svg);
+  svg.addEventListener('click', () => { playing = !playing; playing ? api.play() : api.pause(); });
+})();
+</script>
+</body></html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From open-source pen-test tool to civil-defence advice</title>
+<style>
+:root { --tis-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.tx-tag    { font: 700 9.5px var(--tis-font); letter-spacing: 1.3px; text-transform: uppercase; }
+.tx-title  { font: 700 15px var(--tis-font); letter-spacing: -.1px; }
+.tx-sub    { font: 400 11.5px var(--tis-font); }
+.tx-label  { font: 600 11px var(--tis-font); }
+.tx-glabel { font: 800 10.5px var(--tis-font); letter-spacing: 1.8px; text-transform: uppercase; }
+.tx-gnote  { font: 400 11px var(--tis-font); }
+.tx-pill   { font: 600 11px var(--tis-font); }
+.tx-gate   { font: 700 11px var(--tis-font); }
+.tx-note   { font: 500 11px var(--tis-font); font-style: italic; }
+.tx-axis   { font: 600 10px var(--tis-font); letter-spacing: 1px; text-transform: uppercase; }
+.tx-lane   { font: 800 10.5px var(--tis-font); letter-spacing: 1.8px; text-transform: uppercase; }
+.tx-stat   { font: 900 34px var(--tis-font); letter-spacing: -1px; }
+.tx-step   { font: 500 12px var(--tis-font); }
+.tx-src    { font: italic 400 10.5px var(--tis-font); }
+
+:root {
+  --tis-magenta: #c2185b; --tis-teal: #00838f; --tis-navy: #0f172a;
+  --tis-ink: #0f172a; --tis-mute: #475569; --tis-line: rgba(15,23,42,.12);
+  --tis-glass: rgba(255,255,255,.94); --tis-glass-2: rgba(255,255,255,.98);
+}
+* { box-sizing: border-box; }
+html, body { background: #f8fafc; }
+body { margin: 0; overflow-x: hidden; font-family: var(--tis-font); color: var(--tis-ink); }
+.stage { position: relative; overflow: hidden; background: #f1f5f9; min-height: 100vh; }
+.stage .zone { position: absolute; inset: 0; }
+.stage .zone-magenta { background: linear-gradient(77deg, rgba(194,24,91,0.06) 0%, rgba(194,24,91,0.02) 40%, transparent 80%); }
+.stage .zone-teal { background: linear-gradient(57deg, transparent 20%, rgba(0,131,143,0.03) 60%, rgba(0,131,143,0.08) 100%); }
+.stage .wash  { background: rgba(255,255,255,.4); }
+.stage .grain { background-image: radial-gradient(rgba(15,23,42,.15) .5px, transparent .5px); background-size: 6px 6px; opacity: .15; }
+.wrap { position: relative; z-index: 1; padding: 44px 16px; display: flex; justify-content: center; }
+.panel { background: var(--tis-glass-2); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  border: 1px solid var(--tis-line); border-radius: 18px; padding: 28px 30px 24px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--tis-mute); margin: 0 0 10px; font-weight: 700; }
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #00838f; }
+h1 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 900; letter-spacing: -.5px; margin: 0 0 8px; color: #0f172a; text-wrap: balance; }
+.subtitle { color: #334155; font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.5; font-weight: 500; margin: 0 0 22px; max-width: 72ch; text-wrap: pretty; }
+.caption { color: var(--tis-mute); font-size: .85rem; line-height: 1.55; margin: 14px 0 0; max-width: 90ch; }
+.diagram { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
+.diagram svg { display: block; width: 100%; height: auto; min-width: 760px; margin: 0 auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--tis-line); font-size: 12px; color: var(--tis-mute); }
+.legend span { display: inline-flex; align-items: center; gap: 9px; }
+.legend svg { flex: none; }
+/* diagram primitives */
+.n-box   { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.03)); }
+.ghost .n-box { fill: rgba(248,250,252,.7); stroke: #94a3b8; stroke-dasharray: 5 4; }
+.tx-title { fill: #0f172a; }
+.tx-sub   { fill: #475569; }
+.tx-gnote { fill: #64748b; }
+.tx-note  { fill: #64748b; }
+.tx-label { fill: #0f172a; }
+.g-box    { fill: rgba(241,245,249,.6); stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 6 4; }
+.port     { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; }
+
+.panel { max-width: 1729px; }
+.diagram svg { min-width: 760px; }
+</style><style>
+.stage { background: #f6f8fc; min-height: 0; }
+.stage .zone-magenta { background: linear-gradient(77deg, rgba(255,45,120,.62) 0%, rgba(255,45,120,.34) 10%, rgba(255,45,120,.14) 22%, rgba(255,45,120,.04) 34%, rgba(255,45,120,0) 46%); }
+.stage .zone-teal { background: linear-gradient(57deg, rgba(0,191,207,0) 54%, rgba(0,191,207,.04) 66%, rgba(0,191,207,.14) 78%, rgba(0,191,207,.34) 90%, rgba(0,191,207,.62) 100%); }
+.stage .wash { background: rgba(255,255,255,.12); }
+.wrap { padding: 44px 40px; }
+.panel { background: #ffffff; box-shadow: 0 12px 36px rgba(15,23,42,.10); }
+</style><style>html.embed .eyebrow,html.embed h1,html.embed .subtitle,html.embed .caption{display:none}html.embed .stage{min-height:0}
+html.embed body{overflow:hidden}html.embed .wrap{width:1727px;padding:10px}html.embed .panel{padding:14px 16px 12px;max-width:none}
+html.embed .diagram{overflow:visible}html.embed .diagram svg{min-width:0}</style>
+<script>if (/[?&]embed\b/.test(location.search)) { const h = document.documentElement; h.classList.add('embed');
+  const fit = () => { h.style.zoom = innerWidth / 1727; }; addEventListener('resize', fit); fit(); }</script>
+</head>
+<body><div class="stage"><div class="zone zone-magenta"></div><div class="zone zone-teal"></div><div class="zone wash"></div><div class="zone grain"></div>
+<main class="wrap"><section class="panel">
+<p class="eyebrow">ThinkInfoSec · Timeline</p>
+<h1>From open-source pen-test tool to civil-defence advice</h1>
+<p class="subtitle">How global agentic-framework warnings converged with the November and December 2026 cyber wave across Australia and New Zealand.</p>
+<figure class="diagram" style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1667 535" width="1667" style="max-width:1667px" role="img" aria-label="Three-lane chronological timeline from July to December 2026 covering global agentic offensive frameworks and advisories, Australia's wave, and New Zealand's wave."><defs></defs>
+<rect data-a="lanes" x="28" y="62.8" width="1611" height="148" fill="#f8fafc"/>
+<text data-a="lanes" class="tx-lane" x="38" y="136.8" fill="#c2185b">Global AOFs &amp; alerts</text>
+<path data-a="lanes" d="M231,132.8 L1607,132.8" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 4"/>
+<text data-a="lanes" class="tx-lane" x="38" y="284.8" fill="#334155">Australia</text>
+<path data-a="lanes" d="M231,280.8 L1607,280.8" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 4"/>
+<rect data-a="lanes" x="28" y="358.8" width="1611" height="148" fill="#f8fafc"/>
+<text data-a="lanes" class="tx-lane" x="38" y="432.8" fill="#00838f">New Zealand</text>
+<path data-a="lanes" d="M231,428.8 L1607,428.8" fill="none" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2 4"/>
+<path data-a="axis" d="M231,506.8 L1607,506.8" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<circle data-a="ev0" data-id="ev0" data-glow="#e91e63" cx="276.8" cy="132.8" r="5" fill="#c2185b"/>
+<path data-a="ev0c" d="M276.8,125.8 L276.8,124.8" fill="none" stroke="rgba(194,24,91,.32)" stroke-width="1.2"/>
+<text data-a="ev0l" class="tx-tag" x="278.8" y="87.8" fill="#c2185b">15 Jul</text>
+<text data-a="ev0l" class="tx-title" x="278.8" y="104.8" fill="#0f172a">ARTEX released</text>
+<text data-a="ev0l" class="tx-sub" x="278.8" y="118.8" fill="#475569">repo pulled 8 Oct</text>
+<circle data-a="ev1" data-id="ev1" data-glow="#e91e63" cx="352.3" cy="132.8" r="5" fill="#c2185b"/>
+<path data-a="ev1c" d="M352.3,139.8 L352.3,144.8" fill="none" stroke="rgba(194,24,91,.32)" stroke-width="1.2"/>
+<text data-a="ev1l" class="tx-tag" x="354.3" y="157.8" fill="#c2185b">21 Oct</text>
+<text data-a="ev1l" class="tx-title" x="354.3" y="174.8" fill="#0f172a">Storm-0940 report</text>
+<text data-a="ev1l" class="tx-sub" x="354.3" y="188.8" fill="#475569">Microsoft: &lt;3h to admin</text>
+<circle data-a="ev6" data-id="ev6" data-glow="#64748b" cx="427.9" cy="280.8" r="5" fill="#334155"/>
+<path data-a="ev6c" d="M427.9,273.8 L427.9,272.8" fill="none" stroke="rgba(51,65,85,.25)" stroke-width="1.2"/>
+<text data-a="ev6l" class="tx-tag" x="429.9" y="235.8" fill="#334155">10 Nov</text>
+<text data-a="ev6l" class="tx-title" x="429.9" y="252.8" fill="#0f172a">OpenAI review</text>
+<text data-a="ev6l" class="tx-sub" x="429.9" y="266.8" fill="#475569">18 recs accepted</text>
+<circle data-a="ev2" data-id="ev2" data-glow="#e91e63" cx="503.4" cy="132.8" r="5" fill="#c2185b"/>
+<path data-a="ev2c" d="M503.4,125.8 L503.4,124.8" fill="none" stroke="rgba(194,24,91,.32)" stroke-width="1.2"/>
+<text data-a="ev2l" class="tx-tag" x="505.4" y="87.8" fill="#c2185b">13 Nov</text>
+<text data-a="ev2l" class="tx-title" x="505.4" y="104.8" fill="#0f172a">FBI FLASH</text>
+<text data-a="ev2l" class="tx-sub" x="505.4" y="118.8" fill="#475569">ARTEX overview</text>
+<circle data-a="ev7" data-id="ev7" data-glow="#64748b" cx="579" cy="280.8" r="5" fill="#334155"/>
+<path data-a="ev7c" d="M579,273.8 L579,272.8" fill="none" stroke="rgba(51,65,85,.25)" stroke-width="1.2"/>
+<text data-a="ev7l" class="tx-tag" x="581" y="235.8" fill="#334155">16 Nov</text>
+<text data-a="ev7l" class="tx-title" x="581" y="252.8" fill="#0f172a">Coles ASX notice</text>
+<text data-a="ev7l" class="tx-sub" x="581" y="266.8" fill="#475569">no data loss confirmed</text>
+<circle data-a="ev3" data-id="ev3" data-glow="#e91e63" cx="654.6" cy="132.8" r="5" fill="#c2185b"/>
+<path data-a="ev3c" d="M654.6,125.8 L654.6,124.8" fill="none" stroke="rgba(194,24,91,.32)" stroke-width="1.2"/>
+<text data-a="ev3l" class="tx-tag" x="656.6" y="87.8" fill="#c2185b">17 Nov</text>
+<text data-a="ev3l" class="tx-title" x="656.6" y="104.8" fill="#0f172a">GTIG tracker</text>
+<text data-a="ev3l" class="tx-sub" x="656.6" y="118.8" fill="#475569">CAIRN, PentAGI</text>
+<circle data-a="ev13" data-id="ev13" data-glow="#00acc1" cx="730.1" cy="428.8" r="5" fill="#00838f"/>
+<path data-a="ev13c" d="M730.1,421.8 L730.1,420.8" fill="none" stroke="rgba(0,131,143,.32)" stroke-width="1.2"/>
+<text data-a="ev13l" class="tx-tag" x="732.1" y="383.8" fill="#00838f">20 Nov</text>
+<text data-a="ev13l" class="tx-title" x="732.1" y="400.8" fill="#0f172a">NZDF &amp; Seekom</text>
+<text data-a="ev13l" class="tx-sub" x="732.1" y="414.8" fill="#475569">vendor / iBex</text>
+<circle data-a="ev14" data-id="ev14" data-glow="#00acc1" cx="805.7" cy="428.8" r="5" fill="#00838f"/>
+<path data-a="ev14c" d="M805.7,435.8 L805.7,440.8" fill="none" stroke="rgba(0,131,143,.32)" stroke-width="1.2"/>
+<text data-a="ev14l" class="tx-tag" x="807.7" y="453.8" fill="#00838f">25 Nov</text>
+<text data-a="ev14l" class="tx-title" x="807.7" y="470.8" fill="#0f172a">NCSC Q3 &amp; Allied</text>
+<text data-a="ev14l" class="tx-sub" x="807.7" y="484.8" fill="#475569">1,694; Play</text>
+<circle data-a="ev4" data-id="ev4" data-glow="#e91e63" cx="881.2" cy="132.8" r="5" fill="#c2185b"/>
+<path data-a="ev4c" d="M881.2,125.8 L881.2,124.8" fill="none" stroke="rgba(194,24,91,.32)" stroke-width="1.2"/>
+<text data-a="ev4l" class="tx-tag" x="883.2" y="87.8" fill="#c2185b">30 Nov</text>
+<text data-a="ev4l" class="tx-title" x="883.2" y="104.8" fill="#0f172a">CISA / FBI AOF alert</text>
+<text data-a="ev4l" class="tx-sub" x="883.2" y="118.8" fill="#475569">SIGMA added 15 Dec</text>
+<circle data-a="ev15" data-id="ev15" data-glow="#00acc1" cx="956.8" cy="428.8" r="5" fill="#00838f"/>
+<path data-a="ev15c" d="M956.8,421.8 L956.8,420.8" fill="none" stroke="rgba(0,131,143,.32)" stroke-width="1.2"/>
+<text data-a="ev15l" class="tx-tag" x="958.8" y="383.8" fill="#00838f">03 Dec</text>
+<text data-a="ev15l" class="tx-title" x="958.8" y="400.8" fill="#0f172a">Easy Crypto</text>
+<text data-a="ev15l" class="tx-sub" x="958.8" y="414.8" fill="#475569">~238k legacy</text>
+<circle data-a="ev8" data-id="ev8" data-glow="#64748b" cx="1032.3" cy="280.8" r="5" fill="#334155"/>
+<path data-a="ev8c" d="M1032.3,273.8 L1032.3,272.8" fill="none" stroke="rgba(51,65,85,.25)" stroke-width="1.2"/>
+<text data-a="ev8l" class="tx-tag" x="1034.3" y="235.8" fill="#334155">04 Dec</text>
+<text data-a="ev8l" class="tx-title" x="1034.3" y="252.8" fill="#0f172a">Woolworths</text>
+<text data-a="ev8l" class="tx-sub" x="1034.3" y="266.8" fill="#475569">~14M; 2nd hit 8 Dec</text>
+<circle data-a="ev5" data-id="ev5" data-glow="#e91e63" cx="1107.9" cy="132.8" r="5" fill="#c2185b"/>
+<path data-a="ev5c" d="M1107.9,125.8 L1107.9,124.8" fill="none" stroke="rgba(194,24,91,.32)" stroke-width="1.2"/>
+<text data-a="ev5l" class="tx-tag" x="1109.9" y="87.8" fill="#c2185b">08 Dec</text>
+<text data-a="ev5l" class="tx-title" x="1109.9" y="104.8" fill="#0f172a">FBI Countershift 01</text>
+<text data-a="ev5l" class="tx-sub" x="1109.9" y="118.8" fill="#475569">defend at machine speed</text>
+<circle data-a="ev9" data-id="ev9" data-glow="#64748b" cx="1183.4" cy="280.8" r="5" fill="#334155"/>
+<path data-a="ev9c" d="M1183.4,273.8 L1183.4,272.8" fill="none" stroke="rgba(51,65,85,.25)" stroke-width="1.2"/>
+<text data-a="ev9l" class="tx-tag" x="1185.4" y="235.8" fill="#334155">08 Dec</text>
+<text data-a="ev9l" class="tx-title" x="1185.4" y="252.8" fill="#0f172a">Australia Post</text>
+<text data-a="ev9l" class="tx-sub" x="1185.4" y="266.8" fill="#475569">5M+ cust., ~335k staff</text>
+<circle data-a="ev10" data-id="ev10" data-glow="#64748b" cx="1259" cy="280.8" r="5" fill="#334155"/>
+<path data-a="ev10c" d="M1259,287.8 L1259,292.8" fill="none" stroke="rgba(51,65,85,.25)" stroke-width="1.2"/>
+<text data-a="ev10l" class="tx-tag" x="1261" y="305.8" fill="#334155">10 Dec</text>
+<text data-a="ev10l" class="tx-title" x="1261" y="322.8" fill="#0f172a">Bunnings &amp; NSC</text>
+<text data-a="ev10l" class="tx-sub" x="1261" y="336.8" fill="#475569">70k; Burke cites ARTEX</text>
+<circle data-a="ev16" data-id="ev16" data-glow="#00acc1" cx="1334.6" cy="428.8" r="5" fill="#00838f"/>
+<path data-a="ev16c" d="M1334.6,421.8 L1334.6,420.8" fill="none" stroke="rgba(0,131,143,.32)" stroke-width="1.2"/>
+<text data-a="ev16l" class="tx-tag" x="1336.6" y="383.8" fill="#00838f">10 Dec</text>
+<text data-a="ev16l" class="tx-title" x="1336.6" y="400.8" fill="#0f172a">Crown Law</text>
+<text data-a="ev16l" class="tx-sub" x="1336.6" y="414.8" fill="#475569">IT breach</text>
+<circle data-a="ev17" data-id="ev17" data-glow="#00acc1" cx="1410.1" cy="428.8" r="5" fill="#00838f"/>
+<path data-a="ev17c" d="M1410.1,435.8 L1410.1,440.8" fill="none" stroke="rgba(0,131,143,.32)" stroke-width="1.2"/>
+<text data-a="ev17l" class="tx-tag" x="1412.1" y="453.8" fill="#00838f">14 Dec</text>
+<text data-a="ev17l" class="tx-title" x="1412.1" y="470.8" fill="#0f172a">NEMA &amp; CSIRP</text>
+<text data-a="ev17l" class="tx-sub" x="1412.1" y="484.8" fill="#475569">3-day prep</text>
+<circle data-a="ev11" data-id="ev11" data-glow="#64748b" cx="1485.7" cy="280.8" r="5" fill="#334155"/>
+<path data-a="ev11c" d="M1485.7,273.8 L1485.7,272.8" fill="none" stroke="rgba(51,65,85,.25)" stroke-width="1.2"/>
+<text data-a="ev11l" class="tx-tag" x="1487.7" y="235.8" fill="#334155">16 Dec</text>
+<text data-a="ev11l" class="tx-title" x="1487.7" y="252.8" fill="#0f172a">Yotpo wave</text>
+<text data-a="ev11l" class="tx-sub" x="1487.7" y="266.8" fill="#475569">82 AU/NZ brands</text>
+<circle data-a="ev12" data-id="ev12" data-glow="#64748b" cx="1561.2" cy="280.8" r="5" fill="#334155"/>
+<path data-a="ev12c" d="M1561.2,287.8 L1561.2,292.8" fill="none" stroke="rgba(51,65,85,.25)" stroke-width="1.2"/>
+<text data-a="ev12l" class="tx-tag" x="1559.2" y="305.8" text-anchor="end" fill="#334155">21 Dec</text>
+<text data-a="ev12l" class="tx-title" x="1559.2" y="322.8" text-anchor="end" fill="#0f172a">Dicker Data</text>
+<text data-a="ev12l" class="tx-sub" x="1559.2" y="336.8" text-anchor="end" fill="#475569">GDAP, 57 tenants</text>
+<path data-a="ann0" d="M276.8,44.8 L1561.2,44.8" fill="none" stroke="#334155" stroke-width="1.2"/>
+<path data-a="ann0" d="M276.8,39.8 L276.8,49.8" fill="none" stroke="#334155" stroke-width="1.2"/>
+<path data-a="ann0" d="M1561.2,39.8 L1561.2,49.8" fill="none" stroke="#334155" stroke-width="1.2"/>
+<text data-a="ann0" class="tx-label" x="919" y="36.8" text-anchor="middle" fill="#0f172a">5 months from GitHub pen-test tool to trans-Tasman emergency guidance</text></svg></figure>
+<div class="legend"><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#c2185b"/></svg>global AOFs and agency alerts</span><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#334155"/></svg>Australia disclosures and policy</span><span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#00838f"/></svg>New Zealand disclosures and policy</span></div>
+<p class="caption">Chronological order (ordinal spacing, not linear time) from July to 21 Dec 2026 so December's cluster stays readable. Global dates per FBI, CISA, Google GTIG and Microsoft; ANZ dates per company notices, NCSC NZ, NEMA and Australian press.</p>
+</section></main></div><script type="application/json" id="tv-anim">{"steps":[{"a":"lanes","effect":"fade","at":0,"dur":400},{"a":"axis","effect":"fade","at":200,"dur":600},{"a":"ev0","effect":"pop","at":844,"dur":350},{"a":"ev0c","effect":"draw","at":994,"dur":250},{"a":"ev0l","effect":"pop","at":1094,"dur":350},{"a":"ev1","effect":"pop","at":1133,"dur":350},{"a":"ev1c","effect":"draw","at":1283,"dur":250},{"a":"ev1l","effect":"pop","at":1383,"dur":350},{"a":"ev6","effect":"pop","at":1422,"dur":350},{"a":"ev6c","effect":"draw","at":1572,"dur":250},{"a":"ev6l","effect":"pop","at":1672,"dur":350},{"a":"ev2","effect":"pop","at":1711,"dur":350},{"a":"ev2c","effect":"draw","at":1861,"dur":250},{"a":"ev2l","effect":"pop","at":1961,"dur":350},{"a":"ev7","effect":"pop","at":2000,"dur":350},{"a":"ev7c","effect":"draw","at":2150,"dur":250},{"a":"ev7l","effect":"pop","at":2250,"dur":350},{"a":"ev3","effect":"pop","at":2289,"dur":350},{"a":"ev3c","effect":"draw","at":2439,"dur":250},{"a":"ev3l","effect":"pop","at":2539,"dur":350},{"a":"ev13","effect":"pop","at":2578,"dur":350},{"a":"ev13c","effect":"draw","at":2728,"dur":250},{"a":"ev13l","effect":"pop","at":2828,"dur":350},{"a":"ev14","effect":"pop","at":2867,"dur":350},{"a":"ev14c","effect":"draw","at":3017,"dur":250},{"a":"ev14l","effect":"pop","at":3117,"dur":350},{"a":"ev4","effect":"pop","at":3156,"dur":350},{"a":"ev4c","effect":"draw","at":3306,"dur":250},{"a":"ev4l","effect":"pop","at":3406,"dur":350},{"a":"ev15","effect":"pop","at":3444,"dur":350},{"a":"ev15c","effect":"draw","at":3594,"dur":250},{"a":"ev15l","effect":"pop","at":3694,"dur":350},{"a":"ev8","effect":"pop","at":3733,"dur":350},{"a":"ev8c","effect":"draw","at":3883,"dur":250},{"a":"ev8l","effect":"pop","at":3983,"dur":350},{"a":"ev5","effect":"pop","at":4022,"dur":350},{"a":"ev5c","effect":"draw","at":4172,"dur":250},{"a":"ev5l","effect":"pop","at":4272,"dur":350},{"a":"ev9","effect":"pop","at":4311,"dur":350},{"a":"ev9c","effect":"draw","at":4461,"dur":250},{"a":"ev9l","effect":"pop","at":4561,"dur":350},{"a":"ev10","effect":"pop","at":4600,"dur":350},{"a":"ev10c","effect":"draw","at":4750,"dur":250},{"a":"ev10l","effect":"pop","at":4850,"dur":350},{"a":"ev16","effect":"pop","at":4889,"dur":350},{"a":"ev16c","effect":"draw","at":5039,"dur":250},{"a":"ev16l","effect":"pop","at":5139,"dur":350},{"a":"ev17","effect":"pop","at":5178,"dur":350},{"a":"ev17c","effect":"draw","at":5328,"dur":250},{"a":"ev17l","effect":"pop","at":5428,"dur":350},{"a":"ev11","effect":"pop","at":5467,"dur":350},{"a":"ev11c","effect":"draw","at":5617,"dur":250},{"a":"ev11l","effect":"pop","at":5717,"dur":350},{"a":"ev12","effect":"pop","at":5756,"dur":350},{"a":"ev12c","effect":"draw","at":5906,"dur":250},{"a":"ev12l","effect":"pop","at":6006,"dur":350},{"a":"ann0","effect":"fade","at":6256,"dur":500}],"hold":2500,"fade":700,"gap":500}</script>
+<script>// thinkinfosec-visuals animation runtime, inlined into <name>.animated.html for every type except flow.
+// Data: JSON in a tv-anim data block: { steps:[{a,effect,at,dur}], hold, fade, gap }
+// Shapes opt in with data-a="<target>". Rendering is a pure function of time, so the GIF capture can seek.
+// API: window.flowAnim = { period, end, seek(ms), play(), pause() }, the same contract as the flow runtime.
+(() => {
+  const D = JSON.parse(document.getElementById('tv-anim').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.querySelector('.diagram svg');
+  const ease = p => 1 - Math.pow(1 - p, 3);
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const fmt = (el, v) => {
+    const [ip, fp] = v.toFixed(+(el.dataset.decimals || 0)).split('.');
+    const s = (el.dataset.sep ? ip.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : ip) + (fp != null ? '.' + fp : '');
+    return (el.dataset.prefix || '') + s + (el.dataset.suffix || '');
+  };
+  const colorOf = el => el.dataset.glow || el.getAttribute('stroke') || el.getAttribute('fill') || '#fff';
+
+  const byEl = new Map();
+  for (const s of D.steps) for (const el of svg.querySelectorAll(`[data-a="${CSS.escape(s.a)}"]`)) {
+    if (!byEl.has(el)) byEl.set(el, []);
+    byEl.get(el).push(s);
+  }
+  for (const [el, list] of byEl) {
+    const grows = list.some(s => s.effect === 'grow'), bottom = el.dataset.origin === 'bottom';
+    el.style.transformBox = 'fill-box';
+    el.style.transformOrigin = grows ? (bottom ? 'center bottom' : 'left center') : 'center';
+    if (list.some(s => s.effect === 'draw') && el.getTotalLength && !el.getAttribute('stroke-dasharray')) {
+      const L = el.getTotalLength(); el.dataset.len = L; el.style.strokeDasharray = `${L} ${L}`;
+      el.dataset.marker = el.getAttribute('marker-end') || '';
+    }
+    if (list.some(s => s.effect === 'travel') && el.getTotalLength) {
+      const dot = document.createElementNS(NS, 'circle');
+      dot.setAttribute('r', '3.6'); dot.setAttribute('fill', colorOf(el));
+      dot.style.filter = `drop-shadow(0 0 4px ${colorOf(el)})`;
+      el.parentNode.appendChild(dot); el._dot = dot;
+    }
+  }
+
+  const end = Math.max(0, ...D.steps.map(s => s.at + s.dur));
+  const period = end + D.hold + D.fade + D.gap;
+
+  function render(t) {
+    svg.style.opacity = String(1 - (t > end + D.hold ? clamp((t - end - D.hold) / D.fade) : 0));
+    for (const [el, list] of byEl) {
+      let opacity = 1, scale = 1, sx = 1, glow = 0;
+      for (const s of list) {
+        const raw = clamp((t - s.at) / s.dur), p = ease(raw), started = raw > 0;
+        if (s.effect === 'pop') { opacity *= started ? p : 0; scale *= 0.9 + 0.1 * p; }
+        else if (s.effect === 'fade') opacity *= started ? p : 0;
+        else if (s.effect === 'grow') { sx *= p; if (!started) opacity = 0; }
+        else if (s.effect === 'draw') {
+          if (el.dataset.len) {
+            el.style.strokeDashoffset = String(+el.dataset.len * (1 - p)); if (!started) opacity = 0;
+            // the arrowhead appears only once the line has reached it
+            if (el.dataset.marker) { if (raw >= 1) el.setAttribute('marker-end', el.dataset.marker); else el.removeAttribute('marker-end'); }
+          }
+          else opacity *= started ? p : 0;
+        }
+        else if (s.effect === 'count' && el.dataset.count != null) el.textContent = fmt(el, +el.dataset.count * p);
+        else if (s.effect === 'travel' && el._dot) {
+          const pt = el.getPointAtLength(el.getTotalLength() * p);
+          el._dot.style.display = started && raw < 1 ? '' : 'none';
+          el._dot.setAttribute('cx', pt.x); el._dot.setAttribute('cy', pt.y);
+        }
+        else if (s.effect === 'glow') glow = Math.max(glow, !started ? 0 : raw < 0.5 ? raw * 2 : Math.max(0.35, 1 - (raw - 0.5) * 1.3));
+      }
+      el.style.opacity = String(opacity);
+      el.style.transform = [sx !== 1 ? (el.dataset.origin === 'bottom' ? `scaleY(${sx})` : `scaleX(${sx})`) : '', scale !== 1 ? `scale(${scale})` : ''].join(' ').trim();
+      el.style.filter = glow > 0 ? `drop-shadow(0 0 ${(8 * glow).toFixed(1)}px ${colorOf(el)})` : '';
+    }
+  }
+
+  let raf = 0, t0 = null, playing = false;
+  const loop = now => { if (t0 == null) t0 = now; render((now - t0) % period); raf = requestAnimationFrame(loop); };
+  const api = {
+    period, end,
+    seek(ms) { cancelAnimationFrame(raf); render(((ms % period) + period) % period); },
+    play() { cancelAnimationFrame(raf); t0 = null; raf = requestAnimationFrame(loop); },
+    pause() { cancelAnimationFrame(raf); },
+  };
+  window.flowAnim = api;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { render(end); return; }
+  // Rest on the finished frame: a paused or never-observed embed (zoomed iframes can misreport visibility) must never sit blank.
+  if (/[?&]capture\b/.test(location.search)) { render(0); return; }
+  render(end);
+  new IntersectionObserver(es => { for (const e of es) {
+    if (e.isIntersecting && !playing) { playing = true; api.play(); }
+    else if (!e.isIntersecting && playing) { playing = false; api.pause(); render(end); }
+  } }, { threshold: 0 }).observe(svg);
+  svg.addEventListener('click', () => { playing = !playing; playing ? api.play() : api.pause(); });
+})();
+</script>
+</body></html>

@@ -1,0 +1,42 @@
+{
+  "type": "stats",
+  "title": "The late-2026 ANZ wave in five verified numbers",
+  "subtitle": "Unique disclosures from 1 November to 21 December 2026 alongside agency baselines, showing both volume and supply-chain concentration.",
+  "eyebrow": "ThinkInfoSec · Dataset & Agency Baselines",
+  "caption": "249, 64% and 5.4x come from this briefing's deduplicated register (1 Nov–21 Dec 2026). Agency figures as published by ASD and NCSC NZ.",
+  "alt": "Five stat cards: 249 unique AU and NZ incidents, 64% linked to third-party or supply-chain vectors, 5.4x jump from November to December, 1,694 NCSC NZ Q3 incidents, and 82,000+ ASD annual reports.",
+  "theme": "light",
+  "browser": "chrome",
+  "cards": [
+    {
+      "value": "249",
+      "label": "unique ANZ disclosures (1 Nov–21 Dec)",
+      "source": "Deduplicated register: 178 AU, 54 NZ, 17 AU+NZ",
+      "tone": "magenta"
+    },
+    {
+      "value": "64%",
+      "label": "third-party or supply-chain vector",
+      "source": "159 of 249 entries in Nov–Dec 2026 register",
+      "tone": "magenta"
+    },
+    {
+      "value": "5.4×",
+      "label": "more disclosures in Dec vs Nov",
+      "source": "210 (1–21 Dec) vs 39 (full Nov) in register",
+      "tone": "neutral"
+    },
+    {
+      "value": "1,694",
+      "label": "NCSC NZ incidents in Q3 2026",
+      "source": "NCSC NZ Q3 Insights (+50% QoQ; 179 sig.)",
+      "tone": "teal"
+    },
+    {
+      "value": "82,000+",
+      "label": "Australian cybercrime reports",
+      "source": "ASD Annual Cyber Threat Report 2025–26",
+      "tone": "teal"
+    }
+  ]
+}

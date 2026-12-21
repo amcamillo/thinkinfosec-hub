@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four orders of magnitude across ANZ breaches</title>
+<style>
+:root { --tis-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.tx-tag    { font: 700 9.5px var(--tis-font); letter-spacing: 1.3px; text-transform: uppercase; }
+.tx-title  { font: 700 15px var(--tis-font); letter-spacing: -.1px; }
+.tx-sub    { font: 400 11.5px var(--tis-font); }
+.tx-label  { font: 600 11px var(--tis-font); }
+.tx-glabel { font: 800 10.5px var(--tis-font); letter-spacing: 1.8px; text-transform: uppercase; }
+.tx-gnote  { font: 400 11px var(--tis-font); }
+.tx-pill   { font: 600 11px var(--tis-font); }
+.tx-gate   { font: 700 11px var(--tis-font); }
+.tx-note   { font: 500 11px var(--tis-font); font-style: italic; }
+.tx-axis   { font: 600 10px var(--tis-font); letter-spacing: 1px; text-transform: uppercase; }
+.tx-lane   { font: 800 10.5px var(--tis-font); letter-spacing: 1.8px; text-transform: uppercase; }
+.tx-stat   { font: 900 34px var(--tis-font); letter-spacing: -1px; }
+.tx-step   { font: 500 12px var(--tis-font); }
+.tx-src    { font: italic 400 10.5px var(--tis-font); }
+
+:root {
+  --tis-magenta: #c2185b; --tis-teal: #00838f; --tis-navy: #0f172a;
+  --tis-ink: #0f172a; --tis-mute: #475569; --tis-line: rgba(15,23,42,.12);
+  --tis-glass: rgba(255,255,255,.94); --tis-glass-2: rgba(255,255,255,.98);
+}
+* { box-sizing: border-box; }
+html, body { background: #f8fafc; }
+body { margin: 0; overflow-x: hidden; font-family: var(--tis-font); color: var(--tis-ink); }
+.stage { position: relative; overflow: hidden; background: #f1f5f9; min-height: 100vh; }
+.stage .zone { position: absolute; inset: 0; }
+.stage .zone-magenta { background: linear-gradient(77deg, rgba(194,24,91,0.06) 0%, rgba(194,24,91,0.02) 40%, transparent 80%); }
+.stage .zone-teal { background: linear-gradient(57deg, transparent 20%, rgba(0,131,143,0.03) 60%, rgba(0,131,143,0.08) 100%); }
+.stage .wash  { background: rgba(255,255,255,.4); }
+.stage .grain { background-image: radial-gradient(rgba(15,23,42,.15) .5px, transparent .5px); background-size: 6px 6px; opacity: .15; }
+.wrap { position: relative; z-index: 1; padding: 44px 16px; display: flex; justify-content: center; }
+.panel { background: var(--tis-glass-2); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  border: 1px solid var(--tis-line); border-radius: 18px; padding: 28px 30px 24px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--tis-mute); margin: 0 0 10px; font-weight: 700; }
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #00838f; }
+h1 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 900; letter-spacing: -.5px; margin: 0 0 8px; color: #0f172a; text-wrap: balance; }
+.subtitle { color: #334155; font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.5; font-weight: 500; margin: 0 0 22px; max-width: 72ch; text-wrap: pretty; }
+.caption { color: var(--tis-mute); font-size: .85rem; line-height: 1.55; margin: 14px 0 0; max-width: 90ch; }
+.diagram { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
+.diagram svg { display: block; width: 100%; height: auto; min-width: 760px; margin: 0 auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--tis-line); font-size: 12px; color: var(--tis-mute); }
+.legend span { display: inline-flex; align-items: center; gap: 9px; }
+.legend svg { flex: none; }
+/* diagram primitives */
+.n-box   { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.03)); }
+.ghost .n-box { fill: rgba(248,250,252,.7); stroke: #94a3b8; stroke-dasharray: 5 4; }
+.tx-title { fill: #0f172a; }
+.tx-sub   { fill: #475569; }
+.tx-gnote { fill: #64748b; }
+.tx-note  { fill: #64748b; }
+.tx-label { fill: #0f172a; }
+.g-box    { fill: rgba(241,245,249,.6); stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 6 4; }
+.port     { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; }
+
+.panel { max-width: 975px; }
+.diagram svg { min-width: 760px; }
+</style><style>
+.stage { background: #f6f8fc; min-height: 0; }
+.stage .zone-magenta { background: linear-gradient(77deg, rgba(255,45,120,.62) 0%, rgba(255,45,120,.34) 10%, rgba(255,45,120,.14) 22%, rgba(255,45,120,.04) 34%, rgba(255,45,120,0) 46%); }
+.stage .zone-teal { background: linear-gradient(57deg, rgba(0,191,207,0) 54%, rgba(0,191,207,.04) 66%, rgba(0,191,207,.14) 78%, rgba(0,191,207,.34) 90%, rgba(0,191,207,.62) 100%); }
+.stage .wash { background: rgba(255,255,255,.12); }
+.wrap { padding: 44px 40px; }
+.panel { background: #ffffff; box-shadow: 0 12px 36px rgba(15,23,42,.10); }
+</style></head>
+<body><div class="stage"><div class="zone zone-magenta"></div><div class="zone zone-teal"></div><div class="zone wash"></div><div class="zone grain"></div>
+<main class="wrap"><section class="panel">
+<p class="eyebrow">ThinkInfoSec · Confirmed Record Counts</p>
+<h1>Four orders of magnitude across ANZ breaches</h1>
+<p class="subtitle">Confirmed people or record counts disclosed between 1 November and 21 December 2026, plotted on a log scale so smaller public-sector breaches stay visible.</p>
+<figure class="diagram" style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 913 665" width="913" style="max-width:913px" role="img" aria-label="Log-scale horizontal bar chart comparing confirmed ANZ breach counts from 832 at the NZ Office of the Ombudsman up to 14 million at Woolworths Group."><defs></defs>
+<path data-a="axis" d="M113.9,28 L113.9,614" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+<text data-a="axis" class="tx-axis" x="113.9" y="634" text-anchor="middle" fill="#64748b">100</text>
+<path data-a="axis" d="M222.7,28 L222.7,614" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+<text data-a="axis" class="tx-axis" x="222.7" y="634" text-anchor="middle" fill="#64748b">1k</text>
+<path data-a="axis" d="M331.5,28 L331.5,614" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+<text data-a="axis" class="tx-axis" x="331.5" y="634" text-anchor="middle" fill="#64748b">10k</text>
+<path data-a="axis" d="M440.3,28 L440.3,614" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+<text data-a="axis" class="tx-axis" x="440.3" y="634" text-anchor="middle" fill="#64748b">100k</text>
+<path data-a="axis" d="M549.2,28 L549.2,614" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+<text data-a="axis" class="tx-axis" x="549.2" y="634" text-anchor="middle" fill="#64748b">1M</text>
+<path data-a="axis" d="M658,28 L658,614" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+<text data-a="axis" class="tx-axis" x="658" y="634" text-anchor="middle" fill="#64748b">10M</text>
+<path data-a="axis" d="M113.9,614 L673.9,614" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<text data-a="lbl0" class="tx-title" x="95.9" y="52" text-anchor="end" fill="#c2185b">~14M</text>
+<rect data-a="bar0" data-id="bar0" data-glow="#e91e63" x="113.9" y="36" width="560" height="22" rx="6" fill="#c2185b"/>
+<text data-a="lbl0" class="tx-label" x="683.9" y="47" fill="#0f172a">Woolworths Group (AU &amp; NZ)</text>
+<text data-a="lbl0" class="tx-src" x="683.9" y="61" fill="#475569">Woolworths notice, 4 Dec 2026 (ABC/SBS)</text>
+<text data-a="lbl1" class="tx-title" x="95.9" y="110" text-anchor="end" fill="#c2185b">5M+ cust.</text>
+<rect data-a="bar1" data-id="bar1" data-glow="#e91e63" x="113.9" y="94" width="511.3" height="22" rx="6" fill="#c2185b"/>
+<text data-a="lbl1" class="tx-label" x="635.2" y="105" fill="#0f172a">Australia Post (AU, +~335k staff)</text>
+<text data-a="lbl1" class="tx-src" x="635.2" y="119" fill="#475569">Australia Post notice, 8 Dec 2026</text>
+<text data-a="lbl2" class="tx-title" x="95.9" y="168" text-anchor="end" fill="#c2185b">~550k</text>
+<rect data-a="bar2" data-id="bar2" data-glow="#e91e63" x="113.9" y="152" width="407" height="22" rx="6" fill="#c2185b"/>
+<text data-a="lbl2" class="tx-label" x="530.9" y="163" fill="#0f172a">Corrective Services NSW (Just Connect)</text>
+<text data-a="lbl2" class="tx-src" x="530.9" y="177" fill="#475569">NSW Govt statement, 15–16 Dec 2026</text>
+<text data-a="lbl3" class="tx-title" x="95.9" y="226" text-anchor="end" fill="#334155">500k</text>
+<rect data-a="bar3" data-id="bar3" data-glow="#64748b" x="113.9" y="210" width="402.5" height="22" rx="6" fill="#334155"/>
+<text data-a="lbl3" class="tx-label" x="526.4" y="221" fill="#0f172a">Flight Centre Travel Group (AU &amp; NZ)</text>
+<text data-a="lbl3" class="tx-src" x="526.4" y="235" fill="#475569">Flight Centre notice, 26 Nov 2026</text>
+<text data-a="lbl4" class="tx-title" x="95.9" y="284" text-anchor="end" fill="#334155">~350k+</text>
+<rect data-a="bar4" data-id="bar4" data-glow="#64748b" x="113.9" y="268" width="385.7" height="22" rx="6" fill="#334155"/>
+<text data-a="lbl4" class="tx-label" x="509.5" y="279" fill="#0f172a">ANMF WA branch member warning (AU)</text>
+<text data-a="lbl4" class="tx-src" x="509.5" y="293" fill="#475569">ANMF notice, 17 Dec 2026</text>
+<text data-a="lbl5" class="tx-title" x="95.9" y="342" text-anchor="end" fill="#00838f">~238k</text>
+<rect data-a="bar5" data-id="bar5" data-glow="#00acc1" x="113.9" y="326" width="367.4" height="22" rx="6" fill="#00838f"/>
+<text data-a="lbl5" class="tx-label" x="491.3" y="337" fill="#0f172a">Easy Crypto legacy system (NZ)</text>
+<text data-a="lbl5" class="tx-src" x="491.3" y="351" fill="#475569">Easy Crypto notice, Dec 2026</text>
+<text data-a="lbl6" class="tx-title" x="95.9" y="400" text-anchor="end" fill="#334155">~70k</text>
+<rect data-a="bar6" data-id="bar6" data-glow="#64748b" x="113.9" y="384" width="309.6" height="22" rx="6" fill="#334155"/>
+<text data-a="lbl6" class="tx-label" x="433.5" y="395" fill="#0f172a">Bunnings / Wesfarmers (AU &amp; NZ)</text>
+<text data-a="lbl6" class="tx-src" x="433.5" y="409" fill="#475569">Wesfarmers ASX notice, 10 Dec 2026</text>
+<text data-a="lbl7" class="tx-title" x="95.9" y="458" text-anchor="end" fill="#00838f">~30k</text>
+<rect data-a="bar7" data-id="bar7" data-glow="#00acc1" x="113.9" y="442" width="269.6" height="22" rx="6" fill="#00838f"/>
+<text data-a="lbl7" class="tx-label" x="393.4" y="453" fill="#0f172a">Noel Leeming (NZ)</text>
+<text data-a="lbl7" class="tx-src" x="393.4" y="467" fill="#475569">Noel Leeming notice, 30 Nov 2026</text>
+<text data-a="lbl8" class="tx-title" x="95.9" y="516" text-anchor="end" fill="#334155">~10k</text>
+<rect data-a="bar8" data-id="bar8" data-glow="#64748b" x="113.9" y="500" width="217.6" height="22" rx="6" fill="#334155"/>
+<text data-a="lbl8" class="tx-label" x="341.5" y="511" fill="#0f172a">Crown Resorts (Crown Rewards, AU)</text>
+<text data-a="lbl8" class="tx-src" x="341.5" y="525" fill="#475569">Crown Resorts notice, 3 Dec 2026</text>
+<text data-a="lbl9" class="tx-title" x="95.9" y="574" text-anchor="end" fill="#00838f">832</text>
+<rect data-a="bar9" data-id="bar9" data-glow="#00acc1" x="113.9" y="558" width="100.1" height="22" rx="6" fill="#00838f"/>
+<text data-a="lbl9" class="tx-label" x="224" y="569" fill="#0f172a">Office of the Ombudsman (NZ)</text>
+<text data-a="lbl9" class="tx-src" x="224" y="583" fill="#475569">Chief Ombudsman notice, Dec 2026</text></svg></figure>
+
+<p class="caption">Log scale. Only organisation- or agency-confirmed figures are plotted; attacker-only claims (such as HEB Construction or unconfirmed Monash IVF totals) are excluded. Global DoorDash HIBP counts are excluded so the chart stays ANZ-scoped.</p>
+</section></main></div></body></html>
