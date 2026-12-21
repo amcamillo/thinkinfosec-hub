@@ -1,7 +1,7 @@
 /* Defence in depth vs what agentic offensive frameworks were observed doing.
  * Attack stages: activity as published by the FBI (FLASH-20261113-001), Unit 42, Microsoft, Google GTIG, Gambit Security and CrowdStrike.
  * Stage names, the layer-to-stage coverage and the platform mapping are ThinkInfoSec synthesis (my read), product scope checked
- * against CyberDoc in December 2026. ANZ examples share the condition; none was attributed to an agentic framework by the victim.
+ * against official vendor documentation in December 2026. ANZ examples share the condition; none was attributed to an agentic framework by the victim.
  */
 (() => {
   'use strict';
