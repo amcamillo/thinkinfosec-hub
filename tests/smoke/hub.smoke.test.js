@@ -28,8 +28,8 @@ before(async () => {
 after(async () => { await browser.close(); server.close(); });
 
 async function feeds(context, mode) {
-  await context.unroute('https://thinkinfosec.github.io/Signal/*').catch(() => {});
-  await context.route('https://thinkinfosec.github.io/Signal/*', route => {
+  await context.unroute('https://signal.acrmai.org/*').catch(() => {});
+  await context.route('https://signal.acrmai.org/*', route => {
     if (route.request().resourceType() === 'document') return route.fulfill({ body: '<!doctype html><title>Signal</title><p>Signal stub</p>', contentType: 'text/html' });
     if (mode === 'down') return route.abort();
     if (mode === 'empty') return route.fulfill({ body: '{}', contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' } });
@@ -278,7 +278,7 @@ test('masthead shows the logo, LinkedIn and Enter Signal; favicon is served', as
   const { page, context } = await open('#front');
   await page.waitForFunction(() => { const i = document.querySelector('.brand-badge'); return i && i.complete && i.naturalWidth > 0; });
   assert.equal(await page.locator('.masthead a[href="https://www.linkedin.com/in/amcamillo/"]').count(), 1);
-  assert.equal(await page.getAttribute('#enterSignal', 'href'), 'https://thinkinfosec.github.io/Signal/');
+  assert.equal(await page.getAttribute('#enterSignal', 'href'), 'https://signal.acrmai.org/');
   const fav = await page.request.get(new URL('assets/brand/favicon-32.png', base).href);
   assert.equal(fav.status(), 200);
   assert.equal(await page.getAttribute('link[rel="icon"]', 'href'), 'assets/brand/favicon-32.png');
@@ -301,7 +301,7 @@ test('Enter Signal crossfades to the full-screen stage and Back returns', async 
   assert.equal(await page.isHidden('#signalStage'), true);
   await page.click('#enterSignal');
   await page.waitForSelector('#signalStage.on');
-  assert.equal(await page.getAttribute('#signalStage iframe', 'src'), 'https://thinkinfosec.github.io/Signal/');
+  assert.equal(await page.getAttribute('#signalStage iframe', 'src'), 'https://signal.acrmai.org/');
   assert.equal(await page.evaluate(() => document.getElementById('main').inert), true);
   await page.waitForFunction(() => document.activeElement && document.activeElement.id === 'stageBack');
   await page.click('#stageBack');
@@ -323,7 +323,7 @@ test('load screen covers the hub until feeds render, then is removed', async () 
   const context = await browser.newContext();
   let release;
   const gate = new Promise(r => { release = r; });
-  await context.route('https://thinkinfosec.github.io/Signal/*', async r => { await gate; return r.fulfill({ body: '{}', contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' } }); });
+  await context.route('https://signal.acrmai.org/*', async r => { await gate; return r.fulfill({ body: '{}', contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' } }); });
   const page = await context.newPage();
   await page.goto(base + '#front');
   await page.waitForTimeout(300);

@@ -21,7 +21,7 @@ function rig() {
     doc: { body: el('body', log), fullscreenElement: null },
     stage, frame: el('frame', log), link: el('link', log), back: el('back', log),
     hub: [el('main', log), el('masthead', log)],
-    src: 'https://thinkinfosec.github.io/Signal/', reduce: false,
+    src: 'https://signal.acrmai.org/', reduce: false,
     wait: fn => queue.push(fn), next: fn => fn()
   };
   const flush = () => { while (queue.length) queue.shift()(); };
@@ -88,7 +88,7 @@ test('exits fullscreen on hide when the stage is fullscreen', () => {
 test('init leaves the plain link alone where ancestorOrigins is missing (Signal would refuse the frame)', () => {
   const { init } = require('../../assets/hub/stage.js');
   let wired = false;
-  const node = { addEventListener() { wired = true; }, querySelector: () => ({}), href: 'https://thinkinfosec.github.io/Signal/' };
+  const node = { addEventListener() { wired = true; }, querySelector: () => ({}), href: 'https://signal.acrmai.org/' };
   const doc = { getElementById: () => node, querySelector: () => null, addEventListener() { wired = true; } };
   const win = { location: {}, matchMedia: () => ({ matches: false }) };
   assert.equal(init(doc, win), null);

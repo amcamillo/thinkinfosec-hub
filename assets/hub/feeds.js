@@ -1,5 +1,5 @@
 (function (root) {
-  const BASE = 'https://thinkinfosec.github.io/Signal/';
+  const BASE = 'https://signal.acrmai.org/';
   async function load(name) {
     const key = 'hub-feed:' + name;
     try {
