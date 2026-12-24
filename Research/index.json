@@ -3,6 +3,189 @@
   "generated_from": "Research/*/meta.json",
   "items": [
     {
+      "id": "research-falcon-api-mcp",
+      "slug": "falcon-api-mcp",
+      "url": "https://amcamillo.github.io/thinkinfosec-hub/Research/falcon-api-mcp/",
+      "title": "Future proofing your Cyber Security Operations Program",
+      "headline": "Future proofing your Cyber Security Operations Program: three ways into Falcon and the trade-off to settle first",
+      "summary": "Why 2027 is the year to automate outcomes, and how to pick between the API, the self-hosted MCP and the hosted MCP before you wire up an agent.",
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "author": "Andre Camillo",
+      "cover": "https://amcamillo.github.io/thinkinfosec-hub/Research/falcon-api-mcp/cover.webp",
+      "reading_minutes": 18,
+      "pillar": "technology",
+      "people": [
+        "thought-leadership"
+      ],
+      "processes": [
+        "govern-assure",
+        "architect-zt",
+        "build-demo"
+      ],
+      "tech": [
+        62,
+        61,
+        54,
+        38
+      ],
+      "themes": [
+        "securing-ai",
+        "identity-access",
+        "strategy-outlook"
+      ],
+      "frameworks": [
+        "owasp-agentic",
+        "essential-eight",
+        "nz-ncsc-critical-controls"
+      ],
+      "regions": [
+        "au",
+        "nz",
+        "global"
+      ],
+      "tags": [
+        "mcp",
+        "falcon-mcp",
+        "crowdstrike-mcp",
+        "falcon-api",
+        "oauth2",
+        "api-clients",
+        "least-privilege",
+        "agentic-soc",
+        "detection-as-code",
+        "next-gen-siem",
+        "automation"
+      ],
+      "vendors": [
+        "crowdstrike",
+        "anthropic",
+        "secureauth",
+        "classmethod"
+      ],
+      "caveats": {
+        "ai_assisted": true,
+        "not_legal_advice": true
+      },
+      "sources": [
+        {
+          "url": "https://developer.crowdstrike.com/llms-full.txt",
+          "host": "developer.crowdstrike.com",
+          "text": "CrowdStrike's developer documentation"
+        },
+        {
+          "url": "https://modelcontextprotocol.io/",
+          "host": "modelcontextprotocol.io",
+          "text": "Model Context Protocol"
+        },
+        {
+          "url": "https://developer.crowdstrike.com/",
+          "host": "developer.crowdstrike.com",
+          "text": "CrowdStrike's Developer Center"
+        },
+        {
+          "url": "https://developer.crowdstrike.com/api-reference/falcon-query-language/",
+          "host": "developer.crowdstrike.com",
+          "text": "Falcon Query Language"
+        },
+        {
+          "url": "https://developer.crowdstrike.com/sdks/overview/",
+          "host": "developer.crowdstrike.com",
+          "text": "SDK overview"
+        },
+        {
+          "url": "https://developer.crowdstrike.com/api-reference/collections/correlation-rules/",
+          "host": "developer.crowdstrike.com",
+          "text": "Correlation Rules collection"
+        },
+        {
+          "url": "https://developer.crowdstrike.com/api-reference/collections/api-clients/",
+          "host": "developer.crowdstrike.com",
+          "text": "API Clients collection"
+        },
+        {
+          "url": "https://developer.crowdstrike.com/foundry/understanding-foundry/",
+          "host": "developer.crowdstrike.com",
+          "text": "Foundry"
+        },
+        {
+          "url": "https://developer.crowdstrike.com/falcon-mcp/getting-started/credentials/",
+          "host": "developer.crowdstrike.com",
+          "text": "falcon-mcp credentials guide"
+        },
+        {
+          "url": "https://www.crowdstrike.com/en-us/blog/investigate-ai-threats-falcon-guardian-crowdstrike-mcp/",
+          "host": "crowdstrike.com",
+          "text": "CrowdStrike's blog"
+        },
+        {
+          "url": "https://docs.secureauth.com/ai/resources/crowdstrike/",
+          "host": "docs.secureauth.com",
+          "text": "SecureAuth's integration docs"
+        },
+        {
+          "url": "https://developer.crowdstrike.com/falcon-mcp/getting-started/configuration/",
+          "host": "developer.crowdstrike.com",
+          "text": "configuration guide"
+        },
+        {
+          "url": "https://github.com/CrowdStrike/crowdstrike-mcp-skills",
+          "host": "github.com",
+          "text": "CrowdStrike MCP Skills"
+        },
+        {
+          "url": "https://developer.crowdstrike.com/falcon-mcp/modules/overview/",
+          "host": "developer.crowdstrike.com",
+          "text": "Developer Center's words"
+        },
+        {
+          "url": "https://developer.crowdstrike.com/falcon-mcp/overview/",
+          "host": "developer.crowdstrike.com",
+          "text": "Developer Center banner"
+        },
+        {
+          "url": "https://developer.crowdstrike.com/falcon-mcp/changelog/",
+          "host": "developer.crowdstrike.com",
+          "text": "changelog"
+        },
+        {
+          "url": "https://github.com/CrowdStrike/falcon-mcp",
+          "host": "github.com",
+          "text": "README"
+        },
+        {
+          "url": "https://developer.crowdstrike.com/falcon-mcp/modules/rtr/",
+          "host": "developer.crowdstrike.com",
+          "text": "Real Time Response (RTR) module"
+        },
+        {
+          "url": "https://dev.classmethod.jp/articles/202611-crowdstrike-mcp-claude-code/",
+          "host": "dev.classmethod.jp",
+          "text": "hands-on write-up from Classmethod"
+        },
+        {
+          "url": "https://www.ncsc.govt.nz/protect-your-organisation/principle-of-least-privilege/",
+          "host": "ncsc.govt.nz",
+          "text": "NZ's NCSC"
+        },
+        {
+          "url": "https://www.cyber.gov.au/business-government/asds-cyber-security-frameworks/essential-eight/essential-eight-maturity-model",
+          "host": "cyber.gov.au",
+          "text": "ASD's Essential Eight"
+        },
+        {
+          "url": "https://owasp.org/www-project-mcp-top-10/",
+          "host": "owasp.org",
+          "text": "OWASP MCP Top 10"
+        },
+        {
+          "url": "https://www.linkedin.com/in/amcamillo",
+          "host": "linkedin.com",
+          "text": "linkedin.com/in/amcamillo"
+        }
+      ]
+    },
+    {
       "id": "research-anz-reckoning",
       "slug": "anz-reckoning",
       "url": "https://amcamillo.github.io/thinkinfosec-hub/Research/anz-reckoning/",

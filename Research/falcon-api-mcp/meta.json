@@ -1,0 +1,21 @@
+{
+  "$schema": "../../catalog/research.schema.json",
+  "id": "research-falcon-api-mcp",
+  "slug": "falcon-api-mcp",
+  "cover": "cover.webp",
+  "title": "Future proofing your Cyber Security Operations Program",
+  "headline": "Future proofing your Cyber Security Operations Program: three ways into Falcon and the trade-off to settle first",
+  "summary": "Why 2027 is the year to automate outcomes, and how to pick between the API, the self-hosted MCP and the hosted MCP before you wire up an agent.",
+  "published": "2026-12-24",
+  "author": "Andre Camillo",
+  "pillar": "technology",
+  "people": ["thought-leadership"],
+  "processes": ["govern-assure", "architect-zt", "build-demo"],
+  "tech": [62, 61, 54, 38],
+  "themes": ["securing-ai", "identity-access", "strategy-outlook"],
+  "frameworks": ["owasp-agentic", "essential-eight", "nz-ncsc-critical-controls"],
+  "regions": ["au", "nz", "global"],
+  "tags": ["mcp", "falcon-mcp", "crowdstrike-mcp", "falcon-api", "oauth2", "api-clients", "least-privilege", "agentic-soc", "detection-as-code", "next-gen-siem", "automation"],
+  "vendors": ["crowdstrike", "anthropic", "secureauth", "classmethod"],
+  "caveats": { "ai_assisted": true, "not_legal_advice": true }
+}

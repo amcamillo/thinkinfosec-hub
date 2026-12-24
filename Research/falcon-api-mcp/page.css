@@ -1,0 +1,26 @@
+/* falcon-api-mcp page-local styles. Shell styles come from assets/research.css. */
+.article .tbl-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--glass-bd); border-radius: 12px; }
+.article table.cmp { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 640px; }
+.article table.cmp th, .article table.cmp td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--glass-bd); color: var(--ink); }
+.article table.cmp thead th { font: 700 .72rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--acc-ink); background: color-mix(in srgb, var(--acc) 8%, transparent); }
+.article table.cmp tbody th { font: 700 .86rem var(--serif-light); text-transform: none; letter-spacing: 0; white-space: nowrap; }
+.article table.cmp tr:last-child td, .article table.cmp tr:last-child th { border-bottom: 0; }
+.article table.cmp tr.mine th, .article table.cmp tr.mine td { background: color-mix(in srgb, var(--mag) 7%, transparent); }
+.article pre { background: #12244A; color: #FFFFFF; padding: 14px 16px; border-radius: 12px; overflow-x: auto; font: .84rem/1.55 var(--mono); margin: 14px 0; }
+.article pre code { background: none; color: inherit; padding: 0; }
+.article .ph { border: 2px dashed color-mix(in srgb, var(--mag) 55%, transparent); border-radius: 14px; padding: 18px 20px; margin: 20px 0; color: var(--muted); font-size: .9rem; }
+.article .ph b { display: block; font: 700 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mag-ink); margin-bottom: 4px; }
+.article .analogy { border-left: 3px solid var(--mag); padding: 4px 0 4px 16px; margin: 16px 0; }
+.article .who { margin: 18px 0; }
+.article .who [role="tablist"] { display: inline-flex; gap: 6px; padding: 4px; border: 1px solid var(--glass-bd); border-radius: 999px; }
+.article .who button { font: 700 .8rem var(--mono); letter-spacing: .04em; padding: 8px 16px; border-radius: 999px; border: 0; cursor: pointer; background: transparent; color: var(--ink); }
+.article .who button[aria-selected="true"] { background: #12244A; color: #FFFFFF; }
+:root[data-theme="dark"] .article .who button[aria-selected="true"] { background: #FFFFFF; color: #12244A; }
+.article .who .panel-w { margin-top: 14px; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--glass-bd); background: color-mix(in srgb, var(--ink) 3%, transparent); }
+.article .who .panel-w[hidden] { display: none; }
+.article .who .panel-w h3 { margin-top: 0; }
+.article .quote-ja { font-size: .9rem; color: var(--muted); }
+
+/* square motion cards */
+.fig.sq { max-width: 560px; margin-left: auto; margin-right: auto; }
+.fig.sq video { background: #f4f2fa; }
