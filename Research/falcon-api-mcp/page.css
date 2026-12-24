@@ -24,3 +24,6 @@
 /* square motion cards */
 .fig.sq { max-width: 560px; margin-left: auto; margin-right: auto; }
 .fig.sq video { background: #f4f2fa; }
+
+/* three key figures */
+@media (min-width: 801px) { .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
