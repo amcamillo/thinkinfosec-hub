@@ -1013,6 +1013,31 @@
       "description": "Agentic attack frameworks met a historic third-party SaaS cascade across Australia and New Zealand. What actually hit, what it means, where to put controls, and a verified register of 249 disclosures.",
       "date": "2026-12-21",
       "thumb": "Research/anz-reckoning/cover.webp"
+    },
+    {
+      "id": "research-falcon-api-mcp",
+      "title": "Future proofing your Cyber Security Operations Program",
+      "kind": "research",
+      "origin": "hub",
+      "pillar": "technology",
+      "people": [
+        "thought-leadership"
+      ],
+      "processes": [
+        "govern-assure",
+        "architect-zt",
+        "build-demo"
+      ],
+      "tech": [
+        62,
+        61,
+        54,
+        38
+      ],
+      "link": "Research/falcon-api-mcp/",
+      "description": "Why 2027 is the year to automate outcomes, and how to pick between the API, the self-hosted MCP and the hosted MCP before you wire up an agent.",
+      "date": "2026-12-24",
+      "thumb": "Research/falcon-api-mcp/cover.webp"
     }
   ]
 }

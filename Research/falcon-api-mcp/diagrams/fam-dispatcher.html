@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On the hosted server one tool runs every action, so the role is the line</title>
+<style>
+:root { --tis-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.tx-tag    { font: 700 9.5px var(--tis-font); letter-spacing: 1.3px; text-transform: uppercase; }
+.tx-title  { font: 700 15px var(--tis-font); letter-spacing: -.1px; }
+.tx-sub    { font: 400 11.5px var(--tis-font); }
+.tx-label  { font: 600 11px var(--tis-font); }
+.tx-glabel { font: 800 10.5px var(--tis-font); letter-spacing: 1.8px; text-transform: uppercase; }
+.tx-gnote  { font: 400 11px var(--tis-font); }
+.tx-pill   { font: 600 11px var(--tis-font); }
+.tx-gate   { font: 700 11px var(--tis-font); }
+.tx-note   { font: 500 11px var(--tis-font); font-style: italic; }
+.tx-axis   { font: 600 10px var(--tis-font); letter-spacing: 1px; text-transform: uppercase; }
+.tx-lane   { font: 800 10.5px var(--tis-font); letter-spacing: 1.8px; text-transform: uppercase; }
+.tx-stat   { font: 900 34px var(--tis-font); letter-spacing: -1px; }
+.tx-step   { font: 500 12px var(--tis-font); }
+.tx-src    { font: italic 400 10.5px var(--tis-font); }
+
+:root {
+  --tis-magenta: #c2185b; --tis-teal: #00838f; --tis-navy: #0f172a;
+  --tis-ink: #0f172a; --tis-mute: #475569; --tis-line: rgba(15,23,42,.12);
+  --tis-glass: rgba(255,255,255,.94); --tis-glass-2: rgba(255,255,255,.98);
+}
+* { box-sizing: border-box; }
+html, body { background: #f8fafc; }
+body { margin: 0; overflow-x: hidden; font-family: var(--tis-font); color: var(--tis-ink); }
+.stage { position: relative; overflow: hidden; background: #f1f5f9; min-height: 100vh; }
+.stage .zone { position: absolute; inset: 0; }
+.stage .zone-magenta { background: linear-gradient(77deg, rgba(194,24,91,0.06) 0%, rgba(194,24,91,0.02) 40%, transparent 80%); }
+.stage .zone-teal { background: linear-gradient(57deg, transparent 20%, rgba(0,131,143,0.03) 60%, rgba(0,131,143,0.08) 100%); }
+.stage .wash  { background: rgba(255,255,255,.4); }
+.stage .grain { background-image: radial-gradient(rgba(15,23,42,.15) .5px, transparent .5px); background-size: 6px 6px; opacity: .15; }
+.wrap { position: relative; z-index: 1; padding: 44px 16px; display: flex; justify-content: center; }
+.panel { background: var(--tis-glass-2); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  border: 1px solid var(--tis-line); border-radius: 18px; padding: 28px 30px 24px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
+.eyebrow { display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--tis-mute); margin: 0 0 10px; font-weight: 700; }
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #00838f; }
+h1 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 900; letter-spacing: -.5px; margin: 0 0 8px; color: #0f172a; text-wrap: balance; }
+.subtitle { color: #334155; font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.5; font-weight: 500; margin: 0 0 22px; max-width: 72ch; text-wrap: pretty; }
+.caption { color: var(--tis-mute); font-size: .85rem; line-height: 1.55; margin: 14px 0 0; max-width: 90ch; }
+.diagram { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
+.diagram svg { display: block; width: 100%; height: auto; min-width: 760px; margin: 0 auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--tis-line); font-size: 12px; color: var(--tis-mute); }
+.legend span { display: inline-flex; align-items: center; gap: 9px; }
+.legend svg { flex: none; }
+/* diagram primitives */
+.n-box   { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.03)); }
+.ghost .n-box { fill: rgba(248,250,252,.7); stroke: #94a3b8; stroke-dasharray: 5 4; }
+.tx-title { fill: #0f172a; }
+.tx-sub   { fill: #475569; }
+.tx-gnote { fill: #64748b; }
+.tx-note  { fill: #64748b; }
+.tx-label { fill: #0f172a; }
+.g-box    { fill: rgba(241,245,249,.6); stroke: #cbd5e1; stroke-width: 1.2; stroke-dasharray: 6 4; }
+.port     { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.3; }
+
+.panel { max-width: 919px; }
+.diagram svg { min-width: 760px; }
+</style><style>
+.stage { background: #f6f8fc; min-height: 0; }
+.stage .zone-magenta { background: linear-gradient(77deg, rgba(255,45,120,.62) 0%, rgba(255,45,120,.34) 10%, rgba(255,45,120,.14) 22%, rgba(255,45,120,.04) 34%, rgba(255,45,120,0) 46%); }
+.stage .zone-teal { background: linear-gradient(57deg, rgba(0,191,207,0) 54%, rgba(0,191,207,.04) 66%, rgba(0,191,207,.14) 78%, rgba(0,191,207,.34) 90%, rgba(0,191,207,.62) 100%); }
+.stage .wash { background: rgba(255,255,255,.12); }
+.wrap { padding: 44px 40px; }
+.panel { background: #ffffff; box-shadow: 0 12px 36px rgba(15,23,42,.10); }
+</style></head>
+<body><div class="stage"><div class="zone zone-magenta"></div><div class="zone zone-teal"></div><div class="zone wash"></div><div class="zone grain"></div>
+<main class="wrap"><section class="panel">
+<p class="eyebrow">ThinkInfoSec · Future-proofing SecOps</p>
+<h1>On the hosted server one tool runs every action, so the role is the line</h1>
+<p class="subtitle">Follow a request from the AI client to Falcon. Each step quotes CrowdStrike or a third party that tested it, and says which.</p>
+<figure class="diagram" style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 -28 857 572" width="857" style="max-width:857px" role="img" aria-label="On the hosted server one tool runs every action, so the role is the line: 5 connections between 7 steps"><defs><marker id="ah-flow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#334155"/></marker><marker id="ah-conditional" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#c2185b"/></marker><marker id="ah-optional" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#64748b"/></marker><marker id="ah-reference" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#00838f"/></marker></defs>
+<g class="group" data-id="grole"><rect class="g-box" x="0" y="252" width="568" height="138" rx="18" fill="rgba(241,245,249,.9)" stroke="rgba(51,65,85,.25)"/>
+<text class="tx-glabel" x="28" y="281" fill="#334155">What the role allows</text>
+</g>
+<path data-e="0" d="M230,33 L274,33" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#ah-flow)"/>
+<path data-e="1" d="M430,33 L561.7,33" fill="none" stroke="#c2185b" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah-conditional)"/>
+<path data-e="2" d="M352,66 L352,126" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#ah-flow)"/>
+<path data-e="3" d="M390.3,192 L390.3,252" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#ah-flow)"/>
+<path data-e="4" d="M568,335 L580,335 Q588,335 588,343 L588,412 Q588,420 580,420 L-12,420 Q-20,420 -20,428 L-20,475 Q-20,483 -12,483 L0,483" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#ah-flow)"/>
+<circle class="port" cx="230" cy="33" r="3.4" stroke="#334155"/>
+<circle class="port" cx="430" cy="33" r="3.4" stroke="#c2185b"/>
+<circle class="port" cx="352" cy="66" r="3.4" stroke="#334155"/>
+<circle class="port" cx="390.3" cy="192" r="3.4" stroke="#334155"/>
+<circle class="port" cx="568" cy="335" r="3.4" stroke="#334155"/>
+<g class="node" data-id="st"><rect class="n-box" x="0" y="0" width="230" height="66" rx="10"/><circle cx="17" cy="17.5" r="3.2" fill="#334155"/><text class="tx-tag" x="26" y="21" fill="#334155">Dev Center</text><text class="tx-title" x="14" y="41">search_tools</text><text class="tx-sub" x="14" y="56">“find a Falcon tool by name or keyword”</text></g>
+<g class="node" data-id="ex"><rect class="n-box" x="274" y="0" width="156" height="66" rx="10"/><circle cx="291" cy="17.5" r="3.2" fill="#334155"/><text class="tx-tag" x="300" y="21" fill="#334155">Dev Center</text><text class="tx-title" x="288" y="41">execute_tool</text><text class="tx-sub" x="288" y="56">“to run it with arguments”</text></g>
+<g class="node ghost" data-id="al"><rect class="n-box" x="561.7" y="0" width="219" height="66" rx="10"/><circle cx="578.7" cy="17.5" r="3.2" fill="#c2185b"/><text class="tx-tag" x="587.7" y="21" fill="#c2185b">SecureAuth (third party)</text><text class="tx-title" x="575.7" y="41">A client allow-list</text><text class="tx-sub" x="575.7" y="56">“allows or blocks all of them together”</text></g>
+<g class="node" data-id="ro"><rect class="n-box" x="276.3" y="126" width="228" height="66" rx="10"/><circle cx="293.3" cy="143.5" r="3.2" fill="#00838f"/><text class="tx-tag" x="302.3" y="147" fill="#00838f">CrowdStrike blog</text><text class="tx-title" x="290.3" y="167">MCP role + Falcon roles</text><text class="tx-sub" x="290.3" y="182">“existing Falcon roles and permissions”</text></g>
+<g class="node" data-id="rd"><rect class="n-box" x="28" y="302" width="218" height="66" rx="10"/><circle cx="45" cy="319.5" r="3.2" fill="#00838f"/><text class="tx-tag" x="54" y="323" fill="#00838f">Classmethod (third party)</text><text class="tx-title" x="42" y="343">Read-only role exists</text><text class="tx-sub" x="42" y="358">CrowdStrike MCP User - Read Only</text></g>
+<g class="node" data-id="wr"><rect class="n-box" x="290" y="302" width="250" height="66" rx="10"/><circle cx="307" cy="319.5" r="3.2" fill="#c2185b"/><text class="tx-tag" x="316" y="323" fill="#c2185b">SecureAuth (third party)</text><text class="tx-title" x="304" y="343">Write tools, if the role allows</text><text class="tx-sub" x="304" y="358">“including ones that change Falcon objects”</text></g>
+<g class="node" data-id="au"><rect class="n-box" x="0" y="450" width="247" height="66" rx="10"/><circle cx="17" cy="467.5" r="3.2" fill="#334155"/><text class="tx-tag" x="26" y="471" fill="#334155">falcon-mcp README</text><text class="tx-title" x="14" y="491">Falcon audit log</text><text class="tx-sub" x="14" y="506">“activity is recorded in the Falcon audit log”</text></g>
+<text class="tx-label" x="450" y="22.5" fill="#9d174d">one name to filter</text>
+<text class="tx-label" x="361" y="99.5" fill="#0f172a">checked by</text>
+<text class="tx-label" x="260.5" y="409.5" fill="#0f172a">recorded</text></svg></figure>
+
+<p class="caption">Sources on each box: CrowdStrike Developer Center module overview, CrowdStrike blog 18 Dec 2026, falcon-mcp README; SecureAuth integration docs and Classmethod hands-on (US-2, 24 Nov 2026) are third parties.</p>
+</section></main></div></body></html>
